@@ -1,0 +1,2642 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#123c41"><meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<title>泡椒的生命岛 · 八上生物冒险</title>
+<meta name="description" content="带上相机，陪泡椒找回四座岛的生命之光。探索人体和自然，亲手修好16座科学站。">
+<meta property="og:title" content="泡椒的生命岛 · 八上生物冒险">
+<meta property="og:description" content="拍下十二种岛上居民，解开十六座科学站的秘密。">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173b42;--teal:#16665c;--gold:#ffd568;--cream:#fff8df;--navy:#12343b;--line:#d9caa2;--deep:#0f292f;color:var(--ink);background:var(--navy);font:16px/1.5 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body,html{width:100%;height:100%;margin:0;overscroll-behavior:none;overflow:hidden}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}button{border:0;background:transparent;cursor:pointer;font-weight:700;padding:0;touch-action:manipulation}button:hover{filter:brightness(1.04)}button:focus-visible,summary:focus-visible{outline:3px solid #f7904e;outline-offset:2px}button:active{filter:brightness(.94)}h1,h2,h3,p,ul{margin:0}small{font-size:13px}canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+[data-icon],#sound,.jewel{display:inline-flex;justify-content:center;align-items:center}
+[data-icon] svg,#sound svg,.jewel svg,#taskbar svg{display:block;width:1.48em;height:1.48em;flex-shrink:0}
+#field{height:100vh;height:100dvh;width:100%;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;touch-action:none}
+#area{flex:1;position:relative;min-height:0;isolation:isolate;overflow:hidden;background:#209a9f}
+#area:after{content:'';position:absolute;inset:0;background:linear-gradient(#072c4755,transparent 20%,transparent 89%,#0b233925);pointer-events:none}
+#sea,#tags{position:absolute;inset:0;width:100%;height:100%}
+#sea{cursor:crosshair}
+#tags{pointer-events:none;z-index:1}
+#hud{position:absolute;display:flex;align-items:flex-start;justify-content:space-between;left:max(15px,env(safe-area-inset-left));right:max(15px,env(safe-area-inset-right));top:max(15px,env(safe-area-inset-top));z-index:2;pointer-events:none}
+.glass{color:#fff5d7;background:#0d353aec;box-shadow:0 3px 0 #102b3b99,inset 0 0 0 2px #1428319c,inset 0 -5px 0 #0002;border:1.6px solid #ffe9a6ca;border-radius:13px;pointer-events:auto}
+.crest{display:flex;align-items:center;text-align:left;gap:10px;padding:10px 19px 10px 13px;line-height:1.32;letter-spacing:.04em}
+.crest [data-icon]{font-size:24px;color:#d3f982;transform:rotate(3deg)}
+.crest strong{font-size:19px;font-weight:900}.crest small{display:block;color:#ffd779;font-size:13px;letter-spacing:.12em;margin-top:3px}
+#hud nav{display:flex;gap:9px}#hud nav button{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:9px 12px;gap:7px;font-size:16px}
+#hud nav span,#sound svg,#taskbar svg{color:#ffda81}
+#hud nav small{font-size:15px}
+#taskbar{position:absolute;display:flex;align-items:center;gap:6px;top:calc(max(15px,env(safe-area-inset-top)) + 79px);left:max(15px,env(safe-area-inset-left));z-index:2;padding:6px 12px;font-size:14px;pointer-events:none;font-weight:700;border-radius:9px}
+#taskbar svg{width:16px;height:16px}#taskbar i{display:block;width:1px;height:15px;background:#e9d8ae77;margin:0 4px}
+#camera{display:flex;align-items:center;justify-content:center;position:absolute;bottom:18px;right:max(16px,env(safe-area-inset-right));z-index:2;padding:9px 15px;gap:9px;color:#ffde8c;font-size:19px}
+#camera small{font-weight:800;font-size:15px;color:#fff}
+.landmark{position:absolute;pointer-events:auto;transform:translate(-50%,-100%);display:flex;align-items:center;gap:6px;color:#fffbdf;font-size:clamp(13px,1.16vw,18px);line-height:1.4;white-space:nowrap;background:#143d48f5;border:1.5px solid #fbf3b9;padding:6px 11px 6px 8px;border-radius:9px;box-shadow:0 3px #1a354373}
+.landmark:after{content:"";position:absolute;bottom:-6px;left:calc(50% - 6px);width:10px;height:10px;transform:rotate(45deg);background:inherit;border-right:inherit;border-bottom:inherit}
+.landmark b{color:#ffd877;font-family:Georgia,serif;font-size:1.03em}
+.landmark.here{background:var(--gold);color:#372713;border:2px solid #fff4be;animation:bob 2s ease-in-out infinite;z-index:1;box-shadow:0 3px 0 #71381790,0 0 0 2px #542e1c96}
+.landmark.here b{color:white;background:#e76139;width:20px;height:20px;border-radius:50%;line-height:20px;font-size:17px}
+.landmark.lit:not(.here){background:#116444}
+@keyframes bob{50%{margin-top:-5px}}
+#notice{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);padding:9px 15px;border-radius:10px;pointer-events:none;background:var(--navy);color:#fff;z-index:6}
+#warning{position:fixed;z-index:6;bottom:0;text-align:center;width:100%;background:#ffda91;font-size:13px}
+#curtain{position:absolute;inset:0;z-index:10;display:grid;place-items:center;font-size:clamp(24px,5vw,47px);font-weight:900;color:var(--gold);background:radial-gradient(#1b6160,#102e3b);animation:wave 1.32s both;pointer-events:none}
+@keyframes wave{0%{opacity:0}19%,69%{opacity:1}100%{opacity:0}}
+#talk{display:flex;align-items:center;justify-content:center;gap:20px;padding:17px max(28px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left));min-height:117px;background:linear-gradient(110deg,#133f43,#112f36);box-shadow:inset 0 4px #274d4b;border-top:3px solid #fcdd93;color:#fff6d9}
+#portrait{border-radius:22%;background:radial-gradient(#fff7b2,#fab94f);border:2px solid #ffebad;box-shadow:0 4px 0 #0a242a;width:75px;height:75px;flex:none}
+.speech{max-width:772px;flex:1;font-size:clamp(16px,1.4vw,20px);line-height:1.55}.speech strong{color:#ffd77a;font-size:.91em;display:flex;align-items:center;gap:12px}.speech strong:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffcd7c66,transparent)}.speech p{margin-top:3px}
+.start{flex:none;min-width:100px;padding:13px 16px;font-size:19px;font-weight:900;background:linear-gradient(#ffde77,#ffb851);color:#492d16;border:2px solid #ffefac;border-radius:15px;box-shadow:0 4px #aa562c,0 6px #092932}
+.start:active,.key:active,.gamekey:active{translate:0 2px}
+#panel{position:fixed;inset:0;background:#092936ae;backdrop-filter:blur(5px);z-index:20;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;padding: max(10px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));overflow:hidden}
+#paper{position:relative;min-width:0;min-height:0;max-height:100%;max-width:100%;width:660px;border:2px solid #ffedb3;border-radius:21px;box-shadow:0 7px 0 #0a2c3d88,0 15px 60px #0922307a;background:#fff8e0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;animation:lift .22s ease-out;-webkit-overflow-scrolling:touch}
+@keyframes lift{from{opacity:.5;transform:translateY(9px)}}
+#top{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;gap:8px;align-items:center;background:linear-gradient(115deg,#103a41,#155a54);color:#fff8df;padding:13px 20px;border-bottom:3px solid #ffce70}
+#top small{font-size:13px;letter-spacing:.04em;color:#ffdd8d;font-weight:700}
+#top h2{font-size:clamp(20px,3.1vw,24px);line-height:1.4;letter-spacing:.03em}#exit{background:#ffffff15;color:#ffefb9;font-size:16px;border:1px solid #f8e6b666;border-radius:11px;flex:none;width:39px;height:39px}
+#page{padding:18px 22px 23px;line-height:1.65;overflow-wrap:anywhere}
+#page h3{font-size:18px;margin:12px 0 7px}#page ul{padding-left:21px}#page li{margin:8px 0}#page summary{cursor:pointer;font-weight:800;color:var(--teal)}
+#page details,#facts{margin-top:17px;border-top:1px dashed #a29470;padding-top:10px}
+#facts h3{margin:5px 0}#facts small,.muted{display:block;color:#476762;font-size:14px}
+.intro,.story{border-radius:11px;padding:11px 15px;background:#f8ebc9;border-left:4px solid #e6a54e}
+.intro b,.story b{color:#9b481f}
+.story{margin:12px 0 17px}
+.spotbar{display:flex;align-items:center;justify-content:space-between;margin:11px 0 6px;font-size:14px;color:var(--teal);font-weight:700}
+.textbtn{border-bottom:1px dotted currentColor;padding:2px 0}
+.plate{width:100%;margin:auto;position:relative;border-radius:15px;background:#fff8df;box-shadow:inset 0 0 0 1px #d3c297;isolation:isolate;max-width:530px}
+.plate>svg{display:block;width:100%;border-radius:15px}
+.spot{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:6.6%;min-width:22px;aspect-ratio:1;color:#fffdf0;background:#154e58;border:1.5px solid white;border-radius:50%;font:800 clamp(13px,3.5vw,17px)/1 system-ui;box-shadow:0 2px 0 #12272677,0 0 0 2px #173c4255}
+.spot:before{content:"";position:absolute;inset:-3px;border-radius:50%}.spot.seen{background:#15866c}.spot.selected{background:#ffc45d;color:#322717;z-index:2;box-shadow:0 0 0 3px #a45329}
+.spot.helped{box-shadow:0 0 0 5px #ffc953;animation:pulse .85s infinite alternate}
+@keyframes pulse{from{scale:1}to{scale:1.12}}
+#paper.bigPlate{width:900px}.bigPlate .plate{max-width:760px}
+#explain,.reply{margin:11px 0;background:#dcede0;border-radius:11px;font-size:16px;line-height:1.6;padding:11px 13px;color:#114d46}.again{margin-top:6px;border-top:1px solid #91b8a3;padding-top:6px}.pickName{color:#af4020}
+.row,.tools,.gameKeys{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.key,.gamekey,.little{display:inline-flex;align-items:center;justify-content:center;font-size:15px;min-height:43px;border:1.6px solid #ae9b6e;border-radius:11px;padding:8px 14px;background:#fffaf0;color:#193d42;font-weight:800;line-height:1.4;box-shadow:0 2px #bda77e}
+.key.prime,.gamekey{background:var(--teal);color:#fff8de;border-color:#12534f;box-shadow:0 3px #0c403c}
+.key.yellow,.gamekey.gold{background:var(--gold);color:#4c310c;border-color:#cc8638;box-shadow:0 3px #b97731}
+.gamekey.coral{background:#a54637;border-color:#983723;box-shadow:0 3px #7a332c}
+.gamekey.blue{background:#33658c;box-shadow:0 3px #244969}
+.tools{margin-top:20px;border-top:1px dashed #bda77e;padding-top:14px}
+.tools .key,.little{border:none;background:transparent;box-shadow:none;color:#20665d;min-height:34px;padding:4px 12px;text-decoration:underline;text-underline-offset:4px}
+.muted{margin-top:14px}.labart{width:100%;display:block;max-width:500px;margin:auto}
+.labBoard{text-align:center}#page .labBoard h3{margin-top:0;font-size:20px;color:#18534f}
+.task{margin-bottom:15px;text-align:left}.reply{text-align:left}.reply.try{background:#ffe3c2;color:#883518}.reply:empty{display:none}
+.sliderbar{display:flex;gap:11px;width:100%;font-size:15px;align-items:center;font-weight:700}
+.sliderbar input{flex:1;min-width:0;accent-color:var(--teal);height:36px}
+.river{border:1px solid #dfba9c;border-radius:18px;overflow:hidden;padding:10px;background:#ffe2cc}
+.sugars{display:grid;grid-template-columns:repeat(4,1fr);padding:8px;gap:5px;background:#b05551;border-radius:14px}
+.sugars .molecule{background:transparent;border:0;box-shadow:none;padding:0}
+.molecule i{width:27px;height:27px;display:block;background:#ffd458;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}.dormant{visibility:hidden}
+.signal{padding:7px;font-size:14px}.flow{font-weight:800;color:var(--teal)}
+.cells{display:flex;justify-content:space-around}.cells em{color:#ffc341;font:normal 23px/42px sans-serif;width:53px;height:43px;border-radius:50%;background:#137763;border:2px solid #93d2a4}
+.harbor{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.harbor .gamekey{display:block;background:#dcedde;color:#164f53;border:1px dashed #106360;padding:6px 2px;box-shadow:none}
+.harbor small{display:block;font-size:13px;margin-top:10px}.harbor .fitted{background:#ffe69b}
+.dispatcher,.dial{border-radius:16px;max-width:420px;margin:auto;background:#193e48;padding:15px;color:#fff6de}
+.dispatcher strong,.dial strong{display:block;color:#ffdd7a;font-size:22px;margin:0 0 12px}
+.dispatcher div{background:#ffffff14;border-radius:8px;margin-top:9px;padding:10px}
+.dial div{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.dial .gamekey{box-shadow:none;border:1px solid #a7d9ca77;font-size:18px;padding:7px 5px}
+
+.zone{margin:14px 0 8px}.zone h3{display:flex;justify-content:space-between;align-items:center;color:var(--teal)}
+.zone h3 small{color:#5d623c;font-size:13px}.mapgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stop{padding:10px 8px;display:flex;gap:10px;align-items:center;background:#fffdf4;border:1px solid #c9bd93;border-radius:12px;box-shadow:0 2px #c6ba98;text-align:left}
+.stop b{display:grid;place-items:center;font-size:16px;border-radius:25%;height:38px;width:38px;flex:none;color:white;background:var(--teal)}.zone1 .stop b{background:#b55534}.zone2 .stop b{background:#2777a6}.zone3 .stop b{background:#524b8d}
+.stop small,.chapter small{display:block;font-size:13px;color:#925b23}.stop.current{background:#ffda78;border-color:#d49a38}.stop span{font-size:15px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:19px}
+.species{border-radius:12px;padding:5px 3px 9px;background:#fffdf4;border:1px solid #cfbc8f;box-shadow:0 2px #c5b892;display:grid;justify-items:center;font-size:15px}
+.species canvas{width:min(85%,88px)}
+.species.locked canvas{filter:brightness(.15);opacity:.48}.species.locked{color:#54716b;background:#e3e9d8}.species small{font-weight:500}
+.chapter{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px dashed #c3b691;padding:9px 0}
+.chapter button:first-child{flex:1;text-align:left;line-height:1.65}.chapter small{padding-left:2em}
+.lensbox,.photo,.endScene{overflow:hidden;border:4px solid #203f44;border-radius:14px;margin:16px auto 10px}
+.lensbox{max-width:520px}.lensbox canvas,.endScene,.photo canvas{width:100%;cursor:crosshair}
+.shotState{font-size:18px;color:#16665c;font-weight:800;text-align:center}
+.photo{max-width:420px;background:#fffef8;padding:10px;box-shadow:0 3px #bb9565;border:1px solid #cfb781;transform:rotate(-2deg);border-radius:3px;margin:13px auto 21px;animation:flash .6s}
+.photo p{text-align:center;margin-top:9px;font-size:14px;font-weight:700}
+@keyframes flash{0%{filter:brightness(2);transform:translateY(-10px) rotate(4deg)}100%{filter:none;transform:rotate(-2deg)}}
+.jewels{display:flex;justify-content:center;gap:5%;margin:16px auto}
+.jewel{position:relative;display:flex;flex-direction:column;gap:7px;font-weight:bold;animation:shine .75s ease-out both}
+.jewel svg{background:#c7ccbb;box-shadow:inset 0 -5px #0002,0 3px #0002;border:2px solid #a2ad9e;border-radius:50%;padding:10px;filter:grayscale(1);opacity:.6;width:clamp(48px,14vw,74px);height:auto;color:#103d39}
+.jewel.on svg{filter:none;opacity:1;background:#ffe17e;border-color:#dc943b}
+.jewel.c1{animation-delay:.1s}.jewel.c2{animation-delay:.2s}.jewel.c3{animation-delay:.3s}
+.jewel.on.c1 svg{background:#ffab83}.jewel.on.c2 svg{background:#65e1db;border-color:#3daab9}.jewel.on.c3 svg{background:#beb0ff;border-color:#9186c5}
+@keyframes shine{from{opacity:.2;transform:translateY(12px) scale(.7)}80%{transform:scale(1.1)}}
+.starbar{color:#f3a323;text-shadow:0 2px #85441d;font-size:36px;letter-spacing:6px;text-align:center;line-height:1.1}.prize{text-align:center}.prize small{color:#77572e}
+.plate.blind>svg text{display:none}
+.platePan{display:contents}
+#paper.bigPlate .platePan{display:block}
+@media(max-width:730px){
+ #hud{left:max(9px,env(safe-area-inset-left));right:max(9px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top))}
+ .crest{gap:7px;padding:8px 11px 9px 9px}.crest [data-icon]{font-size:17px}.crest strong{font-size:15px}.crest small{font-size:12px;margin-top:3px}
+ #hud nav{gap:5px}#hud nav button{min-height:43px;min-width:41px;font-size:15px;padding:6px 8px}#hud nav small{display:none}
+ #taskbar{left:10px;top:calc(max(10px,env(safe-area-inset-top)) + 66px);padding:5px 9px;font-size:12px;gap:4px}
+ #camera{right:11px;bottom:12px;font-size:16px;gap:6px;padding:10px 11px}#camera small{font-size:14px}
+ #talk{gap:10px;padding:12px 12px max(15px,env(safe-area-inset-bottom));min-height:118px}
+ .speech{font-size:15px;line-height:1.45}.speech strong{font-size:14px}
+ #portrait{width:52px;height:52px}.start{font-size:16px;min-width:65px;padding:12px 10px}
+ .landmark{font-size:13px;padding:4px 8px;gap:4px}
+ #top{padding:9px 13px}#top small{font-size:12px}#page{padding:12px 13px 15px;font-size:15px;line-height:1.55}
+ .intro,.story,#explain,.reply{padding:10px 11px;font-size:15px}
+ .spot{font-size:13px;border-width:1px}.spot:before{inset:-5px}.plate{margin:5px auto}
+ #paper.bigPlate{width:100%}#paper.bigPlate .plate{width:max(100%,550px);margin-left:0}
+ #paper.bigPlate .platePan{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}#paper.bigPlate .platePan:before{content:"↔ 左右滑动看全图";display:block;position:sticky;left:0;font-size:13px;color:#516860;text-align:center}
+ #paper.bigPlate .plate .spot{font-size:17px}
+ .key,.gamekey{font-size:14px;padding:9px 12px}.row,.gameKeys,.tools{gap:8px;margin-top:11px}
+ .mapgrid{gap:8px}.stop{gap:6px;padding:8px 6px}.stop b{font-size:13px;height:27px;width:27px}
+ .stop span{font-size:14px}.stop small{font-size:12px}
+ .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.species{font-size:14px}.species small{font-size:12px}
+}
+@media(max-width:375px){
+ #portrait{width:43px;height:43px}.speech{font-size:14px}#talk{gap:8px;padding-left:8px;padding-right:8px}
+ .start{padding:12px 8px;min-width:59px}
+ .stop small{font-size:11px}.stop span{font-size:13px}.mapgrid{gap:6px}.stop b{width:24px;height:27px}
+ .key,.gamekey{padding:9px 10px}.spot{font-size:12px}.crest [data-icon]{display:none}
+}
+@media(max-height:525px) and (orientation:landscape){
+ #talk{min-height:70px;padding:8px max(12px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:12px}
+ .speech,.speech strong{font-size:14px;line-height:1.35}
+ .start{font-size:16px;padding:9px 11px;min-width:64px}#portrait{width:48px;height:48px}
+ #hud{top:6px}.crest strong{font-size:14px}.crest small{font-size:12px}.crest{padding:6px 9px}.crest [data-icon],#taskbar,#hud nav small{display:none}
+ #hud nav button,#camera{font-size:14px;padding:7px;min-width:38px;min-height:38px}
+ .landmark{font-size:12px;padding:4px 7px}#camera{bottom:9px}
+ #top{padding:6px 14px}#top h2{display:inline;font-size:18px}#top small{margin-right:12px}#exit{height:32px;width:34px}
+ #page{padding:11px 15px;font-size:15px}#paper{width:min(830px,96vw)}.intro{font-size:14px;padding:5px 10px}
+ .explore .plate{max-width:48%;float:left;margin:0 14px 10px 0}
+ #facts{clear:both}#explain{font-size:14px;padding:8px}#paper.bigPlate .plate{float:none;width:100%;max-width:640px}
+ #page .labBoard h3{display:none}.task{margin-bottom:5px}.labBoard .model{float:left;width:49%;margin-right:11px}.labBoard:after{content:'';clear:both;display:table}
+ .gamekey{padding:7px 11px;min-height:40px}.gameKeys{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+</style>
+<style>
+/* Standalone controls for the island's environmental stations. */
+.nature.labBoard{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
+.nature h3,.nature .task{margin:0}
+.nature .task{max-width:33em;line-height:1.55}
+.nature-view{width:min(100%,440px,53vh);position:relative;isolation:isolate;background:#fff8df;border-radius:16px;line-height:0}
+.nature-view>svg{display:block;width:100%;height:auto}
+.nature-keys,.nature-row,.nature-side{display:flex;justify-content:center;align-items:center;gap:7px}
+.nature-keys{flex-wrap:wrap;width:100%;color:#16665c;min-height:24px}
+.nature .nature-keys .gamekey{border-radius:12px;border:1.5px solid #173b42;box-shadow:0 3px 0 #12363a, inset 0 2px 0 #ffffff28;color:#fff8df;background:#16665c;min-height:40px;padding:7px 12px;font-weight:700;font-size:14px;cursor:pointer;transition:transform .1s,border-color .16s}
+.nature .nature-keys .gold{background:#ffd566;color:#173b42}
+.nature .nature-keys .nature-muted{background:#dceee2;color:#16665c}
+.nature .nature-keys .gamekey:disabled{color:#456266;background:#e6e5d5;border-color:#98a79c;cursor:default;box-shadow:none}
+.nature .nature-keys .gamekey:not(:disabled):hover{border-color:#efaa55}
+.nature .nature-keys .gamekey:not(:disabled):active{transform:translateY(2px);box-shadow:none}
+.nature-row{width:100%;font-size:15px;font-weight:700}
+.nature-row strong{width:82px;font-variant-numeric:tabular-nums}
+.nature-row>i{width:13px;height:13px;border:1px solid #12363a;border-radius:50%}
+.nature .nature-row .gamekey{min-width:44px;font-size:18px;padding:4px 12px;margin-left:6px}
+.nature .nature-view .nature-hit{padding:0;background:transparent;border:2px solid transparent;position:absolute;width:16%;min-width:39px;aspect-ratio:1;border-radius:50%;box-shadow:none;transform:translate(-50%,-50%);cursor:pointer}
+.nature .nature-view .nature-picked,.nature .nature-view .nature-hit:hover{outline:2px solid #ed6439;box-shadow:0 0 0 5px #ffe180c2}
+.nature button:focus-visible{outline:3px solid #e85a37;outline-offset:2px}
+.nature .reply{width:100%;line-height:1.55;padding:9px 12px;background:#e2f1df;color:#124d48;border-radius:12px;text-align:left;max-width:36em}
+.nature .reply.try{background:#ffecd1;color:#893c20}
+.nature .little[hidden]{display:none}
+@media(max-width:520px){
+  .nature .nature-keys .gamekey{font-size:13px;padding:7px 9px}
+  .nature-keys,.nature-row,.nature-side{gap:6px}
+  .nature .nature-row .gamekey{font-size:17px}
+}
+@media(max-height:550px) and (orientation:landscape){
+  .nature.labBoard{gap:6px}
+  .nature-view{width:min(100%,340px)}
+}
+@media(prefers-reduced-motion:reduce){.nature .nature-keys .gamekey{transition:none}}
+
+</style>
+</head><body>
+<main id="field">
+  <section id="area" aria-label="泡椒的冒险地图">
+    <canvas id="sea" role="img" aria-label="可自由走动的岛屿，点击地面走动，点击金色标记进站"></canvas>
+    <div id="tags"></div>
+    <header id="hud">
+      <button class="crest glass" data-go="map" aria-label="泡椒的生命岛 · 切换岛屿"><span data-icon="leaf"></span><strong>泡椒的生命岛<small id="biome"></small></strong></button>
+      <nav>
+        <button class="glass" data-go="map" aria-label="地图" title="地图"><span data-icon="map"></span><small>地图</small></button>
+        <button class="glass" data-go="book" aria-label="图鉴" title="图鉴"><span data-icon="book"></span><small>图鉴</small></button>
+        <button class="glass" data-go="sound" id="sound" aria-label="开启音效"></button>
+      </nav>
+    </header>
+    <div id="taskbar" class="glass"></div>
+    <button class="glass" id="camera" data-go="camera" aria-label="拍摄野生动物"><span data-icon="camera"></span><small id="album"></small></button>
+    <div id="notice" role="status" hidden></div>
+    <div id="curtain" hidden></div>
+  </section>
+  <section id="talk">
+    <canvas id="portrait" width="60" height="60" aria-label="泡椒头像"></canvas>
+    <div class="speech" aria-live="polite"><strong id="speaker"></strong><p id="dialogue"></p></div>
+    <button class="start" id="act" data-go="act"></button>
+  </section>
+  <span id="warning" hidden>当前浏览器限制存储，进度仅在本次游玩中有效。</span>
+</main>
+<section id="panel" role="dialog" aria-modal="true" aria-labelledby="headTitle" hidden>
+  <article id="paper">
+    <div id="top"><div><small id="eyebrow"></small><h2 id="headTitle"></h2></div><button id="exit" data-go="close" aria-label="回到岛上" data-icon="close"></button></div>
+    <section id="page"></section>
+  </article>
+</section>
+<noscript>请在支持 JavaScript 的浏览器打开游戏。</noscript>
+<script>
+/* 泡椒的生命岛 · 人体生理与健康（二）｜原创 SVG 教学示意图，各局部不按实物比例。 */
+(() => {
+  'use strict';
+  const bio = window.BIO = window.BIO || {};
+  const ink = '#173b42', brown = '#864843', sand = '#f8cf73', peach = '#ffbd8f', coral = '#e65547', sea = '#118c89', sky = '#3576b5', white = '#fffdf0', n = 'none';
+  const stroke = (s,w) => `stroke="${s}" stroke-width="${w}"`;
+  const p = (d,f=n,s=ink,w=2,a='') => `<path d="${d}" fill="${f}" ${stroke(s,w)} ${a}/>`;
+  const e = (x,y,rx,ry,f,s=n,w=1.6,a='') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${stroke(s,w)} ${a}/>`;
+  const c = (x,y,r,f,s=n,w=1.5) => e(x,y,r,r,f,s,w);
+  const rect = (x,y,w,h,r,f,s=ink,b=2) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${stroke(s,b)}/>`;
+  const g = (tr,body) => `<g transform="${tr}">${body}</g>`;
+  const label = (x,y,t,z=12,f=ink) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="bold" fill="${f}" font-family="system-ui,sans-serif">${t}</text>`;
+  const dash = 'stroke-dasharray="3 5"';
+  const rep = (count,f) => Array.from({length:count},(_,i)=>f(i)).join('');
+  const tip = (x,y,a,f=ink,z=1) => g(`translate(${x} ${y}) rotate(${a}) scale(${z})`,p('M1 0L-9 -5L-7 0L-9 5Z',f,n));
+  const colors = {
+    shell:['#fffef1','#f1e0be','#d1ad85'], skin:['#ffe2be','#ffb783','#e98265'],
+    muscle:['#ffc5a1','#f16750','#b83345'], blue:['#ebfeff','#b3eafb','#6ab3d5'],
+    gold:['#fff4ae','#f8cb58','#ee8b3f'], mint:['#b7fae1','#45c6ad','#198884'],
+    pink:['#ffe7de','#f7aea0','#dc736f'], paper:['#fffefa','#fffcda','#f8e6ae']
+  };
+  function plate(id,main) {
+    const defs = Object.entries(colors).map(([key,[a,b,d]]) =>
+      `<linearGradient id="ba${id}-${key}" x1="0" y1="0" x2="0.22" y2="1"><stop stop-color="${a}"/><stop offset=".56" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></linearGradient>`).join('');
+    return `<defs>${defs}</defs><g stroke-linejoin="round" stroke-linecap="round">${main.replace(/@(\w+)/g,(_,k)=>`url(#ba${id}-${k})`)}</g>`;
+  }
+
+  const halfEye = p('M155 28Q110 45 101 78L105 92Q114 75 143 73L166 49Q177 36 203 38Q179 25 155 28Z','#92524e',brown,1.4)
+    + p('M162 48Q137 54 123 69L114 73L119 78L132 74L134 67L143 69L148 60Z','@muscle',brown,1.4)
+    + p('M124 72L140 83M132 68L146 80M143 64L151 80M154 61L157 82',n,white,1.4)
+    + p('M119 71Q103 73 106 96L113 96Q113 88 124 78Z','@mint',ink,1.6)
+    + p('M115 79L110 90M119 79L113 85',n,'#69d5b9',1.4);
+  bio[1] = {
+    title:'灯塔里的倒影', npc:'灯塔员阿瞳',
+    intro:'泡椒，快来看！模型眼里，近处的小花和远处的灯塔总有一个模糊。帮我给它们各拍张照片吧！',
+    ending:'两张都拍清楚了！睫状肌调节晶状体的曲度，让光线聚焦在视网膜上，形成倒立的物像。',
+    facts:[
+      '光线经角膜、瞳孔、晶状体和玻璃体等，最终到达视网膜。角膜和晶状体都能折射光线。',
+      '强光下瞳孔缩小，弱光下瞳孔扩大。由远看近时，睫状肌收缩，晶状体曲度增大。',
+      '视网膜上的感光细胞感受光刺激。神经冲动沿视神经传到大脑皮层的一定区域，形成视觉。',
+      '近视眼看远处时，物像落在视网膜前方，可用凹透镜矫正。远视眼的情况相反，可用凸透镜矫正。'
+    ],
+    svg:plate(1,
+      p('M253 128C289 136 296 151 340 148L342 174Q292 180 251 150Z','@gold',ink,2.4)
+      + p('M253 135Q304 162 338 154M258 144Q295 169 338 166M279 147Q305 164 338 160',n,'#bf6c36',1.3)
+      + p('M95 65C142 -35 283 8 280 110C279 211 144 254 95 155Q71 109 95 65Z','@shell',ink,2.6)
+      + e(183,110,87,88,'#8f544a',brown,1.5)
+      + e(183,110,81,82,'@gold','#633644',1)
+      + e(183,110,76,77,'@blue','#aa6648',1.3)
+      + rep(32,i=>g(`rotate(${-81+i*5.2} 183 110)`,p('M261 110H264',n,'#bc5b3c',1.25)))
+      + p('M101 55C56 66 45 152 101 165Q117 150 115 109Q117 71 101 55Z','@blue',ink,2.4)
+      + p('M98 63C69 77 66 131 92 151',n,white,3)
+      + halfEye + g('translate(0 220) scale(1 -1)',halfEye)
+      + p('M145 76C120 80 120 140 145 144C170 142 170 78 145 76Z','@blue',ink,2)
+      + p('M141 83C128 92 129 122 137 133M151 84Q168 104 155 132',n,white,2.8)
+      + p('M255 139Q230 134 218 114L212 91M225 124L206 123L188 110M244 136Q225 149 205 152L185 168M225 146L219 163L205 174M246 136Q237 113 244 96',n,'#bd635a',1.4,'opacity=".72"')
+      + e(254,139,6,9,sand,brown,1.2)
+      + p('M19 84L73 84L128 100L163 102L259 110L163 118L128 120L73 136H19Z','#fff6a8',n,0,'opacity=".44"')
+      + p('M18 84H73L128 100L163 102L259 110L163 118L128 120L73 136H18M18 110H259',n,'#d87c14',1.8)
+      + [84,110,136].map(y=>tip(47,y,0,'#d87c14')).join('') + c(259,110,4,white,'#da7e13',1.8)
+      + p('M132 27Q181 2 222 26',n,white,2.8)
+    ),
+    points:[
+      [69,110,'角膜','眼球前方这层透明的膜让光通过，并使光线发生折射。'],
+      [111,82,'虹膜','有颜色的环状结构，能调节瞳孔大小。'],
+      [111,112,'瞳孔','虹膜中央的孔，光线从这里穿过。'],
+      [145,110,'晶状体','透明而有弹性，改变曲度能使远近不同的物体成像清晰。'],
+      [133,61,'睫状体','其中的睫状肌参与调节晶状体曲度。'],
+      [186,91,'玻璃体','透明的胶状物质，能透光并帮助维持眼球形状。'],
+      [254,75,'视网膜','眼球壁最内层，含有感光细胞。'],
+      [310,161,'视神经','把来自视网膜的神经冲动传向脑。'],
+      [190,17,'巩膜','眼球壁外层白色坚韧的部分，起保护作用。']
+    ]
+  };
+
+  const tube = (d,l,f='@blue',outer=ink) =>
+    p(d,n,outer,l+3.4) + p(d,n,f,l) + p(d,n,'#fffce0',l*.2,'opacity=".75"');
+  const spiral = 'M222 96C229 106 245 94 262 102C291 112 285 153 254 154C227 155 222 123 240 115C258 106 274 127 262 138C251 148 238 133 247 127Q252 124 254 129';
+  bio[2] = {
+    title:'海螺回声洞', npc:'调音师海栗',
+    intro:'泡椒，海螺洞里传来三声钟响！咱们跟着声波，看看耳朵里的小骨头怎样把振动传进去。',
+    ending:'听清了，是岸上的钟楼！鼓膜和听小骨传振动，耳蜗里的感受器把振动变成神经信号。',
+    facts:[
+      '外耳包括耳郭和外耳道。中耳包括鼓膜、鼓室和听小骨。内耳包括半规管、前庭和耳蜗。',
+      '声波经外耳道引起鼓膜振动，振动通过三块听小骨传到内耳，引起耳蜗内液体振动。',
+      '耳蜗内的听觉感受器受到刺激后产生神经冲动，经听觉神经传入大脑皮层的一定区域，形成听觉。',
+      '前庭和半规管内有感受头部位置变化或运动的感受器，与维持身体平衡有关。'
+    ],
+    svg:plate(2,
+      p('M83 62Q156 13 194 51L218 68L211 129L264 193L239 207L180 150L77 160Z','@shell','#b38b68',1.6)
+      + rep(14,i=>c(110+i*6,64+Math.sin(i*.52)*11,1.7+i%3,'#dfb888'))
+      + p('M82 105Q98 110 129 100L154 96Q152 60 181 63Q214 66 210 103Q195 125 208 140L259 196L245 203L186 144Q174 139 161 143Q127 127 86 144Z','@pink',brown,2)
+      + p('M72 112C100 120 124 99 155 106L163 137Q145 124 109 137L78 139Z','@paper',brown,1.7)
+      + p('M77 152C80 181 47 198 40 161C35 130 9 113 24 62C38 16 100 14 109 50Q116 80 89 98L92 113Q54 117 78 139Z','@skin',ink,2.5)
+      + p('M47 139C53 124 27 104 35 70C42 27 103 29 97 62Q94 82 78 85Q93 69 77 63C41 48 40 94 54 106L72 117Q59 134 70 143Q51 174 47 139Z','#da7460',brown,1.6)
+      + p('M50 147Q59 130 52 118C29 93 46 65 69 59L76 51M60 65Q60 86 74 88L81 85',n,peach,8)
+      + p('M29 78C31 51 60 26 91 39M48 168Q53 174 60 170',n,'#ffefbd',3)
+      + p('M206 90Q232 85 263 70L343 58L344 78L269 86Q243 95 218 106Z','@gold',ink,1.8)
+      + p('M260 123Q289 97 342 104L344 82Q291 78 254 96Z','@gold',ink,1.8)
+      + p('M224 94Q290 65 340 67M262 104Q300 86 341 89M273 107Q306 93 341 97',n,'#bd6439',1.25)
+      + tube('M209 90C173 13 230 0 237 28C243 51 226 65 219 83',9)
+      + tube('M221 78C231 13 278 11 265 55Q255 77 228 85',9)
+      + tube('M208 80C206 50 266 70 244 86Q232 95 214 91',8)
+      + e(219,92,14,17,'@blue',ink,1.9)
+      + tube(spiral,11)
+      + p('M153 97L168 140Q170 117 153 97Z','@mint',ink,2)
+      + p('M162 120L159 85C155 65 180 65 174 81L166 91Z','@gold',ink,1.8)
+      + p('M175 74Q196 64 187 85L194 95L190 99L179 86Q171 88 175 74Z','@gold',ink,1.8)
+      + p('M193 97L205 89V103ZM196 97L202 94V100Z','@gold',ink,1.6)
+      + p('M167 122Q177 117 188 121M209 149L242 186',n,white,2)
+      + rep(3,i=>g(`translate(${89+i*12} 122)`,p('M0 -8Q9 0 0 9',n,sea,2.2)))
+      + tip(147,119,0,sea)
+    ),
+    points:[
+      [53,82,'耳郭','像一面小漏斗，收集来自外界的声波。'],
+      [108,122,'外耳道','把声波传向鼓膜。'],
+      [161,123,'鼓膜','薄而有弹性，能随声波振动。'],
+      [177,80,'听小骨','锤骨、砧骨和镫骨相连，把鼓膜的振动传到内耳。'],
+      [251,132,'耳蜗','这里有听觉感受器，能感受液体振动带来的刺激。'],
+      [311,92,'听觉神经','把听觉相关的神经冲动从内耳传向脑。'],
+      [234,45,'半规管','三个弯曲的小管，里面的感受器能感受头部旋转运动的变化。'],
+      [220,90,'前庭','内有感受头部位置和直线运动变化的感受器。'],
+      [225,170,'咽鼓管','连通鼓室与咽部，有助于保持鼓膜两侧气压平衡。']
+    ]
+  };
+
+  const neuron = (x,y,a,f) => g(`translate(${x} ${y}) rotate(${a})`,
+    p('M-5 -3L-13 -8M-5 1L-16 4M-11 2L-14 0M-2 -5L-4 -14M-4 -10L-9 -13M-3 4L-9 11M2 5L4 14',n,f,2)
+    + p('M-7 -5Q-2 -10 5 -4L11 0L5 4Q-2 10 -7 4Z',f,ink,1.1) + c(0,0,2.8,white));
+  const wing = 'M273 96Q249 90 236 58C230 53 226 65 234 86Q244 107 231 125C213 152 242 163 256 138Q267 116 273 116Z';
+  bio[3] = {
+    title:'松手的那一瞬', npc:'陶艺师小栀',
+    intro:'泡椒，刚才指尖碰上烫陶杯，手一下就缩了回来，过后才觉得疼。这趟信号跑了哪条路？',
+    ending:'找到近路了！脊髓里的神经中枢能先完成缩手反射，传到大脑皮层的信号让人感到疼。',
+    facts:[
+      '脑和脊髓组成中枢神经系统。脑神经和脊神经等组成周围神经系统。神经元是神经系统结构和功能的基本单位。',
+      '神经调节的基本方式是反射。完成反射的结构基础是反射弧，反射弧的各部分要完整且功能正常。',
+      '感受器 → 传入神经 → 神经中枢 → 传出神经 → 效应器。箭头表示神经冲动传导的方向。',
+      '缩手、眨眼等生来就有的反射属于非条件反射。听到上课铃走回座位这类后天形成的反射属于条件反射。',
+      '大脑皮层参与高级神经活动，小脑协调运动、维持平衡，脑干有调节呼吸和心跳等的中枢。'
+    ],
+    svg:plate(3,
+      e(274,108,77,79,'@paper','#986251',2.4)
+      + p('M272 33L273 85M265 186Q272 168 273 141Q276 168 281 186',white,'#b7986b',2)
+      + rep(26,i=>g(`rotate(${i*360/26} 274 108)`,e(274,41,1.6,3,'#e9c896')))
+      + p(wing,'@pink',brown,1.6) + g('translate(546 0) scale(-1 1)',p(wing,'@pink',brown,1.6))
+      + rect(269,97,8,18,2,'#f8ac9d',n) + c(273,106,3.6,white,brown,1.5)
+      + rect(11,46,71,49,10,'@skin',ink,1.8)
+      + p('M11 55Q17 46 24 49T38 49T52 49T66 49Q81 47 82 56V66Q74 72 67 67T52 67T38 67T24 67T11 67Z','#ec7b67',brown,1.4)
+      + p('M16 44Q23 38 31 43L40 40L49 44Q68 39 77 44',n,brown,4)
+      + p('M16 9H55V28Q53 39 39 39H25Q16 37 16 27ZM55 14Q74 15 64 25L55 28','@shell',ink,1.8)
+      + p('M26 16Q22 21 27 27M35 15Q31 21 36 27M44 14Q40 20 45 26',n,coral,2.4)
+      + p('M45 54L51 79L30 63M32 65L32 55M51 79L59 66L63 56M59 66L71 59',n,sky,2.6)
+      + p('M51 79C99 93 119 45 161 51Q193 52 239 77',n,sky,4.3)
+      + e(162,51,16,9,'@blue',sky,2) + c(162,51,5,sky)
+      + tip(119,58,-26,sky,1.4) + tip(210,62,23,sky,1.3)
+      + p('M236 78Q255 82 256 100Q255 112 244 127',n,sea,3.4)
+      + neuron(255,95,77,sea)
+      + p('M265 93Q299 77 297 24',n,sea,2,dash) + tip(297,19,-85,sea,1.2)
+      + label(327,21,'向脑传',11,sea)
+      + p('M19 148Q47 133 89 158L102 158V179L86 178Q49 200 19 188Z','@muscle',brown,2)
+      + rep(6,i=>p(`M20 ${152+i*6}Q48 ${141+i*9} 87 ${161+i*3}`,n,'#ffcead',1.5))
+      + p('M240 132C218 165 180 193 129 158C107 144 77 122 49 159M63 145L69 166M58 149L40 150L34 158M82 139L89 154',n,'#b84638',3.8)
+      + neuron(242,131,137,'#c24537')
+      + [ [49,159],[69,166],[34,158],[89,154] ].map(([x,y])=>c(x,y,4,sand,brown,1.4)).join('')
+      + tip(203,167,156,'#b84638',1.35) + tip(110,146,209,'#b84638',1.3)
+      + label(122,29,'传入',12,sky) + label(160,203,'传出',12,brown)
+    ),
+    points:[
+      [46,62,'感受器','指尖皮肤里的感觉神经末梢受到刺激后，产生神经冲动。'],
+      [148,52,'传入神经','将神经冲动从感受器传到神经中枢。'],
+      [247,106,'神经中枢','图中缩手反射的中枢在脊髓灰质中，参与接收、处理和传递信息。'],
+      [168,172,'传出神经','把神经冲动从神经中枢传往效应器。'],
+      [51,171,'效应器','这里是传出神经末梢和它支配的肌肉，肌肉收缩使手缩回。']
+    ]
+  };
+
+  bio[4] = {
+    title:'会摘果子的手臂', npc:'果农木棉',
+    intro:'泡椒，采果机只会弯胳膊，不会伸直。两根拉索模仿的是哪两块肌肉呢？',
+    ending:'篮子里有三颗果子啦！屈肘时肱二头肌收缩，主动伸肘时就轮到肱三头肌出力了。',
+    facts:[
+      '运动系统主要由骨、骨连结和骨骼肌组成。关节是能活动的骨连结。',
+      '关节包括关节面、关节囊和关节腔。关节软骨和滑液能减少摩擦，关节囊和韧带有助于关节牢固。',
+      '骨骼肌的肌腹能收缩，肌腱把肌肉连到骨上。骨骼肌在神经系统支配下收缩，牵动骨绕关节运动。',
+      '在简化模型中，屈肘时肱二头肌收缩、肱三头肌舒张。主动伸肘时相反。实际运动需要多组肌肉协调。',
+      '骨起杠杆作用，关节起支点作用，骨骼肌提供动力。运动还需要能量和多个系统的配合。'
+    ],
+    svg:plate(4,
+      p('M62 40C59 0 116 2 134 26Q155 45 158 86Q161 143 176 139L261 83L283 106C250 137 211 188 165 202C140 210 121 190 103 157Q60 97 62 40Z','@skin',brown,1.8)
+      + p('M80 19Q55 18 33 48L27 99L67 62L84 60L79 33Z','@shell',ink,2)
+      + p('M79 63Q67 29 91 23Q118 15 118 45L111 54L151 149Q169 143 174 161C183 193 131 192 133 168L94 66Z','@shell',ink,2.3)
+      + p('M102 54L148 159M88 37Q93 28 103 34',n,white,4)
+      + p('M171 168Q195 166 280 93L285 108L172 192Q140 208 135 180Q155 193 171 168Z','@shell',ink,2)
+      + p('M175 168L166 154L181 147Q196 148 257 80L272 91L192 151Z','@shell',ink,2)
+      + p('M137 179Q165 199 172 165L165 153M164 156L173 167',n,'#6ad4ce',4)
+      + p('M302 78L322 67L339 67Q345 61 337 58H309L323 46Q323 38 316 40L297 54L308 35Q306 27 301 30L282 56L284 41Q279 35 275 44L260 80L283 106L307 92L332 90Q340 82 330 81Z','@skin',ink,2)
+      + p('M281 78L301 68L292 82L279 92Z','@paper',brown,1.3)
+      + p('M108 25Q111 21 128 27L140 65L158 113Q173 143 200 139L196 146Q165 148 149 128L132 97L112 41Z','@paper',brown,1.6)
+      + p('M67 55L79 42L85 71L134 170L147 188L137 189L117 168Z','@paper',brown,1.7)
+      + p('M69 61C56 93 94 153 130 174Q119 143 102 101Q89 74 69 61Z','@blue',ink,2)
+      + rep(5,i=>p(`M${70+i*2} 72Q${73+i*6} 112 ${117+i} 158`,n,sky,1.4))
+      + p('M117 32C101 59 117 114 160 130C165 89 152 48 117 32Z','@muscle',brown,2)
+      + rep(6,i=>p(`M${117+i*2} 45Q${107+i*9} 82 ${151+i} 119`,n,'#ffbe8c',1.5))
+      + p('M300 149Q302 174 262 185M224 115Q244 90 230 58',n,sea,3)
+      + tip(254,187,166,sea,1.5) + tip(226,50,245,sea,1.5)
+      + label(208,64,'屈肘',13,sea) + label(315,179,'伸肘',13,sea)
+    ),
+    points:[
+      [139,80,'肱二头肌','位于上臂前侧，收缩时可牵动前臂完成屈肘。'],
+      [88,111,'肱三头肌','位于上臂后侧，收缩时可使前臂伸直。'],
+      [104,74,'肱骨','上臂中的长骨，下端和前臂两块骨的上端构成肘关节。'],
+      [156,172,'肘关节','上臂与前臂相接的活动部位，屈伸前臂时起支点作用。'],
+      [178,140,'肌腱','图中白色的坚韧条带，把肌肉收缩产生的拉力传到骨上。'],
+      [246,115,'前臂骨','包括桡骨和尺骨，在肌肉牵引下可绕肘关节运动。']
+    ]
+  };
+
+  const halfBody = p('M180 8C154 5 154 27 160 40Q162 49 170 52L170 62L134 72C120 79 115 132 113 153L102 188L118 194L146 103L151 134Q138 166 150 211H180Z','@paper',ink,1.8);
+  const inset = (x,y,r,d,name) => c(x,y,r,white,'#4d9591',1.8) + g(`translate(${x} ${y})`,d) + label(x,y+r+15,name,12);
+  bio[5] = {
+    title:'糖果河的信使', npc:'摆渡员小芋',
+    intro:'泡椒，刚吃完午饭，糖果河里就多出好多金色光点！快去找能让血糖降下来的信使。',
+    ending:'水位回到绿区啦！胰岛分泌的胰岛素随血液运输，帮助调节血糖。',
+    facts:[
+      '内分泌腺没有导管，分泌的激素进入血液，作用于相应的靶细胞。外分泌腺通过导管排出分泌物。',
+      '幼年生长激素分泌不足会导致生长迟缓，分泌过多可能导致巨人症。甲状腺激素能促进生长发育和新陈代谢。',
+      '胰腺兼有外分泌和内分泌功能。胰液经导管进入小肠，胰岛分泌的胰岛素进入血液，能降低血糖。',
+      '胰岛素分泌不足或作用异常可引起糖尿病。人体生命活动主要受神经系统调节，同时也受激素调节。'
+    ],
+    svg:plate(5,
+      halfBody + g('translate(360 0) scale(-1 1)',halfBody)
+      + p('M180 9V192',n,'#fff3d2',4)
+      + p('M179 189L180 211',n,ink,2)
+      + p('M174 79Q142 73 152 115L174 108ZM186 79Q218 73 208 115L186 108Z','#efb8ac','#c27f71',1)
+      + rep(5,i=>p(`M151 ${81+i*7}Q173 ${95+i*6} 180 ${88+i*6}Q190 ${95+i*6} 209 ${81+i*7}`,n,white,1.7))
+      + e(180,24,18,13,'@pink',brown,1.4)
+      + p('M166 25Q166 16 175 21T188 20M176 13Q169 30 183 30T192 24M180 28V35',n,brown,1.2)
+      + c(180,35,4,coral,brown)
+      + p('M180 69Q166 53 170 74Q172 81 180 72Q188 81 190 74Q194 53 180 69Z','@muscle',brown,1.4)
+      + [0,1].map(i=>g(i?'translate(360 0) scale(-1 1)':'translate(0)',
+          p('M157 119C140 115 143 144 154 141Q164 137 156 130Q166 125 157 119Z','@pink',brown,1.3)
+        + p('M144 120Q150 105 162 120Q153 116 144 120Z','@gold',brown,1.5))).join('')
+      + p('M162 141Q167 128 183 133T209 128Q221 137 188 142Q158 155 162 141Z','@gold',brown,1.4)
+      + rep(6,i=>c(169+i*6,141-i*1.1,1.9,sea))
+      + p('M176 36L75 30M186 67L278 34M149 114L80 109M188 138L274 103M163 175H92M197 175H269',n,sea,1.6,dash)
+      + inset(56,30,21,p('M0 -18V-2',n,'#ce7769',6) + e(0,3,13,9,'@muscle',brown), '脑下方')
+      + inset(301,31,21,p('M-3 -17V16M3 -17V16',n,'#a2c8d0',4) + p('M0 0C-23 -28 -16 24 0 6C16 24 23 -28 0 0Z','@muscle',brown,1.5),'颈部')
+      + inset(55,104,22,e(0,4,10,13,'@pink',brown)+p('M-13 -4Q-9 -23 11 -8Q0 -11 -13 -4Z','@gold',brown,1.5),'肾脏上方')
+      + inset(300,102,23,rep(12,i=>g(`rotate(${i*30})`,c(0,15,4.8,sand,brown,1))) + rep(6,i=>g(`rotate(${i*60})`,c(0,6,4.5,'@mint',sea,1))) + c(0,0,4,sea),'胰腺局部')
+      + inset(66,175,24,p('M0 17V4C-16 -11 16 -11 0 4M-5 -2Q-22 -15 -18 2M5 -2Q22 -15 18 2','@pink',brown,2.6)+e(-15,6,6,4,sand,brown)+e(15,6,6,4,sand,brown),'女性')
+      + inset(294,175,24,p('M-2 -18L-10 5M2 -18L10 5',n,brown,2.6)+e(-9,7,7,10,'@gold',brown)+e(9,7,7,10,'@gold',brown),'男性')
+    ),
+    points:[
+      [180,35,'垂体','分泌生长激素等，还能调节其他一些内分泌腺的活动。'],
+      [180,69,'甲状腺','分泌甲状腺激素，促进新陈代谢和生长发育。'],
+      [152,115,'肾上腺','在肾脏上方，分泌的肾上腺素等能使心跳加快。'],
+      [185,138,'胰岛','散布在胰腺中，能分泌胰岛素等激素。'],
+      [51,181,'卵巢','能产生卵细胞，分泌雌激素和孕激素等。'],
+      [303,182,'睾丸','能产生精子，分泌雄激素等。']
+    ]
+  };
+
+  const germ = (x,y,r) => g(`translate(${x} ${y}) scale(${r/10})`,
+    rep(8,i=>g(`rotate(${i*45})`,p('M0 8V14M-2 14H2',n,brown,2.6))) + c(0,0,10,'@muscle',brown,1.7)
+    + c(-3,-4,2.3,'#ffda9d') + c(4,1,2.2,brown) + c(-2,4,1.5,brown));
+  const person = (x,y,s,wear,sick=false) => g(`translate(${x} ${y}) scale(${s})`,
+    p('M-34 53Q-31 23 -9 22V14H9V22Q33 22 34 53Z',wear,ink,2.2)
+    + p('M-12 22Q0 39 12 22L8 15H-8Z','@skin',ink,1.7)
+    + e(-19,4,6,7,peach,ink) + e(19,4,6,7,peach,ink)
+    + e(0,0,21,22,'@skin',ink,2.1)
+    + p('M-21 4Q-29 -21 -13 -23Q-8 -32 8 -26Q27 -24 21 2Q17 -10 7 -12L9 -6L-3 -11L-10 -6L-9 -11Q-17 -8 -21 4Z','#51404a',ink,2)
+    + p('M-14 -18Q-6 -23 0 -22',n,'#966657',3)
+    + e(-12,8,4,2,coral) + e(12,8,4,2,coral)
+    + (sick?p('M-12 0L-6 3L-12 5M12 0L6 3L12 5',n,ink,2.1)+e(0,12,4,3,brown,ink)
+      :e(-8,1,2,3,ink)+e(8,1,2,3,ink)+p('M-3 10Q0 14 4 10',n,ink,1.8)));
+  const shield = (x,y) => g(`translate(${x} ${y})`,
+    p('M-24 -15Q-10 -15 0 -24Q10 -15 24 -15C24 10 18 18 0 26C-18 18 -24 10 -24 -15Z','@mint',ink,2.2)
+    + p('M-18 -9L0 -17L18 -9Q18 8 0 19Q-18 8 -18 -9Z',n,'#fff6b1',2));
+  bio[6] = {
+    title:'海港的三面盾', npc:'港务员阿葵',
+    intro:'泡椒，海港防疫展板上的三面盾被风吹走了！帮我把它们挂回各自能守住的位置吧。',
+    ending:'三面盾各就各位！管理传染源、切断传播途径、保护易感人群，都有助于控制传染病流行。',
+    facts:[
+      '传染病由病原体引起，能在人与人之间或人与动物之间传播，具有传染性和流行性。',
+      '病原体包括某些细菌、病毒和寄生虫等。能散播病原体的人或动物才是传染源。',
+      '传染病流行需要传染源、传播途径和易感人群三个基本环节。不同疾病的传播途径可以不同。',
+      '例如对患者进行相应管理能控制传染源，洗手有助于切断某些传播途径，接种相应疫苗可以保护易感人群。'
+    ],
+    svg:plate(6,
+      rect(8,11,344,113,23,'#e1f4eb','#97cbbb',1.5)
+      + person(57,58,1.16,'@gold',true)
+      + p('M18 45L11 37M24 34L22 23M32 30L36 23',n,coral,3)
+      + p('M87 66Q145 64 184 38Q211 23 221 34Q229 49 212 49M95 79H243M105 92Q164 91 191 109',n,'#68b4bd',2.1)
+      + tip(251,79,0,sea,1.2) + tip(197,112,24,sea,1)
+      + germ(140,42,14) + germ(183,81,8) + germ(119,97,5)
+      + rep(7,i=>c(94+i*19,67+Math.cos(i)*12,i%3+1.6,'#80d3e8',sky,.8))
+      + person(272,53,.81,'@blue') + person(325,52,.8,'@mint') + person(299,73,.86,'@muscle')
+      + [57,180,300].map(x=>p(`M${x} 128V150`,n,sea,2,dash) + shield(x,164)).join('')
+      + label(57,211,'患者管理') + label(180,211,'手部卫生') + label(300,211,'相应疫苗')
+    ),
+    points:[
+      [56,99,'传染源','图中能散播病原体的患者是传染源。'],
+      [140,42,'病原体','引起传染病的细菌、病毒、寄生虫等，图中作放大示意。'],
+      [177,83,'传播途径','病原体从传染源到达易感者的途径，图中以飞沫传播为例。'],
+      [300,104,'易感人群','对某种传染病缺乏足够免疫力、容易感染的人群。'],
+      [57,164,'控制传染源','及时发现并按相应要求管理患者，可减少传播机会。'],
+      [180,164,'切断传播途径','手部卫生能减少经手传播的机会，通风有助于减少某些呼吸道传染病的传播。'],
+      [300,164,'保护易感人群','接种相应的疫苗，有助于降低患病风险。']
+    ]
+  };
+
+  const antibody = (x,y,a) => g(`translate(${x} ${y}) rotate(${a})`,
+    p('M0 14V-1L-10 -14M0 -1L10 -14',n,ink,8)
+    + p('M0 14V-1L-10 -14M0 -1L10 -14',n,'#48cdb8',5)
+    + p('M-8 -11L-10 -14M8 -11L10 -14',n,sand,5));
+  bio[7] = {
+    title:'记得你的模样', npc:'守门员桃桃',
+    intro:'泡椒，配对台送来了好几种抗原。先看清它们的形状，再转动抗体试试，瞧谁是老熟人！',
+    ending:'又遇见同一种抗原了！已有的免疫记忆能帮助身体更快、更强地作出反应。',
+    facts:[
+      '第一道防线是皮肤和黏膜。第二道防线包括体液中的杀菌物质和吞噬细胞。前两道防线属于非特异性免疫。',
+      '第三道防线由免疫器官和免疫细胞等组成，参与特异性免疫。抗体与相应抗原能特异性结合。',
+      '免疫系统能防御感染，清除衰老、死亡或损伤的细胞，并监视和清除异常细胞。免疫反应异常可能引起过敏等问题。',
+      '免疫规划通过有计划地预防接种，帮助人群预防相应的传染病。疫苗可使机体产生针对性的免疫应答和免疫记忆。'
+    ],
+    svg:plate(7,
+      [9,125,241].map((x,i)=>rect(x,13,110,181,18,['#ffe9ce','#e0f5ed','#deedf5'][i],['#d79a77','#83bba9','#8ea9ca'][i],1.5)).join('')
+      + germ(40,46,10)+germ(89,58,6)
+      + p('M59 45L74 74L87 39',n,brown,2) + tip(88,36,-68,brown)
+      + rep(3,i=>rep(i%2===0?4:3,j=>rect(14+j*25+(i%2)*12.5,78+i*14,25,14,6,i===0?'@skin':'@pink',brown,1.1)
+        + e(26+j*25+(i%2)*12.5,85+i*14,5,2.5,'#c67061')))
+      + rep(6,i=>rect(16+i*16,154,16,27,7,'@blue',sky,1.3)+e(24+i*16,172,4,6,sky))
+      + rep(18,i=>p(`M${20+i*5} 155q1 -9 7 -15`,n,sea,1.6))
+      + p('M20 143Q55 129 109 140',n,'#75d0c3',5)
+      + germ(181,56,9)
+      + p('M145 61Q134 83 152 97Q163 108 174 92L184 91Q208 111 220 92Q228 72 210 56L203 69L191 75Q170 80 145 61Z','@mint',ink,1.8)
+      + p('M144 56Q151 31 156 45L161 62M210 60Q226 38 220 34',n,sea,6)
+      + p('M139 144C130 101 198 93 219 136C237 181 156 203 139 144Z','@blue',ink,1.8)
+      + e(174,133,20,18,n,sky,1.8)+germ(174,133,8)
+      + p('M159 161Q153 143 172 153T197 142Q203 135 208 147Q202 178 159 161Z','#826db6',ink,1.4)
+      + c(294,57,31,'@blue',ink,2)
+      + c(297,56,23,'#9787c5',ink,1.7)
+      + rep(8,i=>g(`rotate(${45*i} 295 56)`,e(295,41,3,2,'#c4b0d9')))
+      + p('M291 93L281 113M305 92L318 105',n,sea,2,dash)
+      + antibody(269,124,188)+antibody(319,131,150)+germ(290,162,14)
+      + label(64,210,'第一道防线')+label(180,210,'第二道防线')+label(296,210,'第三道防线')
+    ),
+    points:[
+      [64,95,'皮肤','完整的皮肤能阻挡许多病原体进入人体。'],
+      [64,165,'黏膜','呼吸道黏膜的黏液能黏住异物，纤毛摆动有助于把它们清除。'],
+      [177,84,'杀菌物质','例如溶菌酶能破坏某些细菌的细胞壁。'],
+      [180,154,'吞噬细胞','能吞噬和消化侵入人体的许多病原体。'],
+      [295,56,'淋巴细胞','淋巴细胞参与特异性免疫，部分能形成记忆细胞。'],
+      [319,131,'抗体','由特定免疫细胞产生、能与相应抗原特异性结合的蛋白质。'],
+      [290,162,'抗原','图中病原体携带的某些物质能引起特异性免疫反应。']
+    ]
+  };
+
+  bio[8] = {
+    title:'风暴夜的调度台', npc:'值班员小岚',
+    intro:'泡椒，今晚有场码头救援演习。先认清药品包装，再来试试怎样通过电话把救护车引到白塔旁。',
+    ending:'调度台收到了位置、现场情况和联系方式！这是模拟演习。真实急症要及时求助，听从急救调度员的指导。',
+    facts:[
+      '安全用药要考虑病情、体质和药物作用等，充分发挥药物疗效，尽量避免不良反应。',
+      '处方药须凭执业医师或执业助理医师的处方购买和使用。非处方药标有 OTC，也需要按说明书或医嘱使用。',
+      '说明书应留心药品名称、成分、适应证、用法用量、禁忌、不良反应、注意事项、有效期和贮藏条件。过期药品不能使用。',
+      '在中国大陆，医疗急救电话是 120。遇紧急情况，注意现场安全，及时向成人和急救人员求助，说清地点、病情和联系方式。',
+      '心肺复苏、使用自动体外除颤器（AED）和止血等技能需要规范的实践培训。这里是识图与模拟通话，不会拨打真实电话。'
+    ],
+    svg:plate(8,
+      rect(9,15,342,189,20,'#ecf5e6','#95b9a5',1.6)
+      + rect(22,28,125,77,5,'@blue',ink,2.2)
+      + p('M23 52H146V83H23Z',white,n)
+      + e(53,48,25,14,'#09785a',white,2)
+      + label(53,53,'OTC',14,white)+label(80,79,'药品包装示意',12)
+      + rep(12,i=>rect(106+i*3,88,1+(i%2),10,0,ink,n))
+      + rect(22,116,124,72,6,'@paper',ink,2)
+      + label(81,133,'处 方 笺',13)
+      + label(49,161,'Rₓ',23,brown)
+      + p('M32 139H135M73 150H132M73 161H116M35 175H92M106 179Q115 165 116 178L132 170',n,'#8b8e93',1.5)
+      + p('M129 40H224L242 58V190H129Z','@paper',ink,2.2)
+      + p('M224 40V58H242Z',sand,ink,1.6)
+      + label(182,60,'说明书',15) + p('M141 67H230',n,sea,1.8)
+      + ['适应证','用法用量','禁忌','不良反应','有效期'].map((s,i)=>rect(137,74+i*22,95,18,5,i===2?'#ffe4d1':'#dcefe8',n)+label(173,87+i*22,s,12)).join('')
+      + rect(256,37,82,147,13,ink,'#0d252d',2)
+      + rect(262,44,70,133,10,'@mint',ink,1.5)
+      + rect(280,45,32,5,2,ink,n)
+      + label(297,76,'模拟',12) + label(297,105,'120',28)
+      + c(297,142,21,sea,white,2)
+      + p('M284 131Q284 126 291 129L295 135L292 139Q294 145 301 147L305 143L312 148Q311 156 304 156Q285 150 284 131Z',white,n)
+    ),
+    points:[
+      [99,43,'非处方药标识','包装上印着 OTC，表示可以不凭医师处方购买，使用时仍要遵守说明书或医嘱。'],
+      [83,154,'处方笺','处方是购买和使用处方药的依据，不能照搬他人的处方。'],
+      [218,83,'适应证','说明药物适用于哪些疾病或症状。'],
+      [218,127,'禁忌','说明在哪些情况下禁止使用这种药物。'],
+      [218,171,'有效期','标示药品在规定贮藏条件下可以使用的期限。'],
+      [297,141,'医疗急救电话','中国大陆的 120 用于紧急医疗求助，游戏里的电话仅作演示。']
+    ]
+  };
+})();
+
+</script><script>
+/* 泡椒的生命岛 · 健康与生态图解。坐标均为 360 × 220 图解中的局部坐标。 */
+(() => {
+  "use strict";
+  const BIO = window.BIO = window.BIO || {};
+  const ink="#173b42", teal="#16665c", gold="#ffd566", cream="#fff8df", coral="#ee644b", grass="#9bd271";
+  const rep = (n, fn) => Array.from({ length:n }, (_,i)=>fn(i)).join("");
+  const path=(d,fill="none",stroke=ink,width=2)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const dot=(x,y,r,fill,stroke="none",width=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`;
+  const box=(x,y,w,h,fill,stroke="none",r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+  const word=(x,y,t,size=12,c=ink)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="700" fill="${c}">${t}</text>`;
+  const group=(x,y,v,s=1,rot=0,cls="")=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"${cls?' class="'+cls+'"':""}>${v}</g>`;
+  function arrow(x,y,a,b,c=teal,width=2){
+    const angle=Math.atan2(b-y,a-x),len=Math.hypot(a-x,b-y);
+    return group(x,y,path(`M0 0H${len-5}`,"none",c,width)+path(`M${len-7} -4L${len} 0L${len-7} 4Z`,c,c,1),1,angle*180/Math.PI);
+  }
+  const sun=dot(0,0,12,gold,"#d98039")+rep(8,i=>group(0,0,path("M0-17V-21","none","#da8236",3),1,i*45));
+  const cloud=path("M-24 9Q-38 1-24-8Q-19-12-14-8C-14-23 10-28 16-9Q34-11 31 3Q30 8 21 9Z","#ffffed","#53999d",1.6);
+  const tree=path("M-3 0L-4-34H4L3 0Z","#bb7548")+path("M-19-20Q-27-26-16-37Q-18-50-3-54Q13-57 15-40Q25-33 20-24Q11-15-2-19Q-15-15-19-20Z","#66b777")+path("M-3-49Q-14-44-13-37","none","#d4e68d",4)+path("M0-13V-35M0-24L9-33M0-27L-7-32","none",teal);
+  const shrub=path("M0 0Q-24-1-23-9Q-22-20-12-16Q-9-27-1-25Q8-28 11-14Q22-17 23-6Q23 1 0 0Z",grass,teal,1.7);
+  const tuft=path("M-19 5Q-17-3-23-12Q-11-12-6 0Q-8-10-4-19Q2-15 3-1Q9-13 19-12Q15-6 13 6Z",grass,teal)+path("M-7 5L-14-4M1 5L-2-6M6 4L12-3","none",teal,1.5);
+  const fish=path("M-15 0Q-2-16 11-3L21-9L19 8L11 3Q-2 13-15 0Z","#fc9867")+dot(-6,-1,1.7,ink)+path("M-1-6Q5-1-1 5","none",cream,2);
+  const bug=path("M-7-4L-10-8M-8 0H-12M-7 4L-10 8M7-4L10-8M8 0H12M7 4L10 8M-2-10L-5-15M2-10L6-14","none",ink,1.6)+
+    box(-7,-11,14,22,"#91887a",ink,7)+rep(4,i=>path(`M-6 ${-6+i*4}q6 3 12 0`,"none","#443e3a",1.35))+dot(-2,-8,1,cream)+dot(2,-8,1,cream);
+  const bird=path("M-11 1L-30-20Q-14-23-2-8Q15-22 31-18L13 1L8 5L12 10L-9 10L-6 4Z","#a9784f")+
+    path("M-8 1Q-5-10 4-8Q11-8 11-3L18 0L9 2Q4 8-6 5Z",cream)+dot(6,-4,1.6,ink)+path("M10-3L19-1L13 3Z",gold);
+  const rabbit=path("M10 7Q-9 16-19 7Q-24-4-12-10Q-5-12 2-7L4-10Q-7-21-2-26Q4-30 10-14Q14-28 20-25Q23-19 15-10Q25-5 20 1Q17 5 10 4L15 9H3Z","#fff3ce")+
+    dot(-19,1,5,"white",ink)+dot(14,-4,1.8,ink)+path("M-4 9Q-2 3-8 2M1-23L6-15M16-21L13-15","none","#cf825b",2);
+  const mouse=path("M-12 4Q-31 2-22-7Q-17-11-16-4","none","#995848",2.3)+path("M-14 3Q-15-11-3-10L6-9L20 2Q11 9-5 8Q-12 8-14 3Z","#bc8e73")+
+    dot(3,-10,6,"#d19e85",ink)+dot(3,-10,3,"#f9b49c")+dot(12,-2,1.7,ink)+dot(20,2,2,ink);
+  const snake=path("M-21 5Q-18-2-8 3Q3 6 6 1Q7-3-1-4Q-11-5-5-15Q-2-20 5-18Q14-22 22-13Q15-7 6-11Q0-11 4-9Q18-8 15 5Q12 13-5 10Q-17 5-21 5Z","#57ae80")+
+    dot(14,-15,1.7,ink)+path("M20-13L28-11M27-11L31-13M27-11L30-9","none",coral,1.5);
+  const ball=dot(0,0,20,"#f98950",ink)+path("M-19 0H19M0-19V19M-12-15Q0 0-12 15M12-15Q0 0 12 15");
+  const moon=path("M5-21A22 22 0 1 0 21 8Q-12 13 5-21Z","#ffe38c",ink)+path("M18-23L21-15L29-13L21-10L18-3L15-10L7-13L15-15Z",cream,ink,1.2);
+  const plate=dot(0,0,23,cream,ink)+dot(0,0,18,"#a1ddd6",teal,1)+dot(-6,-7,8,grass,teal)+dot(7,-5,7,"#ed7b55",ink,1)+path("M-13 8Q-9-2 3 3Q11-1 14 8Q0 18-13 8Z",cream,ink,1);
+  const speech=path("M-23-5Q-23-14-14-14H14Q23-14 23-5V5Q23 14 13 14H-3L-15 22L-13 14Q-23 14-23 5Z","#82d5bb")+
+    rep(3,i=>dot(-10+i*10,0,2.6,ink));
+  const leaf=path("M0 0Q-1-22 18-23Q20-5 0 0Z",grass,teal,1.5)+path("M1-1L12-16","none",teal,1.3);
+  const cover=box(5,6,350,208,"#cbefea","none",18)+group(51,41,cloud,.7)+group(298,34,sun,.83)+
+    path("M5 120Q58 62 142 110Q223 39 355 111V189Q355 214 334 214H25Q5 214 5 191Z","#8bcf94","none")+
+    path("M5 171Q93 111 195 161Q255 122 355 156V194Q355 214 332 214H23Q5 214 5 196Z","#cfe88b","none");
+
+  // 9 · Time is represented by a twenty-four-hour ring, not a score for the student.
+  // 初中生睡眠目标、青少年中高强度身体活动建议（第9、10站）
+  // https://www.moe.gov.cn/srcsite/A06/s3321/202104/t20210401_523901.html
+  // https://www.sport.gov.cn/n20001280/n20745751/n20767277/c21359075/content.html
+  function clock(sleep,exercise){
+    const ring=(start,len,color)=>`<circle cx="180" cy="109" r="72" fill="none" stroke="${color}" stroke-width="21" pathLength="24" stroke-dasharray="${len} ${24-len}" transform="rotate(${start*15-90} 180 109)"/>`;
+    return dot(180,109,85,cream,ink)+ring(0,sleep,"#647aa3")+ring(sleep,exercise,coral)+ring(sleep+exercise,12,"#75c9ab")+ring(12+sleep+exercise,12-sleep-exercise,gold)+
+      rep(24,i=>group(180,109,path(`M0-83V-${i%6?79:70}`,"none",cream,2),1,i*15))+
+      dot(180,109,60,cream,ink)+word(180,104,"24",32)+word(180,126,"小时",14,teal)+
+      group(224,72,moon,.48)+group(137,147,sun,.45);
+  }
+  BIO[9]={
+    title:"找回消失的两小时",npc:"夜猫阿元",
+    intro:"泡椒，我把晚上留给了游戏，白天打球却直打哈欠。能帮我挪一挪时间吗？",
+    ending:"明早不用和闹钟打仗啦！每天的时间有限，睡眠、运动和放松都得留位置。",
+    facts:[
+      "健康涉及身体、心理和社会适应。心里有压力时，可以向信任的人倾诉或寻求帮助。",
+      "有些慢性病的发生与生活方式有关，如部分心血管疾病，长期坚持健康习惯有助于降低风险。",
+      "均衡膳食、规律作息、适量运动，远离烟草、酒精和毒品，合理安排上网时间。",
+      "我国初中生每天睡眠时间应达到9小时。青少年每天应累计至少60分钟中高强度身体活动。"
+    ],
+    svg:clock(9,1)+group(49,52,plate)+group(310,53,moon)+group(50,164,speech)+group(310,163,ball)+
+      word(49,95,"均衡膳食")+word(309,95,"规律睡眠")+word(50,204,"倾诉交流")+word(310,204,"适量运动"),
+    points:[
+      [77,32,"均衡膳食","食物多样、搭配合理，才能获得多种营养。"],
+      [277,36,"规律睡眠","固定作息并保证充足睡眠，有助于白天集中注意力。"],
+      [279,150,"适量运动","快走、打球等活动有助于增强心肺功能。"],
+      [78,147,"倾诉交流","能表达感受、与人合作，也是健康的重要表现。"],
+      [179,51,"一天的取舍","长时间盯屏幕可能挤占睡眠、运动和与人交往的时间。"]
+    ]
+  };
+  const podium=box(11,11,338,198,"#204856",ink,15)+path("M16 15H73L173 182H35Z M287 15H343L327 182H186Z","#fff3ae29","none")+
+    rep(9,i=>dot(44+i*34,24,5,i%2?gold:cream))+box(24,171,312,19,"#f7ba6e",ink)+box(34,190,292,12,"#a95c40",ink)+
+    path("M12 18Q14 11 23 11H45Q50 78 25 111L42 174H13Z M348 18Q347 11 338 11H315Q310 78 335 111L318 174H347Z",coral)+box(11,103,20,9,gold,ink)+box(329,103,20,9,gold,ink);
+  const chart=box(-26,-20,53,42,cream,ink)+rep(3,i=>box(-17+i*13,9-i*9,9,8+i*9,[coral,gold,teal][i],"none",1));
+  const action=group(0,-1,ball,.92);
+  const theatre=podium+word(180,54,"健康生活展演",17,cream)+
+    [speech,chart,action].map((v,i)=>group(87+i*93,108,box(-36,-35,72,85,i===1?"#fff3bb":"#fff7dc",ink,7)+v+word(0,39,["听需求","核资料","做示范"][i]))).join("")+
+    group(180,187,path("M-16 0H16M0-1V-22","none",ink,4)+dot(0,-23,7,cream,ink));
+  BIO[10]={
+    title:"开演前的三张海报",npc:"小导演栗子",
+    intro:"泡椒，幕布都挂好了！我想让同学们看完就能试一试，我们来排一次戏吧。",
+    ending:"台下有人邀我明天一起打球！从需求出发，核对证据，再给出能做到的行动，宣传才有用。",
+    facts:[
+      "先确定受众和主题，可以用匿名调查了解大家最希望解决的问题。",
+      "查阅教材、权威机构资料，核对数据的来源、日期和适用人群。",
+      "把健康知识编成短剧、海报或示范动作，说明理由，给出可行的建议。",
+      "分工排练，收集观众反馈，再修订方案。不能把一个小组的结果推给所有人。"
+    ],
+    svg:theatre,
+    points:[
+      [61,81,"了解需求","先听观众的困惑，才能确定宣传主题。"],
+      [155,81,"核对证据","图表应标清资料来源和调查人数。"],
+      [298,81,"动作示范","把建议改写成观众当天就能尝试的小行动。"],
+      [207,189,"演后反馈","邀请观众复述要点，找出仍不够清楚的地方。"]
+    ]
+  };
+
+  const litter=box(5,6,350,208,"#bce7dd","none",18)+group(295,41,sun)+group(210,39,cloud,.75)+
+    path("M5 145Q69 131 146 144Q261 137 355 142V193Q355 214 335 214H24Q5 214 5 193Z","#c9945f","none")+
+    path("M5 147Q52 123 107 136L181 148V211H22Q5 211 5 191Z","#826a51","none")+
+    group(95,143,tree,2.35)+group(43,142,shrub,.98)+group(141,145,shrub,.89)+group(218,144,tuft)+group(265,144,tuft,.71)+
+    path("M24 145Q56 97 97 142Z","#94b0a7")+path("M96 143Q98 167 75 171M95 154L115 180M101 163L131 161","none","#64462d",3)+
+    rep(4,i=>group(35+i*33,165+18*(i%2),bug,.81,i*54))+rep(4,i=>group(175+i*45,175+10*(i%2),leaf,.7,60+i*19))+
+    group(222,123,bug,.83,60)+path("M325 143L307 174M325 143L344 156M246 148L238 163","none","#936140",1.8);
+  BIO[11]={
+    title:"石头下的避光客",npc:"巡林员苔苔",
+    intro:"泡椒，潮虫总躲在石头下。是因为暗，还是因为湿？让咱们一次只改一个条件。",
+    ending:"三轮的结果都记好了。两边同样湿润时，模型里的潮虫更多地聚到暗处，这才方便比较光照的影响。",
+    facts:[
+      "生态因素包括非生物因素和生物因素。阳光、温度、水等属于非生物因素。",
+      "生物之间会出现捕食、竞争、合作、寄生等关系，都能影响生物的生活和分布。",
+      "生物既适应环境，也影响环境。例如，树冠遮阴能改变林下的光照条件。",
+      "对照实验只改变所研究的因素，其余条件尽量相同。重复观察并分析平均值，可减小偶然性。"
+    ],
+    svg:litter,
+    points:[
+      [271,36,"光照","光照是非生物因素，影响许多生物的活动和分布。"],
+      [128,40,"树冠","树叶遮挡阳光，让林下比空地更阴凉。"],
+      [32,126,"石块","石下往往比周围更暗、更湿，两个条件可能同时变化。"],
+      [104,185,"潮虫","潮虫也叫鼠妇，常生活在阴暗潮湿处。"],
+      [240,116,"生物因素","与潮虫争夺食物或捕食它的其他生物，也是环境的一部分。"]
+    ]
+  };
+
+  const species=[
+    [53,112,"草",tuft],[161,53,"兔",rabbit],[157,168,"鼠",mouse],[254,166,"蛇",snake],[303,63,"鹰",bird]
+  ];
+  const meals=[[0,1],[0,2],[1,4],[2,4],[2,3],[3,4]];
+  function web(edges){
+    const lines=edges.map(([i,j])=>{
+      const [x,y]=species[i],[a,b]=species[j],d=Math.atan2(b-y,a-x),dx=30*Math.cos(d),dy=30*Math.sin(d);
+      return arrow(x+dx,y+dy,a-dx,b-dy,teal,2.8);
+    }).join("");
+    return box(6,6,348,208,"#e1f3d7","none",18)+lines+
+      species.map(([x,y,name,pic])=>group(x,y,dot(0,0,26,cream,teal)+group(0,2,pic,.78)+word(0,43,name,13))).join("");
+  }
+  BIO[12]={
+    title:"谁偷走了食物网",npc:"草坡兔小铃",
+    intro:"泡椒，风把食物网的箭头都吹掉了！沿着一口食物的去向，帮我把草原重新连起来。",
+    ending:"六条线汇成一张网。鹰能沿几条途径得到能量，少了一个物种，其他成员也可能受到影响。",
+    facts:[
+      "生态系统是一定地域内生物与环境形成的统一整体，含生产者、消费者、分解者及非生物部分。",
+      "食物链从生产者开始，箭头从被吃者指向取食者。多条食物链彼此交错形成食物网。",
+      "物质可循环利用，能量沿食物链单向流动、逐级递减。一些难分解的有害物质可能沿食物链富集。",
+      "分解者把有机物分解为无机物等。生态系统有一定的自动调节能力，但这种能力有上限。"
+    ],
+    svg:web(meals),
+    points:[
+      [32,89,"生产者","草通过光合作用制造有机物，把光能转变为化学能。"],
+      [142,30,"植食动物","兔吃草，获取草中的有机物和能量。"],
+      [137,145,"食物网的分支","鼠既是蛇的食物，也是鹰的食物，连接了多条食物链。"],
+      [275,146,"捕食者也是猎物","蛇吃鼠，蛇也可能被鹰捕食。"],
+      [325,39,"高营养级消费者","鹰可以通过不同长度的食物链获取能量。"]
+    ]
+  };
+
+
+  const landscape=box(4,5,352,210,"#c0eaea","none",15)+group(70,35,cloud,.77)+group(313,36,sun,.85)+group(210,42,bird,.64)+
+    path("M5 112L71 48L108 93L143 61L244 153L6 165Z","#67988d","none")+
+    path("M45 74L71 48L92 74L75 68L61 79L64 67Z M121 79L143 61L164 81L141 75L135 84Z",cream,"none")+
+    path("M4 127Q50 108 119 112Q218 119 242 146L243 205H13L4 193Z","#b8db7c","none")+
+    path("M4 159Q87 150 144 165Q224 170 268 191V214H23Q4 214 4 194Z","#c2915d","none")+
+    path("M72 92Q70 116 117 122Q160 134 116 139Q111 159 211 158L246 143H356V198Q356 215 335 215H238L204 173Q67 159 97 139Q137 133 94 124Q61 115 72 92Z","#66bccd","none")+
+    path("M211 158L246 143H356M117 144Q131 153 189 153","none","#f6fdf0",3)+group(34,145,tree,1.07)+group(63,146,tree,.71)+group(174,132,tree,.9)+group(200,140,shrub,.76)+
+    rep(13,i=>dot(16+(i*53)%179,175+i%4*9,i%3+1,"#936247"))+group(273,184,fish)+group(321,165,fish,.64)+
+    rep(6,i=>path(`M${211+(i*27)%114} ${75+i%3*17}l-4 10`,"none","#549fbc",2));
+  BIO[13]={
+    title:"一滴水的大旅行",npc:"云邮差点点",
+    intro:"泡椒，我从云里掉下来，还能回到天上吗？跟我从山坡一路滑到海边吧！",
+    ending:"我又变成云滴了！水在各处往返，物质流动也把陆地、海洋等生态系统联系起来。",
+    facts:[
+      "生物圈是地球上所有生物及其生存环境构成的统一整体，也是地球上最大的生态系统。",
+      "生物圈的范围包括大气圈的底部、水圈的大部和岩石圈的表面。",
+      "森林、草原、湿地、海洋、淡水、农田和城市等生态系统，各有不同的特点和作用。",
+      "水循环、生物迁移等过程让不同生态系统紧密相连，不同地区的环境变化也可能互相影响。"
+    ],
+    svg:landscape,
+    points:[
+      [177,37,"大气圈底部","鸟类、昆虫等在低层大气中活动。"],
+      [45,174,"岩石圈表面","岩石圈表面的土壤是许多生物的家园。"],
+      [95,100,"森林生态系统","森林具有涵养水源、保持水土等作用。"],
+      [153,136,"淡水生态系统","河流把上游和下游连接起来，也把一部分物质带入海洋。"],
+      [299,187,"水圈大部","海洋、河流、湖泊等水域中都有许多生物。"]
+    ]
+  };
+
+  function jar(mask=15,night=false){
+    const content=[
+      path("M100 103Q125 99 167 105Q222 99 261 103V177Q261 198 239 198H121Q100 198 100 177Z","#a2dedb","none")+
+      path("M100 179Q128 170 168 179Q217 170 261 179Q260 198 239 198H121Q104 198 100 179Z","#c79962","none")+
+      rep(5,i=>dot(123+i*27,187-i%2*3,4,"#927050"))+(night?group(309,46,moon,.86):group(309,46,sun,1.07)+arrow(280,62,233,110,"#d78b2f",3)),
+      rep(4,i=>group(120+i*18,175,path("M0 0Q9-19-5-52","none",teal,3)+group(-3,-33,leaf,.78,14)+group(1,-12,leaf,.96,-74),.72+(i%3)*.18))+
+      rep(5,i=>dot(136+i*8,123-i*6,i%2+2,"none","#fffef5")),
+      group(218,139,fish,1.04)+dot(188,128,3,"none","#fcffff")+dot(183,117,4,"none","#fcffff"),
+      group(276,167,dot(0,0,31,"#ffedb5",ink)+rep(6,i=>group((i%3-1)*14,Math.floor(i/3)*20-10,box(-4,-7,8,14,i%2?"#a391ce":"#ee9972",ink,4),.84,i*36)))+
+      path("M248 181L210 185L247 155","none",ink,1.5)+word(303,212,"局部放大",11,night?cream:ink)
+    ];
+    return box(112,24,137,22,"#ba7f45",ink)+rep(8,i=>dot(120+17*i,32+i%2*7,1.6,"#83592f"))+
+      path("M108 47H251V58L267 74V178Q267 205 239 205H122Q93 205 93 178V74L108 59Z","#deeddf",ink,2.5)+
+      box(102,44,156,11,"#b8d4cb",ink)+content.filter((_,i)=>mask&(1<<i)).join("")+path("M110 84V125M111 138V153M249 89V103","none","#fffc",5)+
+      (mask===15?arrow(91,127,50,127,"#c67e45",3)+word(49,151,"热量",12,night?cream:ink):"");
+  }
+  BIO[14]={
+    title:"装进瓶里的小世界",npc:"模型师琥珀",
+    intro:"泡椒，我的生态瓶模型散架了。帮我找回失踪的角色，再看看光和物质各自去了哪儿。",
+    ending:"拼好啦！物质在系统内循环，能量持续输入，也会以热量等形式散失。模型有边界，调节能力也有限。",
+    facts:[
+      "生态瓶可以模拟小型生态系统，模型保留关键成分，也简化了真实环境。",
+      "绿色植物能进行光合作用，消费者取食其他生物，分解者促使有机物中的物质回到环境中。",
+      "瓶中物质可以循环利用，能量却需要持续输入。植物白天和夜晚都进行呼吸作用。",
+      "项目需要提出问题、绘制设计图、展示模型、记录现象和评价改进，不能用一次观察断言长期稳定。"
+    ],
+    svg:jar(),
+    points:[
+      [286,24,"光能输入","光是这个模拟生态系统的主要外来能量来源。"],
+      [161,79,"非生物部分","空气、水和无机盐等是生命活动需要的环境条件。"],
+      [112,159,"生产者","水草利用光能制造有机物，也进行呼吸作用。"],
+      [238,123,"消费者","示意图中的植食性鱼依靠其他生物获得有机物。"],
+      [306,150,"分解者","部分细菌和真菌等分解有机物，促进物质循环。"],
+      [61,106,"能量散失","生物在呼吸作用等过程中，部分能量以热量形式散失。"]
+    ]
+  };
+
+  function watershed(clean=0){
+    const repaired=i=>Boolean(clean&(1<<i));
+    const river=["#4ea7c4","#709ca0","#939478","#988260"][[0,1,2].filter(i=>!repaired(i)).length];
+    return box(4,5,352,210,"#d1ede0","none",18)+group(212,34,cloud,.73)+group(51,30,sun,.69)+
+      path("M5 76L46 48L96 79L158 35L255 100L355 78V189H5Z","#81ae83","none")+
+      path("M5 99Q100 60 193 113L355 85V183H5Z","#c9de86","none")+
+      path("M5 148Q106 121 192 151Q275 174 355 145V198Q355 215 337 215H21Q5 215 5 198Z",river,"none")+
+      box(33,85,80,32,"#e79b64",ink)+path("M32 88L55 70V86L81 70V86L114 71V88Z","#ca7252")+
+      box(42,52,13,25,"#9a7260",ink,1)+rep(4,i=>box(40+i*18,94,10,13,"#ffdc8d",ink,1))+
+      path("M89 113V132H123V153","none",ink,10)+path("M89 113V132H123V153","none","#9aafb3",6)+
+      (repaired(0)?box(53,120,47,20,"#69b79c",ink)+word(77,134,"处理",11):path("M123 155q0 10 24 16","none","#66594a",6))+
+      path("M135 103Q167 67 227 95L197 133L139 124Z","#d3a360","#8f693e",1.6)+rep(5,i=>path(`M${141+i*17} 109l16-15`,"none","#8f693e",3))+
+      (repaired(1)?rep(4,i=>group(147+i*20,137+i*3,tuft,.72)):rep(3,i=>arrow(149+i*19,116,162+i*19,156,"#ab663a",2)))+
+      (repaired(2)?rep(4,i=>group(253+i*24,129+i%2*9,tree,.82+i%2*.35)):rep(3,i=>group(258+i*33,115+i%2*14,box(-8,-12,16,16,"#9d6039",ink)+box(-11,-15,22,7,"#f4c378",ink))))+
+      rep(11,i=>path(`M${12+i*31} ${187+8*Math.sin(i)}h16`,"none","#fff6d660",2))+
+      group(76,171,fish,.85)+group(292,193,fish,.67)+
+      (clean===7?group(216,179,fish,.9)+group(304,68,bird,.67):"");
+  }
+  BIO[15]={
+    title:"小河为什么变了色",npc:"河湾水獭小木",
+    intro:"泡椒，一下大雨，下游就浑了。上游的工厂、农田和山坡，咱们得一起看看。",
+    ending:"河水在模型里慢慢变清。现实中还要持续监测，眼睛看不出水里所有的污染物。",
+    facts:[
+      "人类活动既可能破坏环境，也能通过污染防治、植被恢复等让环境改善。",
+      "过度砍伐可能造成水土流失，污染物可沿河流扩散，改变其他地区的生物生存条件。",
+      "大量氮、磷等进入水体可能使水体富营养化，造成水中缺氧，影响鱼类等生物。",
+      "分析环境变化需要比较不同时间和地点的资料，考虑多种原因，区分观察事实与推测。"
+    ],
+    svg:watershed(),
+    points:[
+      [61,66,"工业排水","未经妥善处理的工业废水可能污染河流。"],
+      [170,86,"农田径流","降雨形成的地表径流可能带走土壤及过量的肥料。"],
+      [282,96,"植被减少","失去植被保护的坡地，更容易被雨水冲刷。"],
+      [191,174,"下游水体","来自上游的泥沙和污染物，可能在下游累积。"],
+      [315,175,"水生动物","水中溶解氧减少时，鱼类等动物可能受到影响。"]
+    ]
+  };
+
+  const forest=cover+rep(2,i=>group(36+i*226,140,rep(3,j=>group(30*j,-13*(j%2),tree,1.1+(j%2)*.38))))+
+    path("M152 73L205 73L239 215H128Z","#697d82",ink,1.5)+rep(6,i=>box(177,81+i*23,5,12,cream,"none",0));
+  const span=path("M86 132Q178 90 284 132V159Q191 118 86 159Z","#d7ae73",ink)+
+    path("M86 126Q178 84 284 126V144Q191 105 86 144Z","#86c871",teal)+
+    rep(5,i=>group(128+27*i,117+(i-2)**2*2,tuft,.59));
+  const overpass=span+group(116,126,rabbit,.56)+arrow(142,128,248,128,teal,2.5);
+  BIO[16]={
+    title:"让森林重新握手",npc:"护林员小栎",
+    intro:"泡椒，两片树林被道路分开了。帮小兔找条安全的绿色通道，回到同伴身边吧。",
+    ending:"兔子过桥啦！恢复生境连接能帮助动物迁移。保护一片森林，也要守住它与周围环境的联系。",
+    facts:[
+      "生态安全关系到生态系统的稳定和人类的生存发展，维护生态安全需要保护生物多样性。",
+      "建立自然保护地、保护生物的栖息环境，是保护生物多样性的重要措施。",
+      "防范外来物种入侵，不随意引入、丢弃或放生外来生物，减少对本地生态系统的干扰。",
+      "植树护林、恢复湿地、节约资源、绿色出行等有助于保护环境。恢复工程要因地制宜并长期评估。"
+    ],
+    svg:forest+overpass+group(305,158,rabbit,.9)+group(47,166,shrub),
+    points:[
+      [60,74,"栖息地","动物从栖息地获取食物、隐蔽场所和繁殖空间。"],
+      [157,95,"道路分隔","道路等设施可能使原先相连的栖息地变得破碎。"],
+      [206,137,"生态廊道","恢复连续的栖息环境，有助于动物迁移和种群之间的基因交流。"],
+      [309,113,"本地植被","恢复适合当地环境的植被，有助于维持多种生物的生活空间。"],
+      [279,170,"跟踪观察","监测哪些动物使用通道，才能评估它是否真正发挥作用。"]
+    ]
+  };
+
+
+  // Eight stations share only the controls and life cycle. Each has its own model.
+  const key=(id,text,style="",disabled=false,label=text)=>`<button type="button" data-lab="${id}" aria-label="${label}" class="gamekey ${style}" ${disabled?"disabled":""}>${text}</button>`;
+  const hit=(id,x,y,name,sel=false)=>`<button type="button" data-lab="${id}" aria-label="${name}" class="nature-hit ${sel?"nature-picked":""}" style="left:${x/3.6}%;top:${y/2.2}%"></button>`;
+  const motion=(svg,from,to,ms=520)=>`<g transform="translate(${to.join(" ")})"><animateTransform attributeName="transform" type="translate" from="${from.join(" ")}" to="${to.join(" ")}" dur="${ms}ms" fill="freeze"/>${svg}</g>`;
+  window.natureLab=function(root,id,win){
+    let finished=false,disposed=false,play,hint;
+    root.innerHTML='<div class="labBoard nature"><h3></h3><p class="task"></p><div class="nature-view"></div><div class="nature-keys"></div><div class="reply" role="status"></div><button type="button" class="little" data-lab="hint">需要线索</button></div>';
+    const q=s=>root.querySelector(s),view=q(".nature-view"),keys=q(".nature-keys");
+    function start(title,task,tip){
+      q("h3").textContent=title;
+      q(".task").textContent=task;
+      hint=tip;
+    }
+    function show(scene,buttons="",spots=""){
+      view.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" aria-hidden="true">${scene}</svg>${spots}`;
+      keys.innerHTML=buttons;
+    }
+    function showNote(msg,ok=true){
+      q(".reply").textContent=msg;
+      q(".reply").classList.toggle("try",!ok);
+    }
+    function finish(msg){
+      finished=true;
+      q(".little").hidden=true;
+      view.querySelectorAll(".nature-hit").forEach(el=>el.remove());
+      keys.innerHTML=key("done","带着发现回岛","gold");
+      showNote(msg);
+      q('[data-lab="done"]').focus({preventScroll:true});
+    }
+    function cleanup(){
+      disposed=true;
+      root.removeEventListener("click",interact);
+    }
+    function interact(ev){
+      const btn=ev.target.closest("[data-lab]");
+      if(!btn||disposed||btn.disabled)return;
+      const k=btn.dataset.lab;
+      if(finished){
+        if(k==="done"){cleanup();win();}
+      }else if(k==="hint")showNote(hint());
+      else{
+        play(k);
+        if(!finished&&ev.detail===0){
+          const candidate=q(`[data-lab="${k}"]:not(:disabled)`)||q(".nature-keys button:not(:disabled)")||q(".nature-hit");
+          candidate?.focus({preventScroll:true});
+        }
+      }
+    }
+    root.addEventListener("click",interact);
+    function planner(){
+      let sleep=7,sport=.5;
+      start("拨动一天的时钟","每格半小时。把空闲时间分给睡眠和中高强度身体活动，争取还留出一小时放松。",()=>sleep<9?"用蓝色的睡眠加号，把睡眠调到 9 小时。":sport<1?"把运动调到 1 小时，相当于累计 60 分钟。":"从超过目标的项目里拨一些时间给放松。");
+      function draw(){
+        const left=12-sleep-sport;
+        function row(id,title,n,c,min){
+          return `<div class="nature-row"><i style="background:${c}"></i>${title}${key(id+"-","−","",n===min,title+"减少半小时")}<strong>${n} 小时</strong>${key(id+"+","＋","",!left,title+"增加半小时")}</div>`;
+        }
+        show(clock(sleep,sport)+group(39,63,moon,.82)+group(318,64,ball,.84)+
+          word(41,108,"睡眠")+word(318,108,"运动")+
+          word(43,152,"固定",12,teal)+word(43,171,"12 小时",14,teal)+
+          word(318,152,"空闲",12,"#895523")+word(318,171,left+" 小时",14,"#895523"),
+          row("sleep","睡眠",sleep,"#647aa3",7)+row("sport","运动",sport,coral,.5));
+      }
+      play=k=>{
+        const delta=k.endsWith("+") ? .5 : -.5;
+        if(k.startsWith("sleep"))sleep+=delta;
+        else sport+=delta;
+        draw();
+        if(sleep>=9&&sport>=1&&sleep+sport<=11)finish(`分配完成！睡眠 ${sleep} 小时，运动累计 ${sport*60} 分钟，还留了 ${12-sleep-sport} 小时放松。`);
+        else showNote(sleep+sport>11?"快挤掉放松的时间了，试试减去超过目标的部分。":sleep<9?"初中生每天应睡够 9 小时。":"运动目标是一天累计至少 60 分钟。");
+      };
+      draw();showNote("阿元已为上课、吃饭、通勤等留出 12 小时。睡眠目标 9 小时，运动目标至少 1 小时。");
+    }
+    function stage(){
+      const labels=["听需求","核资料","做示范"],photos=[speech,chart,action];
+      const lines=["台下有人问，放学后总想坐着玩，怎么动起来？","查阅青少年身体活动建议，全天累计至少 60 分钟中高强度活动。","下课来打球吧！从课间和放学后的活动开始，分段累计运动时间。"];
+      let order=[];
+      start("导演的排练场","点海报安排出场顺序，再点一次可撤下。按下开演，听听观众的反应。",()=>"先听听烦恼，再拿资料说明，最后演示一个可以做到的行动。");
+      function draw(){
+        const tiles=rep(3,i=>{
+          const n=order[i];
+          return group(87+93*i,108,box(-36,-35,72,85,n===undefined?"#427479":cream,ink,7)+(n===undefined?word(0,14,"第"+"一二三"[i]+"幕",14,cream):photos[n]+word(0,39,labels[n])));
+        });
+        show(podium+word(180,52,"动起来，一起打球吧",16,cream)+tiles+
+          group(180,188,path("M-16 0H16M0-1V-22","none",ink,4)+dot(0,-23,7,cream,ink)),
+          [2,0,1].map(i=>key("cue"+i,(order.includes(i)?"撤下":"")+labels[i],order.includes(i)?"nature-muted":"")).join("")+key("go","开演","gold",order.length<3));
+      }
+      play=k=>{
+        if(k==="go"){
+          if(order.join("")==="012"){
+            show(theatre+rep(7,i=>motion(dot(0,0,4,i%2?gold:grass),[26+i*51,35],[30+i*50,172+i%3*9],900)));
+            finish("观众跟着练起来了！听清烦恼、讲明依据、示范行动，再收集反馈改进。");
+          }else{
+            const first=order[0];
+            order=[];draw();showNote(first!==0?"观众还没说出困惑呢！把听需求放在第一幕，重排一遍。":"先说明建议的依据，再来示范。海报已撤下，再排一遍吧。",false);
+          }
+        }else{
+          const i=Number(k.slice(3)),added=!order.includes(i);
+          order=added?[...order,i]:order.filter(n=>n!==i);draw();
+          showNote(added?lines[i]:"海报已收回，可以重新安排。");
+        }
+      };
+      draw();showNote("本场主题是“动起来”。三张海报都挂好后就能开演。");
+    }
+    function woodlice(){
+      const light=[true,true],wet=[true,false],counts=[8,7,9];
+      let n=0;
+      const guide=()=>!wet[0]||!wet[1]?"将两侧都调为湿润，温度等条件保持一样。":light[0]===light[1]?"只改变光照。关掉其中一侧的灯，另一侧保持亮着。":"连续记录三轮，比较明处和暗处的潮虫数。";
+      start("潮虫去哪儿了","切换两侧的光和湿度，只比较光的影响。模型中有 10 只虚拟潮虫，记下三轮分布。",guide);
+      function draw(){
+        const sides=rep(2,i=>{
+          const total=n?(light[i]?10-counts[n-1]:counts[n-1]):5;
+          const c=light[i]?ink:cream;
+          return group(10+172*i,8,box(0,0,167,170,light[i]?"#ffedb6":"#3c6170",ink,12)+
+            group(30,26,light[i]?sun:moon,.71)+word(102,31,`${i?"右":"左"}侧 · ${light[i]?"明":"暗"}`,14,c)+
+            box(6,53,155,88,wet[i]?"#bde1d6":"#d8b57c","none",8)+
+            rep(total,j=>motion(group(0,0,bug,.84,j*33),[78,92],[22+j%5*30,76+Math.floor(j/5)*36],340))+
+            word(83,160,(wet[i]?"湿润":"偏干")+" · "+total+" 只",13,c));
+        });
+        const records=rep(3,i=>word(62+118*i,203,`第${i+1}轮  ${n>i?counts[i]+" ∶ "+(10-counts[i]):"待记"}`,12));
+        const controls=n?"":rep(2,i=>`<div class="nature-side">${key("light"+i,(i?"右":"左")+(light[i]?"关灯":"开灯"))}${key("wet"+i,wet[i]?"调干":"调湿","",false,(i?"右侧":"左侧")+(wet[i]?"调干":"调湿"))}</div>`);
+        show(sides+records,controls+key("record",`记录第 ${Math.min(3,n+1)} 轮`,"gold"));
+      }
+      play=k=>{
+        if(k==="record"){
+          if(!wet[0]||!wet[1]||light[0]===light[1]){showNote(guide(),false);return;}
+          n++;draw();
+          if(n===3)finish("三轮模拟平均值为暗处 8 只、明处 2 只。在其他条件相同时，潮虫更倾向待在暗处。");
+          else showNote(`模拟记录按“暗处 ∶ 明处”显示，本轮 ${counts[n-1]} ∶ ${10-counts[n-1]}。条件已固定，再观察一次。`);
+        }else{
+          const i=Number(k.slice(-1)),what=k.startsWith("light")?light:wet;
+          what[i]=!what[i];draw();showNote(guide());
+        }
+      };
+      draw();showNote("模型两侧的温度相同。先让两侧同样湿润，再让一边亮、一边暗。");
+    }
+    function food(){
+      let source=null;
+      const made=[];
+      const name=i=>species[i][2];
+      start("沿食物的方向连线","先点被吃的生物，再点吃它的生物。用这五种生物连出图中的六条取食关系。",()=>{
+        const pair=meals.find(p=>!made.includes(p));
+        return `试试先点${name(pair[0])}，再点${name(pair[1])}。${source!==null?"再点一次发光的生物可取消选择。":""}`;
+      });
+      function draw(){
+        show(web(made),`<b>已连 ${made.length} / 6 条</b>`,species.map(([x,y,s],i)=>hit("animal"+i,x,y,s,i===source)).join(""));
+      }
+      play=k=>{
+        const target=Number(k.slice(6));
+        if(source===null){source=target;showNote(`谁会吃${name(source)}？点它就能连线，再点${name(source)}可取消。`);}
+        else{
+          const pair=meals.find(([a,b])=>a===source&&b===target);
+          if(source===target)showNote("已取消。请选择一份食物。");
+          else if(!pair)showNote(meals.some(([a,b])=>b===source&&a===target)?"方向反了！箭头从食物指向取食者。":"这张草原食物网没有这条线。换一对试试。",false);
+          else if(made.includes(pair))showNote("这条线已经有了，再找一条。");
+          else{made.push(pair);showNote(`${name(source)} → ${name(target)}。${name(target)}从${name(source)}那里获得物质和能量。`);}
+          source=null;
+        }
+        draw();
+        if(made.length===6)finish("食物网修复了！从草到鹰共能走三条食物链，其中最长的一条经过鼠和蛇。");
+      };
+      draw();showNote("草被兔吃，箭头就从草指向兔。先试试这条线。");
+    }
+
+    function water(){
+      let step=0;
+      const route=[[70,32,"云层"],[70,90,"山坡"],[118,145,"溪流"],[287,165,"海洋"],[281,43,"水汽"],[70,32,"云层"]];
+      const clues=["高空的小水滴聚集，变大后落向山坡。","雨水沿着地表汇入山下的溪流。","跟着河水往东，流入咸咸的大海。","太阳提供能量，海水蒸发成水蒸气，进入空气。","湿空气随风移动，水蒸气遇冷凝结，回到云层。"];
+      const drop=path("M0-15Q22 11 0 13Q-22 11 0-15Z","#337bb7",cream,2.5)+dot(-3,4,2.5,"white");
+      start("水滴邮差的航线","依照水滴的口信，点下一站的金色圆圈，跟它走完这条水循环路线。",()=>`点${route[step+1][2]}，让水滴继续旅行。`);
+      function draw(){
+        let art=landscape,spots="";
+        for(let i=1;i<=step;i++){
+          const a=route[i-1],b=route[i];
+          art+=arrow(a[0],a[1],b[0],b[1],"#21779a",3);
+        }
+        route.slice(0,5).forEach(([x,y,label],i)=>{
+          if(step%5===i||step===5)return;
+          art+=dot(x,y,14,gold,ink)+dot(x,y,4,ink)+word(x,y===165?y+33:y+30,label,12);
+          spots+=hit("stop"+i,x,y,label);
+        });
+        const a=route[Math.max(step-1,0)].slice(0,2),b=route[step].slice(0,2);
+        art+=motion(step===4?rep(4,i=>dot(i*7-9,i%2*8-5,4,"#fff8df",teal,1)):drop,a,b,670);
+        show(art,`<b>${route[step][2]} · 已走 ${step} / 5 段</b>`,spots);
+      }
+      play=k=>{
+        if(Number(k.slice(4))!==(step+1)%5){showNote("再看看口信。"+clues[step],false);return;}
+        step++;draw();
+        if(step===5)finish("一滴水把陆地、海洋和大气连在了一起。各个生态系统之间会相互影响。");
+        else showNote(clues[step]);
+      };
+      draw();showNote(clues[0]);
+    }
+    function bottle(){
+      const parts=["光和环境","水草","小鱼图标","分解者"];
+      const notes=["光提供能量。水、空气等为生物提供生存条件。","水草是生产者。它能利用光能制造有机物。","图中的小鱼代表消费者，能从食物中获得物质和能量。","分解者使有机物中的一些物质回到环境，供生产者重新利用。"];
+      let mask=0;
+      start("修复生态瓶图纸","点亮四张图层，找回生态系统的组成。再切换到夜景，看看能量和物质的去向。",()=>mask===15?"切换到夜景，留意植物的呼吸作用。":"点亮未修复的图层，每个角色都要登场。");
+      function draw(){
+        const tags=parts.map((s,i)=>key("layer"+i,(mask&(1<<i)?"已补 · ":"")+s,"",mask&(1<<i))).join("");
+        show(jar(mask)+word(58,32,"模型图",13,teal),mask===15?key("night","切到夜景","gold"):tags);
+      }
+      play=k=>{
+        if(k==="night"){
+          show(box(5,5,350,210,"#315866","none",16)+jar(15,true)+word(47,36,"夜间",14,cream)+word(176,90,"生物仍在呼吸",13));
+          finish("夜里没有阳光，水草也要呼吸。物质可以循环，能量需要持续输入，热量会向外散失。");
+        }else{
+          const i=Number(k.slice(5));mask|=1<<i;draw();showNote(notes[i]+(mask===15?"图纸完整了，去看看夜景吧。":""));
+        }
+      };
+      draw();showNote("这里只拼虚拟图纸，用图标表示不同角色。模型省略了真实环境中的许多细节。");
+    }
+    function river(){
+      const measures=["处理废水","建缓冲带","恢复植被"];
+      const why=["工厂改进废水处理，减少向河流排放的污染物。","田边的植被缓冲带能拦截部分泥沙和随水流失的养分。","山坡上的植被有助于减缓地表径流，保持水土。"];
+      let mask=0,rain=false;
+      start("雨后的河湾","在上游布置三项治理措施。模拟一场雨，观察雨水把什么带进了河里。",()=>mask===7?"再下一场雨，比较河道变化。":"把工厂废水、农田径流、坡地水土流失三个问题都照顾到。");
+      const shower=()=>`<g opacity=".72">${rep(54,i=>motion(path("M0 0l-6 12","none","#508bb3",1.8),[20+(i*79)%334,12+(i*83)%103],[6+(i*79)%334,93+(i*83)%103],360+i%6*85))}</g>`;
+      function draw(){
+        show(watershed(mask)+(rain?shower():""),
+          measures.map((s,i)=>key("fix"+i,s,"",mask&(1<<i))).join("")+key("rain","模拟降雨","gold"));
+      }
+      play=k=>{
+        rain=k==="rain";
+        if(rain){
+          draw();
+          if(mask===7)finish("三处都得到治理，模型中的河水变清了。水色只是示意，判断水质还需要监测数据。");
+          else showNote((!(mask&4)?"裸露山坡的泥沙被雨水冲进河里。":!(mask&2)?"雨水仍会把农田中的部分养分带进河里。":"工厂排出的废水还没经过处理。")+"继续布置措施吧。");
+        }else{
+          const i=Number(k.slice(3));mask|=1<<i;draw();showNote(why[i]+(mask===7?"再模拟一场雨吧。":""));
+        }
+      };
+      draw();showNote("可以随时模拟降雨。这里用河水颜色表示环境压力的变化。");
+    }
+    function crossing(){
+      const offset=[1,-1,1];
+      const ends=[86,152,218,285];
+      start("把断桥接起来","点击左、中、右桥段调节高度。让三段桥面上的箭头沿虚线对齐，给动物留出通道。",()=>{
+        const i=offset.findIndex(d=>d!==0);
+        return `再点${offset[i]>0?"两":"一"}次${"左中右"[i]}段，让箭头对齐虚线。`;
+      });
+      function draw(done=false){
+        const art=rep(3,i=>{
+          const x=ends[i],w=ends[i+1]-x;
+          return `<svg x="${x}" y="${80+offset[i]*31}" width="${w}" height="85" viewBox="${x} 80 ${w} 85">${overpass}</svg>`;
+        });
+        const line='<path d="M66 128H302" fill="none" stroke="#fff8df" stroke-dasharray="6 4" stroke-width="3"/>';
+        show(forest+group(304,148,rabbit,.74)+group(46,164,shrub)+
+          (done?span+motion(group(0,0,rabbit,.61),[98,124],[270,124],1150):art+line+
+            rep(3,i=>group(119+66*i,196,dot(0,0,13,offset[i]?gold:grass,ink)+word(0,5,offset[i]===0?"齐":"左中右"[i],13)))),
+          rep(3,i=>key("seg"+i,"左中右"[i]+"段"+(offset[i]===0?" · 已对齐":""),"",!offset[i])),
+          rep(3,i=>offset[i]?hit("seg"+i,119+66*i,128+offset[i]*31,"调节"+"左中右"[i]+"桥段"):""));
+      }
+      play=k=>{
+        const i=Number(k.slice(3));
+        offset[i]=offset[i]===1?-1:offset[i]+1;
+        const done=offset.every(d=>!d);
+        draw(done);
+        if(done)finish("森林重新连通了！生态廊道可以减轻栖息地破碎化的影响，还要长期观察动物是否使用它。");
+        else showNote(offset[i]?"这段偏高，再点一次就能落到虚线上。":`已接好 ${offset.filter(d=>!d).length} 段。移动其他桥段，让桥面连成一条通道。`);
+      };
+      draw();showNote("桥段会在低、高、居中三个位置之间切换。对齐的桥段会自动固定。");
+    }
+    [planner,stage,woodlice,food,water,bottle,river,crossing][id-9]();
+    return cleanup;
+  };
+})();
+
+</script>
+<script>
+/* 泡椒的生命岛 • Pixel scenery and independent sprite rigs.
+   720 × 480 logical pixels. The caller owns camera and UI. */
+(() => {
+  "use strict";
+  const {sin,cos,round:R,floor:F,sqrt,max,min,abs,hypot,PI}=Math;
+  const W=720,H=480, tau=PI*2, navy='#182f45',cream='#fff7cf',gold='#ffca53',red='#ed4633';
+  const sites=[[195,247],[327,126],[450,328],[586,183]];
+  const colors=[
+    // ocean, shoals, surf, wet sand, beach, path, grass, grass light, grass shade, tree outline, shade, middle, top, rim
+    '10587a 138fad 38cacc 98efdb e5b072 f8d593 fce3a8 8ec95a acdb68 60b569 174d4a 117262 22a768 71c746 c9eb68',
+    '285478 327e9a 6cbdba bce8ce d5905e f5c276 ffdf9b dfa252 f5bc5a b78145 6b3c39 a9462d de6926 fda834 ffe16d',
+    '165b6a 23818a 51b7a9 9be2cb d99867 f5cd8a f7dea1 79c58a a0d984 45a583 18485d 186974 329f80 81c355 d8ef8c',
+    '112455 16477e 1a7fa6 60cfd5 6a6596 9a86a0 b59daa 417598 508ca0 315983 191f50 293b76 3262a0 4287a4 61dad4'
+  ].map(row=>row.split(' ').map(k=>'#'+k));
+  const mix=(a,b,n)=>{
+    const x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16);
+    const k=i=>R((x>>i&255)*(1-n)+(y>>i&255)*n);
+    return '#'+((1<<24)+(k(16)<<16)+(k(8)<<8)+k(0)).toString(16).slice(1);
+  };
+  function seedRandom(seed) {
+    return (n=1)=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return n*seed/4294967296;};
+  }
+  function pen(c){
+    const r=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(R(x),R(y),R(w),R(h));};
+    function line(x,y,u,v,col,size=1){
+      const count=max(1,Math.ceil(max(abs(u-x),abs(v-y))));
+      for(let i=0;i<=count;i++)r(x+(u-x)*i/count,y+(v-y)*i/count,size,size,col);
+    }
+    function oval(x,y,a,b,col) {
+      a=max(0,R(a));b=max(1,R(b));
+      for(let dy=-b;dy<=b;dy++){
+        let m=R(a*sqrt(1-dy*dy/(b*b)));r(x-m,y+dy,2*m+1,1,col);
+      }
+    }
+    function poly(col,...pts){
+      const yy=pts.filter((_,i)=>i%2);
+      for(let y=F(min(...yy));y<max(...yy);y++){
+        const cut=[];
+        for(let i=0,j=pts.length-2;i<pts.length;j=i,i+=2){
+          let a=pts[i+1],b=pts[j+1];
+          if((a>y)!==(b>y))cut.push(pts[i]+(pts[j]-pts[i])*(y-a)/(b-a));
+        }
+        cut.sort((a,b)=>a-b);
+        for(let i=1;i<cut.length;i+=2)r(cut[i-1],y,R(cut[i])-R(cut[i-1])+1,1,col);
+      }
+    }
+    function star(x,y,col=cream,s=2){r(x-s,y,s*2+1,1,col);r(x,y-s,1,s*2+1,col);}
+    return {r,line,oval,poly,star};
+  }
+  function generate(b) {
+    const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+    const c=canvas.getContext('2d'),{r,line,oval,poly,star}=pen(c);
+    const [ocean,depth,lagoon,foam,wet,beach,path,grass,bright,shade,bark,fern,leaf,lime,tip]=colors[b];
+    const night=b===3,marsh=b===2,fall=b===1;
+    const rand=seedRandom(314546+b*957),int=n=>F(rand(n)),pick=a=>a[int(a.length)];
+    const field=new Int16Array(W*H),paths=new Uint8Array(W*H);
+    const waves=[],drifters=[],lilies=[];
+    // Distance field of the shore. Broad curves make bays, smaller undulations break the surf.
+    const ds=[];
+    for(let x=0;x<W;x++) ds.push(8*sin(x*.022+b)+6*cos(x*.053-b)+3*sin(x*.131+3*b)+1.5*sin(x*.322));
+    const rock=night?'#364274':'#a16047',cut=night?'#535581':'#d38852';
+    const band=[ocean,depth,lagoon,foam,night?'#93e8ed':'#faffed',wet,beach,rock,cut,shade,grass];
+    const select=d=>d<-36?0:d<-21?1:d<-9?2:d<-3?3:d<0?4:d<3?5:6;
+    for(let y=0;y<H;y++){
+      const xvar=9*cos(y*.048+b)+5*sin(y*.114-b)+2*cos(y*.223);
+      for(let x=0;x<W;x++) {
+        const dx=max(0,abs(x-360)-253),dy=max(0,abs(y-240)-115);
+        let d=74-sqrt(dx*dx+dy*dy)+ds[x]*min(1,dy*.018)+xvar*min(1,dx*.018);
+        if(x>=60&&x<=665&&y>=92&&y<=406)d=max(d,8);
+        field[y*W+x]=R(d+rand(1.75));
+      }
+    }
+    const route=(rad,...p)=>{
+      for(let j=0;j<p.length-2;j+=2) {
+        const f=(i,k)=>p[min(p.length-2,max(0,j+i))+k];
+        for(let i=0;i<34;i++){
+          let t=i/34;
+          const at=k=>R(.5*(2*f(0,k)+t*(f(2,k)-f(-2,k)+t*(2*f(-2,k)-5*f(0,k)+4*f(2,k)-f(4,k)+t*(3*f(0,k)-3*f(2,k)+f(4,k)-f(-2,k))))));
+          let x=at(0),y=at(1),m=R(rad+1.3*sin(x*.08)+1.4*sin(y*.12));
+          for(let v=-m-3;v<=m+3;v++){
+            const row=(y+v)*W+x;
+            for(let u=-m-3;u<=m+3;u++){
+              let z=(m+3)**2-u*u-v*v;
+              if(z>0)paths[row+u]=max(paths[row+u],z>m*6?3:z>m*3?2:1);
+            }
+          }
+        }
+      }
+    };
+    route(13,58,363,125,340,146,318,173,300,195,269,231,241,260,197,298,166,327,146,
+      351,181,373,226,403,265,419,315,450,350,487,320,520,279,538,245,586,202,618,194,662,154);
+    route(8,125,340,183,363,246,350,310,358,417,321);
+    route(8,195,269,237,288,283,285,328,268,403,265);
+    route(8,327,146,392,118,444,134,510,165,586,202);
+    const turfY=night?'#7295b6':fall?'#ffc36b':'#bce669';
+    for(let y=0;y<H;y++){
+      let last=-1,from=0;
+      for(let x=0;x<=W;x++){
+        let cell=y*W+x,code=-1;
+        if(x!==W){
+          const d=field[cell], ledge=field[cell-9*W]||0;
+          code=select(d);
+          if(d>=21)code=d>=25?10:9;
+          if(d>=5&&ledge>=21&&d<21)code=d<16?7:8;
+          if(paths[cell]>0&&d>=6)code=10+paths[cell];
+        }
+        if(code!==last){
+          if(last>=0)r(from,y,x-from,1,last===13?path:last===12?beach:last===11?wet:band[last]);
+          last=code;from=x;
+        }
+      }
+    }
+    for(let i=0;i<12500;i++){
+      const x=int(W),y=int(H),cell=x+y*W,d=field[cell];
+      if(d<-7){
+        r(x,y,2+int(11),1,pick(['#ffffff30','#13335335','#ffffff18']));
+        if(!int(16)) waves.push([x,y,rand(tau),int(12)]);
+      }else if(d<0){
+        r(x,y,1+int(5),1,'#fcffedbb');
+      }else if(paths[cell]||d<22){
+        r(x,y,1+int(4),1,int(3)?'#8a493e31':'#fff8ca66');
+        if(!int(24)&&d>=7) {
+          oval(x,y,2+int(2),1,'#734b4f55');r(x-1,y-1,3,1,'#fff4bc9c');
+        }
+      }else{
+        r(x,y,1+int(7),1,int(2)?'#ffffc025':'#2f68561f');
+        if(!int(6)){
+          r(x-2,y-1,2,2,shade);r(x,y,2,2,shade);r(x+2,y-2,1,3,shade);
+          r(x,y-3,1,3,turfY);
+        }
+      }
+    }
+    function stone(x,y,s){
+      const base=night?'#34466b':'#677e7d',sun=night?'#7982ac':'#ccd29c';
+      oval(x+1,y+2,s+2,s*.47,'#1730454f');oval(x,y,s,s*.62,bark);
+      oval(x,y-1,s-1,s*.6,base);oval(x-1,y-s*.33,s*.76,s*.36,sun);
+      r(x-s*.65,y-s*.45,s*.53,1,'#fff2b99d');
+    }
+    for(let i=0;i<70;i++){
+      let x=int(W),y=int(H),d=field[x+y*W];if(d<-8||d>=12&&d<=23)stone(x,y,3+int(5));
+    }
+    function flower(x,y,col) {
+      r(x-1,y+1,3,2,shade);r(x-2,y-1,5,2,col);r(x-1,y-2,2,5,col);r(x-1,y-1,2,2,gold);
+    }
+    const petals=night?['#a8fcfe','#e0a3ff','#edf1be']:['#fffce5','#f96558','#fba1bf','#fff2a4'];
+    for(let i=0;i<132;i++){
+      const x=12+int(W-24),y=12+int(H-24);
+      if(field[x+y*W]<31||paths[x+y*W])continue;
+      const col=pick(petals);
+      for(let j=0;j<4;j++)flower(x+int(14)-7,y+int(13)-6,col);
+    }
+    // Groups of slate stepping stones soften the bends in the main road.
+    for(const [x,y] of [[88,351],[172,298],[246,220],[314,157],[358,200],[407,273],[474,332],[535,249]]){
+      for(let i=0;i<4;i++){
+        let X=x+5*i,Y=y+(i%2)*6-i*3;
+        oval(X,Y,4,2,'#53313938');oval(X,Y-1,4,2,'#fff9df81');
+        r(X-3,Y-2,4,1,'#fffdf6b0');
+      }
+    }
+    function pond(x,y,sx,sy) {
+      // Off-path shallows with a curved ledge and a patch of lily pads.
+      oval(x,y,sx+4,sy+4,shade);oval(x,y,sx+1,sy+2,rock);oval(x,y+3,sx,sy,beach);
+      oval(x,y+1,sx,sy,lagoon);oval(x,y-3,sx-3,sy-3,depth);
+      for(let j=0;j<sx;j++){
+        let f=rand(tau),d=rand(.84);
+        let X=x+cos(f)*sx*d,Y=y+sin(f)*sy*d;
+        r(X,Y,2+int(7),1,foam+'6d');if(j%6===0)waves.push([X,Y,rand(tau),3]);
+      }
+      for(let i=0;i<(marsh?13:6);i++){
+        const a=rand(tau),X=x+sx*.72*cos(a),Y=y+sy*.62*sin(a),s=3+int(5);
+        oval(X,Y+2,s,s*.6,bark);oval(X,Y,s,s*.6,leaf);r(X-s*.65,Y-1,s,1,lime);
+        poly(depth,X,Y,X+s,Y,X+s*.9,Y+3);
+        if(!int(3))lilies.push([X,Y-3,rand(tau)]);
+      }
+      for(let j=0;j<6;j++){
+        const X=x+cos(j)*sx,Y=y+sin(j)*sy;
+        if(j%2)stone(X,Y,5+int(3));
+        else for(let k=0;k<4;k++){
+          const tx=X+int(13)-6,h=5+int(9);
+          line(tx,Y,tx+1,Y-h,fern,2);r(tx+1,Y-h-2,2,5,wet);
+        }
+      }
+    }
+    pond(459,229,marsh?51:43,marsh?47:36);
+    if(marsh){pond(104,244,40,28);pond(297,213,29,24);pond(598,333,38,33);}
+    // A few stray coconuts and shells on the south beach.
+    for(let j=0;j<45;j++){
+      let x=int(W),y=410+int(23),d=field[x+y*W];
+      if(d<4||d>11)continue;
+      r(x-2,y,5,2,'#74363969');oval(x,y-1,2,2,night?'#8eb4ce':'#fff6ba');
+      r(x+1,y-2,1,3,night?'#a077d0':'#f39478');r(x-1,y-2,1,2,cream);
+    }
+    // Shaded fences, a jetty at the trailhead and brass trail markers.
+    function fence(x,y,n){
+      r(x-2,y-3,n*12+6,6,'#19453340');
+      for(let j=0;j<2;j++){r(x,y-9+j*5,n*12,3,'#79423b');r(x,y-9+j*5,n*12,1,'#fac174');}
+      for(let j=0;j<=n;j++){
+        r(x+j*12-2,y-13,5,14,'#773f3a');r(x+j*12-1,y-12,2,11,'#ce8146');
+        r(x+j*12-2,y-13,5,3,'#e19f59');r(x+j*12-1,y-13,3,1,cream);
+      }
+    }
+    fence(210,382,4);fence(85,270,3);fence(510,108,4);fence(420,382,5);
+    for(let i=0;i<9;i++){
+      const x=4+8*i,y=355;
+      r(x,y,8,25,'#513744');r(x,y,7,21,'#ba7041');r(x+1,y,5,20,'#ebaa5c');
+      r(x+2,y+4,1,10,'#c17c42');r(x,y,7,2,cream);r(x+2,y+2,2,1,navy);
+      if(i%4===0)for(let dy of [0,21]){
+        oval(x,y+dy,4,3,'#492f3c');r(x-4,y+dy-7,9,8,'#713e3a');
+        oval(x,y+dy-7,4,2,'#ffc677');r(x-4,y+dy-3,9,1,'#ffae5c');
+      }
+    }
+    function sign(x,y,d){
+      oval(x,y,9,3,'#2c4e4a58');r(x-2,y-17,5,18,'#754135');r(x-1,y-16,2,15,'#ef9a4b');
+      poly('#6b3e37',x-d*9,y-18,x+d*5,y-18,x+d*11,y-13,x+d*5,y-7,x-d*9,y-7);
+      poly('#f7bc62',x-d*8,y-17,x+d*4,y-17,x+d*9,y-13,x+d*4,y-9,x-d*8,y-9);
+      line(x-d*5,y-14,x+d*3,y-14,'#983f32',2);line(x,y-16,x+d*3,y-13,'#983f32',2);line(x,y-11,x+d*3,y-14,'#983f32',2);
+    }
+    sign(102,314,1);sign(303,298,-1);sign(384,136,1);sign(562,265,-1);
+
+
+    function bush(x,y,s) {
+      oval(x+1,y+1,s+2,s*.66,bark);
+      oval(x,y-1,s,s*.66,fern);
+      for(let i=0;i<6;i++){
+        const X=x+rand(s*1.4)-s*.7,Y=y-rand(s*.64),a=2+int(.34*s);
+        oval(X,Y,a,a*.7,leaf);r(X-a*.6,Y-a*.6,a,2,lime);
+      }
+    }
+    function canopy(x,y,s) {
+      oval(x,y+2,s+2,s*.76,bark);
+      oval(x,y,s,s*.79,fern);
+      for(let j=0;j<14;j++){
+        const a=j*.45,dx=cos(a)*s*.82,dy=sin(a)*s*.58;
+        oval(x+dx,y+dy,s*.31,s*.24,bark);
+      }
+      const clumps=[[0,.43],[-.42,.35],[.42,.29],[.76,.1],[-.75,.09],[-.54,-.24],[.47,-.3],[-.2,-.44],[0,-.04],[.22,-.54]];
+      for(let [dx,dy] of clumps) {
+        const X=R(x+dx*s),Y=R(y+dy*s),a=R(s*(.38+rand(.08)));
+        oval(X,Y,a,a*.79,fern);oval(X-1,Y-2,a-1,a*.65,leaf);
+        oval(X-2,Y-a*.47,a*.8,a*.42,lime);
+        for(let j=0;j<8;j++){
+          const u=X+rand(a*1.6)-a*.92,v=Y-rand(a*.64);
+          r(u,v,2+int(3),1+int(2),pick([leaf,lime,lime,tip]));
+        }
+        r(X-a*.68,Y-a*.72,a*.6,2,tip);
+      }
+    }
+    function tree(x,y,s,palm=false) {
+      oval(x+3,y+1,s*1.2,s*.42,'#16283846');oval(x+2,y,s*.68,s*.27,'#16373554');
+      const tx=x+(palm?6:0),ty=y-s*1.43;
+      line(x-4,y-8,tx-4,ty,night?'#27234e':'#693a34',9);
+      line(x-2,y-6,tx-2,ty,'#bd6e3f',4);
+      for(let i=0;i<4;i++)r(x-3+i*(palm?1:0),y-6-i*5,6,2,'#80402e');
+      line(x-1,y-8,x-7,y-2,'#804631',3);line(x+2,y-9,x+6,y-3,'#663737',3);
+      if(!palm)canopy(tx,ty,s);
+      else {
+        for(let i=0;i<8;i++){
+          const a=i*tau/8,dx=cos(a)*s*1.44,dy=sin(a)*s*.81;
+          for(let j=0;j<22;j++){
+            const f=j/21,u=tx+f*dx,v=ty+dy*f-sin(f*PI)*11;
+            let p=R((.38+sin(f*PI))*4);
+            r(u-p*.51,v-p*.4,p+2,p+3,bark);
+            r(u-p*.51,v-p*.53,p+1,p+1,leaf);
+            r(u-p*.44,v-p*.6,p,2,lime);
+            if(j%4===0)r(u,v+1,2,5,fern);
+          }
+        }
+        for(let i of [-3,2]){oval(tx+i,ty+4,3,4,'#694132');r(tx+i-2,ty+2,3,2,gold);}
+      }
+      if(marsh&&x%3===0){
+        for(let i=0;i<6;i++){
+          const X=x+int(s*1.8)-s*.9,Y=ty+int(8),h=int(17)+10;
+          r(X,Y,1,h,bark);r(X+1,Y,1,h,leaf);
+          for(let n=3;n<h;n+=4)r(X-1+int(2),Y+n,3,2,n>10?lime:leaf);
+        }
+      }
+      if(fall&&x%3!==1){
+        for(let i=0;i<7;i++){
+          let X=x+int(s*2)-s,Y=ty+int(s)-s*.35;
+          oval(X,Y,2,3,'#b6392a');r(X-1,Y-2,2,2,'#ffec70');r(X,Y-4,1,2,bark);
+        }
+      }
+      if(night&&x%3===1){
+        let X=x+s*.57,Y=y-14;
+        r(X,Y-8,1,8,'#c7dcff');oval(X,Y,10,10,'#72f9ff2e');
+        r(X-3,Y-3,7,7,'#314c7b');oval(X,Y,2,3,'#71fffd');star(X,Y,cream,1);
+      }
+      if(!int(2))bush(x+s*.6,y,6);
+    }
+    const woods=[];
+    for(let x=85;x<658;x+=14+int(16)){
+      woods.push([x,94+int(15),15+int(7)]);
+      if(x<287||x>391)woods.push([x,416-int(13),14+int(7)]);
+    }
+    for(let y=130;y<355;y+=24+int(12)) {
+      woods.push([58+int(12),y,14+int(7)]);
+      if(y>201||y<143)woods.push([649+int(15),y,15+int(6)]);
+    }
+    for(const [x,y] of [[94,154],[125,142],[144,160],[109,184],[258,119],[225,128],[257,330],[279,333],[321,229],[329,214],[456,107],[505,120],[611,269],[587,299],[518,390],[489,390],[108,408],[152,406],[371,408],[647,356],[126,253],[296,241],[602,347],[575,337],[620,341]]) {
+      if(marsh&&((y>=211&&x<344)||(x>543&&y>302)))continue;
+      woods.push([x,y,17+int(7)]);
+    }
+    woods.sort((a,b)=>a[1]-b[1]);
+    for(let [x,y,s] of woods){
+      if(y<107&&abs(x-327)<63)continue;
+      if(b===0&&((x<110&&y<355&&y>93)||x>592&&y>238||x===152))tree(x,y,s,true);
+      else tree(x,y,s);
+    }
+    // Lantern mushrooms and flower clusters visually anchor the biome edges.
+    for(let [x,y] of [[92,282],[217,330],[133,166],[613,303],[399,379],[446,163],[266,132],[611,377],[286,305],[345,391],[166,392]]){
+      bush(x,y,8);bush(x+9,y+4,7);
+      for(let i=0;i<4;i++){
+        let X=x-4+int(17),Y=y+int(13);
+        if(night){r(X-1,Y-3,2,5,cream);oval(X,Y-4,3,2,'#38cdd6');r(X-1,Y-5,2,1,cream);}
+        else flower(X,Y,pick(petals));
+      }
+    }
+    // Island accents away from the interaction labels.
+    function toadstool(x,y,s){
+      oval(x,y+1,s+2,2,'#45364d39');r(x-2,y-8,5,10,bark);r(x-1,y-8,3,9,cream);
+      oval(x,y-7,s+1,s*.8,bark);oval(x,y-8,s,s*.68,night?'#51e5eb':'#dc3729');
+      r(x-2,y-10,2,2,cream);r(x+2,y-8,2,2,cream);
+    }
+    if(fall||night)for(let [X,Y] of [[175,132],[138,279],[284,249],[487,286],[534,352],[377,120],[613,226]]){
+      toadstool(X,Y,6);toadstool(X+9,Y+3,4);
+    }
+    if(!night&& !fall)for(let [X,Y] of [[156,251],[203,373],[329,190],[619,224],[550,341],[402,121]]){
+      for(let k=-1;k<=1;k++){
+        let h=k===0?13:8;
+        line(X,Y,X+k*5,Y-h,bark,3);line(X+1,Y,X+k*5+1,Y-h,leaf,2);
+        oval(X+k*5+1,Y-h,2,4,k===0?red:gold);r(X+k*5,Y-h-2,1,2,cream);
+      }
+    }
+    for(let i=0;i<78;i++)drifters.push([int(W),int(H),rand(tau),rand()]);
+    return {canvas,waves,lilies,drifters};
+  }
+  function station(c,b,id,t,on){
+    const {r,line,oval,poly,star}=pen(c);
+    const roof=['#ed4633','#ab4055','#148a7a','#695aca'][b],
+          trim=['#ff9757','#ff9762','#75da92','#b698fe'][b],
+          deep=['#9d3837','#7c3049','#185960','#473b84'][b];
+    const wood='#753b38',honey='#d67a43',stone='#456576',white='#fff4d6',shadow='#b0b6a3',slate='#274257';
+    const glowing=on?'#a3fff0':'#32546c',rim=on?'#13b994':honey;
+    oval(2,-1,34,8,'#20324148');oval(0,-2,29,7,'#302c3841');
+    if(on)for(let i=0;i<3;i++)oval(0,-19,35-i*4,35-i*4,'#fff99421');
+    // Plinth, sandstone wall and steps.
+    r(-23,-27,47,27,navy);r(-21,-26,43,24,shadow);r(-20,-24,37,18,white);
+    r(-24,-6,49,6,navy);r(-23,-5,47,3,stone);r(-22,-5,43,1,'#9aaca9');
+    r(-9,-4,19,9,stone);r(-8,-3,17,2,white);r(-9,1,19,2,white);
+    for(let d of [-1,1]){
+      r(d*15-4,-18,9,11,slate);r(d*15-3,-17,7,9,glowing);
+      r(d*15-2,-16,2,4,on?white:'#7ca8ad');r(d*15,-18,1,10,wood);
+      r(d*15-4,-13,9,1,wood);r(d*15-5,-8,11,2,honey);
+    }
+    oval(0,-14,7,7,wood);r(-7,-14,15,12,wood);
+    oval(0,-14,5,5,rim);r(-5,-14,11,11,rim);
+    for(let i=-4;i<=4;i+=3)r(i,-13,1,10,wood+'88');r(3,-10,2,2,gold);
+    if(id===0) {
+      // A patinated copper dome with a brass refracting telescope.
+      const dome=on?'#168a7e':'#206594';
+      oval(0,-25,24,22,navy);oval(0,-25,22,20,dome);
+      oval(-3,-29,18,15,on?'#39cab0':'#299fbb');
+      oval(-7,-32,11,9,on?'#81ffe1':'#58cfd4');
+      for(let d of [-1,1])for(let j=0;j<17;j++){
+        let f=j/16*tau/4;
+        r(d*R(sin(f)*13)-1,-44+R((1-cos(f))*18),2,3,slate);
+        r(d*R(sin(f)*13),-44+R((1-cos(f))*18),1,2,gold);
+      }
+      r(-6,-47,13,4,navy);r(-4,-46,9,2,gold);
+      r(-26,-29,53,7,navy);r(-25,-28,51,4,dome);r(-24,-28,49,1,cream);
+      for(let x=-22;x<24;x+=7)r(x,-26,3,2,gold);
+      // Repaint the base below the hemispherical roof.
+      r(-21,-22,43,15,white);r(-20,-19,41,12,shadow);
+      for(let d of [-1,1]){r(d*15-4,-19,9,12,slate);r(d*15-3,-18,7,10,glowing);r(d*15-2,-17,2,5,on?white:'#80c3d1');r(d*15-4,-14,9,1,honey);r(d*15-4,-8,9,2,gold);}
+      r(-7,-17,15,15,wood);oval(0,-16,7,5,wood);oval(0,-15,5,4,rim);r(-5,-16,11,13,rim);
+      r(-3,-13,7,4,navy);r(-2,-12,5,2,glowing);r(3,-7,2,2,gold);
+      if(!b){
+      line(-1,-36,17,-49,navy,9);line(0,-35,18,-48,'#bf7731',7);line(0,-35,18,-48,gold,4);line(0,-35,18,-48,cream);
+      for(let [x,y,s] of [[3,-32,5],[21,-45,7]]){
+        oval(x,y,s,s,navy);oval(x,y,s-1,s-1,gold);oval(x+1,y,s-3,s-2,'#1c678b');r(x,y-2,2,2,'#9af6f5');
+      }
+      }else if(b===1){
+        // Forest clinic.
+        oval(0,-36,10,10,wood);oval(0,-36,9,9,cream);
+        r(-2,-43,5,15,'#219866');r(-7,-38,15,5,'#219866');
+      }else if(b===2){
+        // Under-glass sprout.
+        oval(0,-36,10,10,navy);oval(0,-36,9,9,'#e1ffde');
+        line(-1,-29,0,-39,'#126d48',2);
+        oval(3,-40,4,3,'#329845');r(1,-41,5,1,'#b4e954');
+        oval(-4,-36,3,2,'#72c420');r(-5,-37,4,1,'#cef535');
+      }else{
+        // Globe and inclined brass stand.
+        oval(2,-39,13,13,navy);oval(2,-39,12,12,gold);oval(2,-39,10,10,'#145da0');
+        poly('#42d682',-5,-44,1,-46,-1,-42,4,-41,-1,-36,0,-32,-5,-38,-7,-38);
+        poly('#82d458',8,-45,11,-42,9,-36,5,-38,5,-42);
+        r(1,-51,3,1,cream);line(-7,-31,11,-47,'#f6ffff65');
+      }
+    } else if(id===1){
+      // Conservatory: glass ribs, living specimens and a rooftop anemometer.
+      poly(navy,-29,-21,-18,-40,-7,-45,14,-45,27,-30,28,-21);
+      poly('#2a8888',-27,-23,-17,-39,-7,-43,13,-43,26,-29,26,-23);
+      poly('#7dddc5',-25,-27,-16,-38,-7,-42,11,-42,17,-34,-21,-28);
+      for(let x=-18;x<19;x+=8){line(x*.63,-42,x,-29,cream,2);r(x,-30,2,8,shadow);}
+      r(-26,-29,51,2,cream);r(-28,-23,56,3,wood);r(-27,-23,54,1,gold);
+      for(let x=-17;x<=18;x+=8){
+        r(x,-30,2,6,'#346c57');oval(x-2,-28,2,2,'#89cc38');r(x,-31,3,3,x%3?red:gold);
+      }
+      r(-1,-55,3,12,slate);
+      for(let i=0;i<3;i++){
+        const a=t*(on?3:1)+i*tau/3,X=cos(a)*7,Y=sin(a)*4;
+        line(0,-50,X,-50+Y,slate);oval(X,-50+Y,2,2,wood);r(X-1,-52+Y,3,2,white);
+      }
+    } else if(id===2) {
+      // Mill workshop with a working paddle wheel.
+      r(-18,-47,8,21,wood);r(-19,-48,10,4,slate);r(-17,-43,6,2,cream);
+      poly(navy,-29,-20,-19,-40,11,-40,25,-29,29,-20);
+      for(let i=0;i<4;i++) {
+        const X=-17-3*i,Y=-39+i*5;
+        r(X,Y,30+5*i,5,deep);r(X,Y,30+5*i,3,i%2?roof:trim);
+        for(let j=X+3;j<X+25+5*i;j+=6)r(j,Y,1,4,deep);
+      }
+      r(-27,-22,55,3,wood);r(-27,-22,55,1,gold);
+      oval(19,-14,15,15,navy);oval(19,-14,13,13,honey);oval(19,-14,10,10,wood);
+      for(let i=0;i<8;i++){
+        let a=i*tau/8+t*(on?1.2:.23),X=cos(a),Y=sin(a);
+        line(18,-15,18+X*12,-15+Y*12,gold,2);r(17+14*X,-16+14*Y,4,4,'#b16436');
+      }
+      oval(19,-14,4,4,navy);oval(19,-14,2,2,on?'#40ffda':gold);
+    } else {
+      // Coastal receiver tower with an illuminated rotating beacon.
+      r(-17,-46,35,21,navy);r(-15,-45,31,19,'#d6643c');r(-13,-43,27,14,'#92473d');
+      r(-11,-42,23,12,navy);r(-10,-41,21,10,on?'#ffe685':'#66b3c3');
+      r(-9+R((1+sin(t*2))*7),-41,5,10,cream);r(-5,-41,2,10,slate);r(4,-41,2,10,slate);
+      poly(navy,-22,-43,0,-57,22,-43);poly(roof,-18,-45,0,-55,18,-45);
+      poly(trim,-17,-45,-2,-54,-4,-45);r(-1,-59,3,6,wood);r(-1,-59,3,2,gold);
+      poly(navy,-29,-21,-22,-30,22,-30,29,-21);r(-25,-26,50,4,'#137e8a');r(-22,-28,45,2,'#58c9bc');
+      r(-27,-23,55,2,slate);
+    }
+    if(b!==0)for(let d of [-1,1]){
+      const X=d*(id===2?33:25),Y=id===2?-3:-6;
+      if(b===1){
+        // Gathered grain and a wicker basket.
+        r(X-4,Y-3,9,9,wood);r(X-3,Y-1,7,6,honey);
+        r(X-3,Y+2,7,1,gold);
+        for(let k=-1;k<=1;k++){
+          line(X,Y-2,X+k*3,Y-8,wood);oval(X+k*3,Y-10+2*abs(k),1,4,gold);
+        }
+      }else if(b===2){
+        // Lotus baskets.
+        r(X-3,Y-5,7,10,wood);r(X-2,Y-3,5,7,honey);
+        for(let k=-1;k<=1;k++)oval(X+k*3,Y-5,4,2,'#27934a');
+        oval(X,Y-8,4,3,'#e96c8a');oval(X,Y-10,2,3,'#ffdeed');r(X,Y-9,2,2,gold);
+      }else{
+        // Path lighting.
+        oval(X,Y-8,10,10,'#5affff47');
+        r(X-1,Y-8,3,14,slate);r(X-4,Y-14,9,10,navy);
+        r(X-3,Y-13,7,8,on?gold:'#80c1ea');r(X-1,Y-14,3,8,on?cream:'#cdf4fe');
+        r(X-5,Y-15,11,2,slate);r(X-2,Y-17,5,2,gold);
+      }
+    }
+    r(-24,-48,2,27,wood);
+    const flutter=R(sin(t*4+id)*1.7);
+    poly(navy,-23,-50,-11,-48+flutter,-14,-44+flutter,-11,-40+flutter,-23,-41);
+    poly(on?'#36dfa4':red,-23,-49,-13,-47+flutter,-16,-44+flutter,-13,-42+flutter,-23,-42);
+    r(-25,-51,4,3,gold);
+    if(on){
+      star(-21,-39+sin(t*2)*6,cream,3);star(26,-29+cos(t*3)*7,'#ffe99c');
+      for(let j=0;j<6;j++)r(-27+j*10+sin(j+t)*3,-4-(j*7+t*14)%38,2,2,'#ffe577');
+    }
+  }
+  let map,last=-1;
+  function land(c,b,t,completed=[]){
+    if(last!==b){map=generate(b);last=b;}
+    const {r,line,oval,star}=pen(c);
+    c.drawImage(map.canvas,0,0);
+    for(let [X,Y,p,s] of map.waves){
+      let m=sin(t*2+p),x=R(X+3*m);
+      r(x,Y,2+s,1,'#ecfffbad');if(m>.85)star(x,Y,cream,1);
+    }
+    // Schools of fish just under the surf; the close flock crosses the open water.
+    for(let i=0;i<11;i++){
+      const x=(67*i+t*12)%752-15, y=(i%2?17:460)+10*sin(i*5+t*.81);
+      oval(x,y,4,2,'#08295b8a');r(x-6,y-1+sin(t*6+i),3,3,'#0c345c97');
+      r(x+1,y,1,1,'#bcffff94');
+    }
+    if(b!==3)for(let i=0;i<3;i++){
+      const x=788-((76+t*24)%840)-17*i,y=24+sin(t*.6)*8+i*7;
+      const dy=R(sin(i+t*4)*2)-1;
+      for(let d of [-1,1]){
+        line(x,y+1,x+d*4,y+dy+1,'#12345977',2);line(x,y,x+d*4,y+dy,cream,2);
+        line(x+d*4,y+dy,x+d*7,y+dy+1,navy);
+      }
+    }
+    for(let [X,Y,p] of map.lilies){
+      const y=Y+R(sin(t*2+p));
+      oval(X,y,3,2,'#ff7ca5');r(X-1,y-3,3,3,'#ffdcde');r(X,y,2,2,gold);
+    }
+    for(let i=0;i<4;i++){
+      c.save();c.translate(...sites[i]);station(c,b,i,t,completed[i]);c.restore();
+    }
+    for(let [x,y,p,s] of map.drifters) {
+      x=R(x+sin(p+t*.65)*12);y=R(y+cos(t*.82+p)*9);
+      if(b===3){
+        if(sin(t*2+p)>.12){oval(x,y,5,5,'#ffdc661a');star(x,y,'#fff5a8',1);}
+      }else if(b===1&&s>.46){
+        y=85+(y+t*(7+s*5))%322;
+        r(x,y,4,2,s>.8?'#ffdd77':'#ec6235');r(x+1+sin(t*4),y-1,2,4,s>.8?'#ffee99':'#fd9c3e');
+      }else if(s<.32){
+        const yy=sin(t*5+p)*2;
+        r(x-2,y+yy,2,2,b===1?'#ffaf24':cream);r(x+1,y+yy,2,2,b===1?'#fff09a':cream);r(x,y+1,1,2,barkInk);
+      }
+    }
+  }
+  const barkInk='#36514a';
+
+
+  function hero(c,x,y,dir,time,walking){
+    c.save();c.translate(R(x),R(y));
+    if(dir==='left')c.scale(-1,1);
+    const {r,oval,poly,line}=pen(c);
+    const step=walking?sin(time*13):0,look=dir==='right'||dir==='left'?3:0;
+    const bob=walking?-R(2*abs(step)):R(.65*sin(time*3));
+    const ink='#342337',cherry='#bd2031',scarlet='#f53b28',peach='#ff6940';
+    oval(0,0,14,4,'#1228404a');oval(0,0,9,2,'#1228404a');
+    for(let d of [-1,1]){
+      let dx=d*5+R(3*step*d),dy=walking?-R(3*max(0,step*d)):0;
+      r(dx-3,dy-8,6,6,ink);r(dx-2,dy-7,4,3,'#4f7869');
+      oval(dx,dy-3,5,3,ink);r(dx-3,dy-5,7,4,'#925336');r(dx-2,dy-5,5,2,'#ea9647');
+      r(dx-3,dy-1,7,1,'#dfae65');
+    }
+    c.translate(0,bob);
+    function pack(dx){
+      r(dx-9,-19,18,14,ink);r(dx-7,-20,14,16,ink);
+      r(dx-7,-18,14,12,'#9e4a2a');r(dx-6,-16,12,9,'#cd7131');
+      r(dx-7,-18,14,6,'#704036');r(dx-7,-19,14,5,'#e39546');r(dx-5,-19,10,1,'#ffd783');
+      r(dx-2,-15,4,5,'#763934');r(dx-1,-15,2,3,gold);
+      r(dx-9,-20,18,3,'#146068');r(dx-9,-21,16,2,'#66c1b0');
+      for(let d of [-1,1])r(dx+d*5,-21,2,4,'#99603c');
+    }
+    pack(look?-7:-4);
+    oval(0,-13,10,9,ink);oval(0,-13,8,8,cherry);oval(2,-13,6,6,scarlet);
+    for(let d of [-1,1]){
+      let dx=d*(look?7:10)-R(step*d*3),dy=-11+R(d*step*2);
+      oval(dx,dy-1,4,5,ink);oval(dx,dy-2,3,3,scarlet);oval(dx,dy+1,3,2,cream);
+    }
+    poly(ink,-6,-18,-16,-19-step*2,-14,-15,-16,-13,-4,-14);
+    poly(gold,-6,-17,-14,-18-step*2,-12,-16,-14,-14,-6,-15);
+    oval(0,-16,11,5,ink);oval(0,-16,10,4,'#ff9c17');oval(1,-17,9,3,'#ffe856');
+    r(2+look,-15,4,5,'#e57613');r(2+look,-15,3,4,'#ffda3e');
+    // A curled pepper tip, glossy cheek and springy calyx.
+    poly(ink,-11,-24,-17,-19,-16,-15,-5,-14,6,-18);
+    poly(cherry,-9,-24,-15,-19,-14,-17,-4,-16,4,-18);
+    oval(0,-25,14,12,ink);oval(0,-25,13,11,cherry);
+    oval(0,-26,12,9,scarlet);oval(-3,-30,8,4,peach);
+    r(-9,-31,4,2,'#ffb46f');r(-10,-29,2,1,'#ffdbc2');
+    if(dir!=='up'){
+      for(let d of [-1,1]){
+        let xx=look+d*5;
+        if((time+.2)%3.3<.12)r(xx-2,-24,4,1,ink);
+        else {oval(xx,-25,2,3,ink);r(xx-1,-27,2,2,cream);}
+        r(xx+2*d-1,-21,3,1,'#ff9376');
+      }
+      r(look-2,-22,5,2,ink);r(look-1,-20,3,1,ink);r(look-1,-21,3,1,'#ffabb3');
+    }else pack(0);
+    const wind=R(1.25*sin(time*(walking?10:3)));
+    poly(ink,-12,-32,-9,-37,-3,-37,-6+wind,-43,-1+wind,-44,2,-38,7,-41,12,-40,10,-36,13,-32,6,-33,2,-30,-3,-34);
+    poly('#138043',-10,-33,-8,-36,-1,-36,-4+wind,-42,-2+wind,-42,1,-36,6,-39,10,-39,8,-36,11,-33,5,-34,2,-31,-3,-35);
+    line(-8,-35,-2,-36,'#a5df37');line(3,-36,9,-39,'#9adf36',2);
+    r(-3+wind,-42,2,4,'#b6f450');line(0,-36,2,-33,'#7ece2e',2);
+    c.restore();
+  }
+
+  function animal(c,x,y,kind,t){
+    const {r,oval,poly,line,star}=pen(c);
+    const ink='#25243b',white='#fff6dc',orange='#ef832c',pink='#f4828b';
+    const beat=sin(t*13+kind),bob=sin(t*3+kind),flap=R(3*beat);
+    c.save();c.translate(R(x),R(y));
+    function egg(x,y,w,h,col){oval(x,y,w,h,ink);oval(x,y,w-1,h-1,col);}
+    function eye(x,y){oval(x,y,2,2,ink);r(x-1,y-1,1,1,white);}
+    function wing(d,w,h,col,spot){
+      c.save();c.scale(d,1);
+      egg(w*.62,-h*.4,w*.5,h*.62,col);egg(w*.52,4+beat,w*.42,5,col);
+      r(w*.71-2,-h*.77,3,3,spot);r(w*.44,3+beat,2,2,spot);c.restore();
+    }
+    if([1,4,7,11].includes(kind))oval(0,10,12,3,'#1836414a');
+    c.translate(0,R(bob));
+    switch(kind){
+      case 0:
+        for(let d of [-1,1]){
+          wing(d,10+flap,10,'#ae65ed','#fff5bf');
+          line(d,-5,d*4,-10,ink);r(d*4-1,-11,2,2,ink);
+          r(d*6-1,0,3,2,'#ffc2f8');
+        }
+        oval(0,1,2,7,ink);r(-1,-3,2,4,'#ffd939');break;
+      case 1:
+        egg(-9,4,4,4,white);egg(-2,3,9,7,white);
+        egg(1,-8,3,8,white);egg(8,-9+bob,3,8,white);
+        r(0,-14,2,7,pink);r(7,-15+bob,2,8,pink);
+        egg(5,-2,8,7,white);eye(8,-3);
+        r(11,0,2,2,pink);r(3,0,3,1,'#ffb8a6');
+        egg(-4,8,5,3,white);egg(6,8,4,3,white);break;
+      case 2:
+        poly(ink,-4,1,-16,7,-14,10,-1,7);line(-13,8,-4,4,'#18bec4',2);
+        egg(-2,2,9,7,orange);egg(4,-4,7,7,'#148ccc');
+        r(0,0,9,3,white);eye(6,-5);r(0,-7,4,1,'#29f2ed');
+        poly(ink,9,-5,19,-3,9,-1);r(10,-3,5,1,orange);
+        egg(-6,-1+flap,7,5,'#1278a4');r(-10,-3+flap,7,2,'#41e1dd');
+        break;
+      case 3:
+        for(let d of [-1,1])egg(d*4,-6+flap,5,6,'#b9f2fc');
+        poly(ink,-7,-1,-16,1,-6,4);egg(0,2,11,7,gold);
+        for(let i of [-7,-1])r(i,-3,3,11,ink);
+        eye(7,1);r(7,4,3,1,orange);
+        line(7,-4,10,-9,ink);r(10,-10,2,2,ink);break;
+      case 4:
+        egg(-8,-2,8,10,'#b64b2b');egg(-9,-6,7,6,orange);
+        oval(-8,-4,4,3,'#ae4128');r(-13,-9,5,2,'#ffc768');
+        egg(1,4,7,7,orange);oval(3,5,4,4,'#ffe8b0');
+        for(let i of [1,9])egg(i,-9,3,4,orange);
+        egg(6,-4,7,6,orange);r(8,-2,5,3,cream);eye(8,-5);r(12,-3,2,2,ink);
+        egg(10,4+bob,3,4,'#ad5930');r(7,1+bob,7,2,'#683536');
+        egg(0,9,5,2,orange);break;
+      case 5:
+        poly(ink,-3,3,-11,12,-2,10,4,5);egg(0,2,7,9,white);
+        egg(-4,3,5,7,'#36506b');r(-7,2,5,2,white);
+        c.translate(R(bob*2),0);
+        poly(ink,-6,-6,-8,-14,5,-12,8,-8);
+        egg(3,-6,7,6,'#35415c');oval(2,-10,6,3,red);
+        r(1,-7,8,4,white);eye(6,-7);poly(ink,9,-7,17,-6,8,-3);
+        r(3,6,4,2,orange);break;
+      case 6:
+        for(let d of [-1,1]) {
+          egg(7*d,-4+flap,8,3,'#e9fff8');egg(6*d,3-flap,7,3,'#6edddc');
+        }
+        r(-2,-4,5,17,ink);r(-1,-4,3,16,red);
+        for(let i=3;i<13;i+=3)r(-1,i,3,1,gold);
+        for(let d of [-1,1])egg(2*d,-5,3,3,'#30ac7f');r(-2,-6,4,2,ink);break;
+      case 7:
+        for(let d of [-1,1])egg(8*d,6,5,4,'#51bb36');
+        egg(0,3,9,7,'#64d343');oval(0,5,6,3,cream);
+        c.translate(0,R(bob));egg(0,-2,10,7,'#71d529');
+        for(let d of [-1,1]){egg(6*d,-7,4,5,white);eye(6*d,-7);r(7*d-1,0,3,1,pink);}
+        r(-4,0,9,1,ink);r(-2,1,5,1,ink);break;
+      case 8:
+        line(-7,3,-14,10,ink);line(-4,4,-9,12,ink);
+        egg(-2,3,9,5,white);
+        line(5,0,4,-7,ink,5);line(6,1,5,-6,white,3);
+        egg(7,-8,5,4,white);r(8,-9,2,2,ink);
+        poly(orange,11,-9,19,-7,11,-6);
+        egg(-6,-2+flap,6,6,white);r(-9,1+flap,5,1,'#95c5ce');break;
+      case 9:
+        for(let d of [-1,1]){
+          c.save();c.scale(d,1);
+          poly(ink,0,-2,8,-9,16,-10+flap*2,12,4+flap,8,2,4,8,0,5);
+          poly('#8857b7',1,-1,8,-7,14,-8+flap*2,11,2+flap,8,0,4,5);
+          line(8,-6,8,0,ink);poly(ink,0,-4,5,-10,6,-2);c.restore();
+        }
+        egg(0,0,6,7,'#483566');r(-4,-2,2,2,cream);r(3,-2,2,2,cream);
+        r(-1,2,3,2,pink);break;
+      case 10:
+        oval(0,5,12+bob*2,11+bob*2,'#ffeb5336');oval(0,5,9,9,'#fff96a60');
+        egg(0,4,6,7,bob<0?gold:'#feff88');
+        for(let d of [-1,1])egg(6*d,-2+flap,5,4,'#6fddec');
+        egg(0,-5,5,5,'#42385c');r(-3,-6,2,2,cream);r(2,-6,2,2,cream);
+        star(7,6,white,2);break;
+      case 11:
+        poly(ink,-10,0,-11,-13,0,-6,11,-13,10,0);
+        egg(0,2,10,10,'#9e512d');oval(0,5,6,5,'#f6c485');
+        for(let d of [-1,1]){
+          egg(8*d,4,4,6,'#774022');r(4*d-1,10,3,2,orange);
+          egg(5*d,-4,6,6,'#ffe8bf');oval(5*d,-4,4,4,gold);
+          if(bob>.92)r(5*d-2,-4,5,1,ink);else eye(5*d,-4);
+        }
+        poly(orange,-2,0,2,0,0,4);r(-2,6,4,1,'#ce8a54');break;
+    }
+    c.restore();
+  }
+  window.Isle={land,hero,animal};
+})();
+
+</script><script>
+/* 泡椒的生命岛 · 可操作的生理学模型。比例、颜色及数值均为教学示意。 */
+(()=>{
+'use strict';
+const colors=['#ef754c','#148578','#537abc','#974c77','#e0a13e'];
+const path=(d,col,sw=2,fill='none')=>`<path d="${d}" stroke="${col}" stroke-width="${sw}" fill="${fill}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const txt=(x,y,s,c='#173c42',n=13)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="middle" font-size="${n}" font-weight="700">${s}</text>`;
+const dot=(x,y,r,col)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+const svg=(s,h=185)=>`<svg class="labart" viewBox="0 0 360 ${h}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+const b=(k,l,c='')=>`<button class="gamekey ${c}" data-lab="${k}">${l}</button>`;
+const mix=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
+const band=(x,y,w,h,col,rad=6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rad}" fill="${col}"/>`;
+const ring=(x,y,r,col)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${col}" stroke-width="3" fill="none"/>`;
+window.bodyLab=function(root,id,win){
+ let cleared=false,dispose=false,showHint,action,input;
+ root.innerHTML='<div class="labBoard"><h3></h3><p class="task"></p><div class="model"></div><div class="gameKeys"></div><div class="reply" role="status"></div><button class="little" data-lab="hint">需要线索</button></div>';
+ const q=s=>root.querySelector(s), model=q('.model'),keys=q('.gameKeys');
+ const reply=(s,ok=true)=>{q('.reply').textContent=s;q('.reply').classList.toggle('try',!ok);};
+ const init=(title,task,hint)=>{q('h3').textContent=title;q('.task').textContent=task;showHint=()=>reply(typeof hint==='function'?hint():hint)};
+ function finish(msg){
+   cleared=true;reply(msg);q('.little').hidden=true;keys.innerHTML=b('done','带着发现回岛','gold');
+   q('.model').classList.add('fixed');q('[data-lab="done"]').focus({preventScroll:true});
+ }
+ function onClick(e){
+   const key=e.target.closest('[data-lab]');if(!key||dispose)return;
+   const k=key.dataset.lab;
+   if(cleared){if(k==='done')win();return;}
+   if(k==='hint')showHint();else action(k);
+ }
+ root.addEventListener('click',onClick);
+ const onInput=e=>{if(!cleared)input?.(e.target.value);};root.addEventListener('input',onInput);
+ function lens(){
+   let stage=0,value=36;
+   const target=()=>stage?23:78;
+   init('给眼睛对焦','先看近处的小花，再看远处的灯塔。调节晶状体，让光点落在视网膜上，按下快门。',()=>stage?'看远处，晶状体要变扁。把滑块移到左侧约四分之一处。':'看近处，晶状体要变凸。把滑块移到右侧约四分之三处。');
+   keys.innerHTML=`<div class="sliderbar"><span>变扁</span><input type="range" min="0" max="100" value="36" aria-label="晶状体凸度"><span>变凸</span></div>${b('shutter','按下快门','gold')}`;
+   function draw(){
+     const d=value-target(),ok=Math.abs(d)<=5,fx=ok?269:269-d*.96,rx=7+value*.17;
+     let m=band(0,0,360,194,'#daf2e8',14);
+     m+=dot(187,95,83,'#70b9ab')+dot(187,95,79,'#fdf6df');
+     m+=path('M228 29 Q307 93 228 161','#ee7956',6)+path('M124 54 Q92 90 124 136','#52a9b7',6);
+     m+=path('M129 54L129 71M129 119V135','#284966',8);
+     m+=`<ellipse cx="159" cy="95" rx="${rx}" ry="49" fill="#8de0df" stroke="#247f90" stroke-width="2"/>`;
+     for(const a of [-1,0,1]){
+       let yy=95+a*24,y0=stage?yy:95;
+       m+=path(`M45 ${y0} L159 ${yy} L${fx} 95 l${342-fx} ${-a*24*(342-fx)/(fx-159)}`,'#cd772b',1.8);
+     }
+     m+=path('M269 69V121','#9f441e',2)+dot(fx,95,5,ok?'#149d64':'#e45132')+ring(fx,95,9,ok?'#189169':'#d68248');
+     m+=txt(159,34,'晶状体')+txt(282,46,'视网膜')+path('M278 50L259 60','#a05445');
+     m+=band(7,8,86,24,'#164d55')+txt(50,25,stage?'② 远景':'① 近景','#fff7d3');
+     if(stage)m+=path('M23 119L29 80H44L50 119Z','#3b5d62',2,'#fff')+band(26,89,21,10,'#e46345')+band(26,71,21,10,'#ffd65d')+path('M22 71L36 60L51 71Z','#43646c',2,'#ed7251');
+     else m+=path('M34 118V90 M34 114L17 105','#4d9564',4)+[0,1,2,3,4].map(i=>dot(34+10*Math.sin(i*1.257),93+10*Math.cos(i*1.257),7,'#f07857')).join('')+dot(34,93,6,'#ffdc6e');
+     m+=txt(179,186,ok?'对焦成功 · 快按快门':d>0?'焦点在视网膜前':'焦点在视网膜后',ok?'#0a7355':'#a34727',14);
+     model.innerHTML=svg(m,196);
+   }
+   input=v=>{value=+v;draw()};draw();
+   action=()=>{if(Math.abs(value-target())>5){reply(value>target()?'折光太强，往变扁的方向试试。':'折光不足，往变凸的方向试试。',false);return;}
+     if(!stage){stage=1;reply('花瓣拍清了！睫状肌收缩，晶状体变凸。接下来拍远处的灯塔。');draw();}
+     else finish('看远处时晶状体较扁。物像在视网膜上形成，视觉在大脑皮层产生。');
+   };
+ }
+ function relay(ear){
+   const parts=ear?['外耳道','鼓膜','听小骨','耳蜗','听觉神经','听觉中枢']:['感受器','传入神经','神经中枢','传出神经','效应器'];
+   const actionText=ear?['声波传到鼓膜。','鼓膜振动起来了。','听小骨把振动传向内耳。','耳蜗中的感受器受到刺激，产生神经冲动。','听觉神经传递神经冲动。','大脑皮层的听觉中枢形成听觉。']:['皮肤感受刺激，产生神经冲动。','传入神经把冲动传向脊髓。','脊髓内的神经中枢发出指令。','传出神经传出指令。','肌肉收缩，手缩回来了。'];
+   let p=0,order=mix(parts.map((_,i)=>i));
+   init(ear?'把钟声送到大脑':'接通缩手反射',ear?'钟楼响了！按照声音传递和听觉形成的顺序，依次点亮各站。':'模拟指尖遇到烫物。把散落的反射弧部件按信号方向接好，让机械手缩回。',()=> '下一站是「'+parts[p]+'」。');
+   function draw(){
+     const pts=ear?[[58,42],[180,42],[302,42],[302,132],[180,132],[58,132]]:[[58,42],[180,42],[302,42],[235,132],[100,132]];
+     let a='';
+     pts.slice(1).forEach(([x,y],i)=>{const [X,Y]=pts[i];a+=path(`M${X} ${Y}L${x} ${y}`,i<p?'#168277':'#c6cbb9',6);if(i===p-1)a+=`<circle r="6" fill="#ffc247"><animateMotion path="M${X} ${Y} L${x} ${y}" dur=".95s" repeatCount="indefinite"/></circle>`;});
+     pts.forEach(([x,y],i)=>{a+=band(x-44,y-20,88,40,i<p?'#15645e':i===p?'#ffd478':'#dde6d6',12)+txt(x,y+5,i<p?parts[i]:String(i+1),i<p?'#fffbed':'#234648',14);});
+     model.innerHTML=svg(a,172);
+     keys.innerHTML=order.map(i=>i>=p?b(i,parts[i]):'').join('');
+   }
+   action=k=>{if(+k!==p){reply('这一段还没接上。'+(p?actionText[p-1]:'先找到接收刺激的入口。'),false);return;}reply(actionText[p++]);draw();if(p===parts.length)finish(ear?actionText[p-1]+' 耳蜗负责感受刺激。':'缩手由脊髓中的神经中枢参与完成，痛觉在大脑皮层形成。');};draw();
+ }
+ function elbow(){
+   let a=14,level=0;
+   const goal=()=>[104,23,86][level];
+   init('机械臂接果子','让前臂屈伸，使手指碰到三颗果子。每次碰到后点「采摘」。',()=>Math.abs(a-goal())<=8?'已经对准，点「采摘」。':a<goal()?'点红色的肱二头肌按钮让肘更弯。':'点蓝色的肱三头肌按钮把肘伸开一些。');
+   keys.innerHTML=b('bend','肱二头肌 · 屈肘','coral')+b('extend','肱三头肌 · 伸肘','blue')+b('pick','采摘','gold');
+   function draw(){
+     const pos=v=>[175+132*Math.cos(v*Math.PI/180),159-132*Math.sin(v*Math.PI/180)];
+     const [x,y]=pos(a),[u,v]=pos(goal());
+     const limb=`M44 159L175 159L${x} ${y}`;
+     model.innerHTML=svg(band(0,0,360,204,'#e6f0df',14)+path(limb,'#926c4e',32)+path(limb,'#fff2c8',26)+path(limb,'#c89e6e',3)+
+       dot(175,159,13,'#fffcde')+ring(175,159,11,'#8a6e4e')+path(`M46 149 Q94 ${137-a*.45} ${175+(x-175)*.25} ${159+(y-159)*.25}`,'#d95b48',7+a*.097)+
+       path(`M46 170Q101 ${198-a*.17} 179 174L182 161`,'#5384b5',16-a*.092)+txt(68,110,'肱二头肌','#913d30')+txt(61,202,'肱三头肌','#254c73')+
+       dot(x,y,16,'#f0b887')+ring(x,y,15,'#85664a')+ring(u,v,20,'#389964')+dot(u,v,11,'#ee6346')+path(`M${u} ${v-10} l5 -8`,'#368e4b',5)+txt(300,25,`果实 ${level}/3`),210);
+   }
+   action=k=>{if(k==='pick'){
+     if(Math.abs(a-goal())>8){reply('还差一点。手掌要和果子重合。',false);return;}
+     if(level===2){finish('采到了三颗！肌肉收缩牵动骨绕关节运动。屈肘和伸肘需要不同肌群协调配合。');return;}
+     level++;reply('接住了！下一个目标换了位置。');draw();return;
+   }a=Math.max(4,Math.min(125,a+(k==='bend'?10:-10)));reply(k==='bend'?'屈肘模型中，肱二头肌收缩，肱三头肌舒张。':'主动伸肘时，肱三头肌收缩，肱二头肌舒张。');draw();};draw();
+ }
+ function sugar(){
+   let n=8,open=false;
+   init('餐后的糖果河','这里的光点代表葡萄糖。模拟进餐后，点击胰岛信号开关，再让组织细胞摄取、利用或储存葡萄糖。','先接通胰岛素信号，再轻点河里的金色光点，回到绿区就好。');
+   function draw(){
+     const dots=Array.from({length:8},(_,i)=>b('g'+i,'<i></i>','molecule '+(i>=n?'dormant':''))).join('');
+     model.innerHTML=`<div class="river"><div>血液中的葡萄糖　<strong>${n>4?'餐后升高':'回到绿区'}</strong></div><div class="sugars">${dots}</div><div class="signal ${open?'flow':''}">${open?'胰岛素信号已增强':'等待胰岛素信号'}</div><div class="cells">${[0,1,2,3].map(i=>'<em>'+(8-n>i?'◆':'')+'</em>').join('')}</div>组织细胞</div>`;
+     keys.innerHTML=open?'':b('signal','模拟胰岛分泌增强','gold');
+   }
+   action=k=>{
+     if(k==='signal'){open=true;reply('激素随血液运输。现在点河中的光点，观察它们的去向。');draw();return;}
+     if(!open){reply('先接通胰岛素信号。',false);return;}
+     if(+k.slice(1)>=n)return;
+     n--;draw();reply('细胞利用葡萄糖，肝和肌肉等也能把它合成糖原储存。');
+     if(n===4)finish('血糖趋于稳定，胰岛素分泌会相应减少。光点数量是比喻，不能用来判断真实血糖。');
+   };draw();
+ }
+ function shields(){
+   const labels=['传染源','传播途径','易感人群'],marks=['管理患病者','勤洗手','接种相应疫苗'];
+   let active=-1,placed=new Set();const shuffle=mix([0,1,2]);
+   init('给海港装三道盾','先选一块防护盾，再点它守护的环节，给三处都配上措施。',()=>active>=0?'试一试「'+labels[active]+'」。':'选择底部盾牌，再把它放到对应的地方。');
+   function draw(){
+     model.innerHTML='<div class="harbor">'+labels.map((s,i)=>b('t'+i,svg([dot(60,38,17,'#ed9673')+band(31,57,58,34,'#c16e55',17)+path('M86 10l14 16M100 10L86 26','#be5339',4),path('M10 25H75Q103 23 82 8M18 48H105M10 72H73Q96 72 84 88','#41898b',6),[32,88,60].map((x,j)=>dot(x,j===2?48:31,15,j===2?'#edb75b':'#739dac')+band(x-21,j===2?65:48,42,31,j===2?'#e38945':'#58868d',12)).join('')][i],99).replace('360 99','120 99')+s+'<small>'+(placed.has(i)?marks[i]:'装入盾牌')+'</small>',placed.has(i)?'fitted':'')).join('')+'</div>';
+     keys.innerHTML=shuffle.map(i=>placed.has(i)?'':b('b'+i,marks[i],active===i?'gold':'')).join('');
+   }
+   action=k=>{const i=+k[1];if(k[0]==='b'){active=i;draw();reply('已拿起「'+marks[i]+'」，点上面的环节。');return;}
+     if(i!==active){reply(active<0?'先从下方拿一块盾牌。':'想想这项措施是针对病人、传播过程，还是可能被感染的人。',false);return;}
+     placed.add(i);active=-1;draw();reply('盾牌就位。'+['管理传染源，减少传播机会。','洗手可以切断某些经手传播的途径。','疫苗能帮助易感人群针对相应疾病建立免疫。'][i]);
+     if(placed.size===3)finish('传染病流行要具备三个基本环节。针对其中任一环节采取有效措施，都能帮助控制传播。');};draw();
+ }
+ function immune(){
+   let order=[1,0,2,1],i=0,k=2;
+   const shape=(j,x,y)=>[dot(x,y,13,colors[0]),path(`M${x-14} ${y+11} l14 -25 l14 25Z`,colors[1],1,colors[1]),band(x-12,y-12,24,24,colors[2],2)][j];
+   init('抗体配对台','转动抗体转盘，让两端的识别标记匹配上方抗原，再点结合。留意最后一位老朋友。','观察颜色和形状。圆形、三角形或方形相同才能配对。图案模拟特异性。');
+   function draw(){
+     model.innerHTML=svg(band(0,0,360,186,'#e2f1e8',14)+band(107,8,146,37,'#ffd690',19)+txt(180,32,'抗原标记')+shape(order[i],125,50)+shape(order[i],235,50)+path('M125 91L180 139L235 91M180 139V172','#3f6f8c',14)+shape(k,125,91)+shape(k,235,91)+txt(63,100,'抗体')+txt(295,166,(i+1)+' / 4')+txt(66,28,i===3?'再次遇见':'初次遇见',i===3?'#b34426':'#196658'));
+     keys.innerHTML=b('turn','转动转盘')+b('bind','结合','gold')+(i===3?b('memory','唤醒免疫记忆','blue'):'');
+   }
+   action=c=>{if(c==='turn'){k=(k+1)%3;draw();return;}if(c==='memory'){k=order[i];draw();reply('再次遇到相同抗原，免疫记忆可使应答更快、更强。');return;}
+     if(order[i]!==k){reply('结合位点还不匹配，转动转盘。',false);return;}
+     if(i===3){finish('抗体有特异性。再次遇到相同抗原时，免疫记忆让机体更快作出反应。');return;}
+     i++;draw();reply(i===3?'这个抗原来过！试着唤醒免疫记忆。':'结合成功！要换另一种特异性抗体了。');
+   };draw();
+ }
+ function call(){
+   let digits='',i=0;const lines=['地点与地标','现场紧急情况','回拨号码'];
+   init('风暴中的模拟求助','码头有人突然倒地、呼叫无反应。现场安全，伙伴已去找成人。请在模拟机输入中国大陆医疗急救电话。不会拨出真实电话。','输入 120。接通后点亮三张情报卡，把信息报给调度员。');
+   function draw(){
+     if(i>0){
+       model.innerHTML='<div class="dispatcher"><strong>120 · 模拟调度台</strong><p>请说清地点、发生了什么、怎样联系你。</p>'+lines.map((s,j)=>'<div>'+(j<i-1?['灯塔岛东码头，白塔旁。','一人倒地，呼叫无反应。','报出可回拨的号码，保持联络。'][j]:'等待发送　'+s)+'</div>').join('')+'</div>';
+       keys.innerHTML=b('send','报告'+lines[i-1],'gold');return;
+     }
+     model.innerHTML=`<div class="dial"><strong>模拟呼叫　${digits||'___'}</strong><div>${[1,2,3,4,5,6,7,8,9,'清除',0,'呼叫'].map(n=>b(n,n,n==='呼叫'?'gold':'')).join('')}</div></div>`;
+   }
+   action=c=>{
+     if(i>0){i++;if(i===4){draw();finish('保持联络，听从调度员指导。真实紧急情况先确保自身安全，立即呼救、拨打 120 并求助现场成人。');}else draw();return;}
+     if(c==='清除')digits='';else if(c==='呼叫'){if(digits!=='120'){reply('模拟医疗急救请拨 120。',false);digits='';}else{i=1;reply('已接通模拟调度台。按提示发送信息，不需输入个人资料。');}}
+     else digits=(digits.length>=3?'':digits)+c;draw();
+   };draw();
+ }
+ [null,lens,()=>relay(true),()=>relay(false),elbow,sugar,shields,immune,call][id]();
+ return ()=>{dispose=true;root.removeEventListener('click',onClick);root.removeEventListener('input',onInput);};
+};
+})();
+
+</script>
+<script>
+/* 《泡椒的生命岛》图鉴特写，原创教学示意图，局部不按实物比例。
+ * 结构核对：美国国家神经疾病与卒中研究所 Brain Basics
+ * https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-life-and-death-neuron
+ * https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain
+ * OpenStax Anatomy & Physiology 2e
+ * https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints
+ */
+(() => {
+  'use strict';
+  const ink='#173b42', red='#bd5144', gold='#f6ca65', white='#fffde8', sea='#127770', none='none';
+  const p=(d,f=none,s=ink,b=2,a='')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${b}" ${a}/>`;
+  const dot=(x,y,r,f,s=none,b=1.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${b}"/>`;
+  const group=(t,s)=>`<g transform="${t}">${s}</g>`;
+  const rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  const label=(x,y,t,f=ink)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="12" font-weight="bold" font-family="system-ui,sans-serif" fill="${f}">${t}</text>`;
+  const grad={
+    skin:['#ffe0b2','#ff9a70','#cc584e'], bone:['#fffcdd','#f6d99f','#d49a69'],
+    green:['#ceffdc','#63cdb8','#289489'], blue:['#f4ffff','#afe5ff','#67a1d6'],
+    purple:['#decafa','#a895e3','#7059a1'], amber:['#fff7bc','#ffd266','#ed9134']
+  };
+  const render=(id,body)=>`<defs>${Object.entries(grad).map(([k,[a,b,c]])=>
+    `<linearGradient id="xz${id}${k}" x1="0" y1="0" x2="0.1" y2="1"><stop stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`
+  ).join('')}</defs><g stroke-linecap="round" stroke-linejoin="round">${body.replace(/@(\w+)/g,(_,k)=>`url(#xz${id}${k})`)}</g>`;
+  const branch=(angle,size)=>group(`translate(80 109) rotate(${angle}) scale(${size})`,
+    p('M-16 4Q-30 2 -41 -5L-62 6M-37 -4L-45 -19M-48 -1L-63 -7M-56 3L-57 11M-44 -14L-55 -19M-25 1L-34 12L-50 18M-34 12L-36 22',none,red,3.2)
+    +p('M-18 3L-40 -5L-55 2M-38 -5L-44 -16M-26 1L-37 13',none,'#ffbd7b',1.4));
+  const sheath=(x,y,d)=>group(`translate(${x} ${y}) rotate(${d})`,
+    p('M-16 -6Q-16 -11 6 -11Q18 -11 17 0Q18 11 5 11Q-16 11 -16 6Z','@green',ink,1.8)
+    +p('M-12 -5Q-3 -9 10 -6M-11 5H10',none,white,1.6)
+    +p('M-12 -8Q-6 -2 -12 9M10 -8Q16 0 10 9',none,sea,1.2));
+  const axon='M110 109C150 110 172 125 211 109Q256 92 287 105M285 105L304 74L327 63M304 74L306 48L295 35M306 48L321 37M285 105L318 103L341 89M316 103L336 119M285 105L302 134L328 149M301 131L297 154L309 174M297 154L279 167';
+  const neuron=render(17,
+    p(axon,none,ink,7)+p(axon,none,gold,3.8)
+    +[[327,63],[295,35],[321,37],[341,89],[336,119],[328,149],[309,174],[279,167]].map(([x,y])=>dot(x,y,5,'@skin',ink)).join('')
+    +[[0,1.06],[49,1.12],[98,1.34],[139,1.07],[-43,1.16],[-94,1.33],[-136,1.15]].map(([a,s])=>branch(a,s)).join('')
+    +p('M48 105Q65 96 52 76Q70 91 88 71Q84 89 110 81Q97 100 124 109Q99 116 111 138Q89 129 82 149Q69 125 48 142Q65 116 46 114Z','@skin','#814437',1.9)
+    +dot(78,109,15,'@purple',ink,1.7)+dot(75,110,6,'#6a5195')+dot(82,102,3,white)
+    +p('M67 92Q82 86 89 96M61 119L67 125M97 114Q100 106 96 101',none,'#ffe2aa',2.4)
+    +rep(6,i=>dot(92+Math.cos(i*1.2)*8,102+Math.sin(i*1.2)*11,1.5,'#823e48'))
+    +sheath(145,113,7)+sheath(190,115,-9)+sheath(232,103,-12)+sheath(272,102,7)
+    +p('M148 62H260M251 56L260 62L251 68',none,sea,2.6)
+    +label(196,50,'神经冲动的传导方向',sea)
+    +p('M166 114L166 156M234 116L234 156',none,'#b48a59',1.3,'stroke-dasharray="3 5"')
+    +label(166,173,'裸露处')+label(234,173,'有鞘处')
+  );
+
+  const gyri=[
+    'M63 81Q83 73 75 58Q71 46 94 41Q113 37 113 54Q110 70 94 62',
+    'M92 41Q91 28 109 26Q122 29 123 17M95 62Q84 74 91 86',
+    'M56 110Q74 97 92 105Q102 108 108 96Q113 81 129 83',
+    'M111 54Q123 59 129 49Q135 38 151 43Q164 46 160 60Q156 66 139 68',
+    'M145 43Q134 22 162 21M129 78Q127 60 143 62',
+    'M171 13Q188 30 177 46Q166 66 187 74',
+    'M204 17Q185 24 195 38Q199 51 189 56Q179 63 191 71',
+    'M218 36Q201 35 212 51Q212 65 202 72M232 31Q251 34 245 49Q241 62 223 53',
+    'M255 45Q274 41 280 63Q278 75 260 71Q245 67 241 77',
+    'M305 87Q287 72 273 88Q265 93 249 87M276 103Q287 91 311 106',
+    'M121 128Q120 103 140 104Q166 104 175 88Q188 80 212 88Q234 99 251 90',
+    'M104 119Q118 107 116 97M109 100Q140 93 157 95Q168 73 187 75',
+    'M144 104Q157 103 143 122Q134 138 163 137Q182 136 179 121Q174 104 202 106Q222 109 231 96',
+    'M151 125Q155 112 170 114M197 107Q208 116 199 127M241 106Q268 92 275 118'
+  ];
+  const brain=render(18,
+    p('M183 108C193 136 176 137 189 154L199 170L203 212H220L217 165Q205 137 213 112Z','@amber',ink,2.1)
+    +p('M194 121Q187 136 183 137C164 150 194 169 207 159L227 144L215 120Z','@amber',ink,2)
+    +p('M201 168Q205 187 206 210M210 164L216 210',none,white,2)
+    +rep(4,i=>p(`M203 ${176+9*i}q-9 4 -14 2M217 ${176+9*i}q10 4 13 1`,none,'#a1673c',1.8))
+    +p('M217 114Q229 92 260 102Q298 107 303 126Q309 139 298 147Q296 164 272 162Q254 173 234 160Q210 160 208 144Q200 128 217 114Z','@green',ink,2.2)
+    +rep(7,i=>p(`M${212+i*2} ${123+i*5}Q264 ${100+i*11} ${298-Math.max(i-3,0)*4} ${123+i*5}`,none,sea,1.7))
+    +p('M223 117Q229 148 254 154M229 135L251 126L262 116M233 140L220 145M244 148L268 143',none,'#caffd9',2.3)
+    +p('M58 74Q47 56 67 42Q72 22 99 24Q115 7 138 15Q156 2 180 12Q202 4 222 20Q251 13 265 35Q285 33 295 57Q315 68 306 85Q323 108 303 119Q295 127 267 116Q244 124 226 117Q212 132 190 126Q175 147 148 143Q122 149 113 131Q101 130 96 115Q69 129 56 113Q36 98 58 74Z','@skin',ink,2.6)
+    +gyri.map(d=>p(d,none,'#a84143',3)+p(d,none,'#f6ac88',1.2,'transform="translate(0 2.2)"')).join('')
+    +p('M70 40Q78 29 95 30M112 22Q123 16 133 22M150 15Q163 10 174 17M223 25Q242 21 251 31M55 92Q50 103 64 111',none,'#ffecbd',3.2)
+    +p('M26 166H95M26 166L34 160M26 166L34 172',none,sea,2.3)+label(60,189,'面朝左侧',sea)
+  );
+
+  const joint=render(19,
+    p('M137 31Q68 45 72 104Q73 167 121 182L242 179Q295 157 288 89Q281 36 223 30Z','@skin',ink,2.4)
+    +p('M137 45Q85 51 87 108Q94 163 122 162L238 162Q281 136 273 94Q266 50 225 44Z','@green','#963e39',2.1)
+    +p('M135 50Q94 55 92 106Q95 153 122 157L237 157Q275 128 267 94Q259 55 223 49',none,'#fbc785',2.4)
+    +p('M137 11V28Q113 40 112 71C110 115 145 139 180 139C216 139 248 117 248 74Q247 44 222 29V11','@bone',ink,2.3)
+    +p('M154 10V41Q181 49 205 41V10','#e9ab73','#ac754c',1.4)
+    +p('M112 72Q122 125 180 125Q238 125 248 72C252 113 221 141 180 141C139 141 106 114 112 72Z','@blue',ink,1.7)
+    +p('M145 209L144 188Q99 182 99 123L111 122Q134 155 180 155Q226 155 249 122L261 123Q261 183 216 188V209','@bone',ink,2.3)
+    +p('M159 210V183Q181 175 202 183V210','#e9ab73','#ac754c',1.4)
+    +p('M99 123Q100 114 111 114Q133 152 180 152Q227 152 249 114Q260 114 261 123Q230 170 180 167Q130 170 99 123Z','@blue',ink,1.7)
+    +rep(7,i=>group(`translate(${130+i*15} ${48+Math.abs(i-3)*6})`,
+      p('M-4 2L4 9L1 20L-4 29M0 20L8 26M-4 2L-10 8',none,'#c68b5b',1.55)))
+    +rep(10,i=>dot(130+i*11,88+Math.sin(i*1.4)*9,2+i%2,'#daa16a'))
+    +rep(7,i=>p(`M${125+i*18} 170l7 5l-1 6M${119+i*18} 180l12 -9`,none,'#c18a5b',1.4))
+    +p('M129 34Q85 40 79 89M93 150Q100 165 119 172M237 40Q285 56 279 111',none,'#ffca94',2.8)
+    +p('M238 40C268 45 295 98 250 162L257 176Q314 90 256 32Z','@amber',ink,1.7)
+    +rep(4,i=>p(`M${242+i*4} 40Q${315+i*4} 92 ${254+i*2} ${161+i*2}`,none,'#b77c39',1.3))
+    +p('M277 70Q284 117 264 145',none,white,1.9)
+    +p('M50 61Q26 109 52 158M43 153L52 158L54 148M40 67L50 61L53 72',none,sea,2.6)
+    +label(39,184,'活动方向',sea)
+  );
+
+  window.CLOSEUPS = {
+    17:{
+      title:'神经元',parent:3,npc:'陶艺师小栀',
+      intro:'泡椒，沿着这棵倒着长的小树找找看，消息从哪几根小枝进来，又从哪里传出去？',
+      ending:'树突、细胞体、轴突，消息沿着这条路传向下一个细胞。',
+      svg:neuron,
+      points:[
+        [42,63,'树突','通常较短，分支多，主要接收其他细胞传来的信息。'],
+        [82,93,'细胞体','含有细胞核等结构，维持神经元的生命活动，并参与处理信息。'],
+        [166,115,'轴突','通常是一条较长的突起，能把神经冲动从细胞体传向末梢。'],
+        [232,103,'髓鞘','包裹部分神经元的轴突，起绝缘作用，有助于加快神经冲动的传导。'],
+        [317,102,'轴突末梢','轴突末端的细小分支，能把信息传给其他神经元或肌肉等。']
+      ],
+      facts:[
+        '神经元又叫神经细胞，是神经系统结构和功能的基本单位，由细胞体和突起构成。',
+        '突起包括树突和轴突，典型的信息传递方向为树突 → 细胞体 → 轴突 → 轴突末梢。',
+        '神经纤维主要由神经元的长突起和包在外面的鞘组成。许多神经纤维集结成束，外面包有膜，构成一条神经。'
+      ]
+    },
+    18:{
+      title:'脑与脊髓',parent:3,npc:'陶艺师小栀',
+      intro:'泡椒，我一边转动陶轮，一边让手稳稳托着泥坯。哪些部位帮我想、帮我动，还帮我保持平衡？',
+      ending:'从脑到脊髓，身体各处的消息都能在这里找到去处。',
+      svg:brain,
+      points:[
+        [149,58,'大脑','大脑皮层有多种神经中枢，参与感觉、运动、语言和思维等活动。'],
+        [256,137,'小脑','协调运动，使动作准确，并帮助维持身体平衡。'],
+        [191,145,'脑干','连接脑和脊髓，有调节心跳、呼吸等生命活动的中枢。'],
+        [211,193,'脊髓','能完成缩手等反射，也能在脑和身体其他部分之间传导神经冲动。']
+      ],
+      facts:[
+        '大脑、小脑和脑干等构成脑。脑和脊髓构成中枢神经系统。',
+        '大脑表面分布着许多沟和回，增大了大脑皮层的表面积。',
+        '脊髓有反射和传导功能，脊髓里的神经中枢也受脑的调控。'
+      ]
+    },
+    19:{
+      title:'关节结构',parent:4,npc:'果农木棉',
+      intro:'泡椒，采果机的铰链总是吱呀响。看看真正的关节，哪里让它转得顺滑，哪里让它连得牢？',
+      ending:'关节软骨和滑液能减小摩擦，关节囊和韧带让关节更牢固。',
+      svg:joint,
+      points:[
+        [177,77,'关节头','一块骨上较凸的关节面，与另一块骨的关节窝相配合。'],
+        [176,173,'关节窝','另一块骨上与关节头相适应的凹陷部分。'],
+        [128,116,'关节软骨','覆盖关节面，能减少骨与骨之间的摩擦，缓冲运动时的震动。'],
+        [251,96,'关节腔','关节囊和关节面之间的密闭空隙，内有少量滑液，能润滑关节。'],
+        [82,90,'关节囊','包围关节，连接相邻的骨，关节囊内层的滑膜可分泌滑液。'],
+        [272,141,'韧带','由坚韧的结缔组织构成，帮助加固关节、限制过度活动。']
+      ],
+      facts:[
+        '关节的基本结构包括关节面、关节囊和关节腔。关节面包括关节头和关节窝。',
+        '关节囊和韧带有助于让关节牢固。关节软骨和关节腔内的滑液有助于让关节活动灵活。',
+        '关节头从关节窝里滑脱叫脱臼。图中为便于辨认，放大了关节腔。'
+      ]
+    }
+  };
+})();
+
+</script><script>
+// 从潮虫屋的三轮模拟记录回到柱状图。蓝、橙两组柱另有月牙与太阳图例。
+(()=>{
+ const extension=window.CLOSEUPS ||= {};
+ const label=(x,y,s)=>`<text x="${x}" y="${y}" font-size="14" font-weight="600" fill="#183e47" text-anchor="middle">${s}</text>`;
+ const inShade=[8,7,9];
+ const ticks=[0,2,4,6,8,10].map(n=>`<path d="M45 ${177-13*n}h287" stroke="#a2c1b9" stroke-dasharray="4 3"/>${label(31,182-n*13,n)}`).join('');
+ const groups=inShade.map((n,i)=>{
+   const x=77+93*i;
+   return `<rect x="${x}" y="${177-13*n}" width="29" height="${13*n}" fill="#266283" rx="3"/>
+   <rect x="${x+32}" y="${177-13*(10-n)}" width="29" height="${13*(10-n)}" fill="#f2ab44" rx="3"/>
+   ${label(x+14,171-n*13,n)}${label(x+47,171-(10-n)*13,10-n)}${label(x+30,199,'第'+(i+1)+'轮')}`;
+ }).join('');
+ extension[20]={parent:11,title:'潮虫分布柱状图',npc:'记录员梨子',intro:'这就是潮虫屋的三轮模拟记录。每轮都是 10 只，两侧都湿润。把蓝柱加起来再除以 3，你发现了什么？',
+ svg:`<rect x="2" y="2" width="356" height="216" rx="15" fill="#ecf3e3"/>
+ ${label(64,25,'数量（只）')}<path fill="#266283" d="M158 9a9 9 0 1 0 9 13 10 10 0 0 1-9-13"/>${label(190,24,'暗处')}
+ <circle cx="246" cy="19" r="8" fill="#f2ab44"/>${label(276,24,'明处')}
+ ${ticks}<path d="M45 39v139h291" fill="none" stroke-width="2" stroke="#31545b"/>${groups}`,
+ points:[[47,112,'表示数量的纵轴','从 0 开始，每相邻两条水平虚线相差 2 只。'],[91,103,'第一轮的暗处记录','第一轮暗处 8 只，明处 2 只。'],[216,158,'明处数量最多的一轮','第二轮明处 3 只，在三根橙柱中最高。'],[277,80,'暗处数量最多的一轮','第三轮暗处有 9 只，明处只有 1 只。'],[151,178,'表示轮次的横轴','从左到右是三轮观察，每轮有一对柱。']],
+ facts:['蓝柱表示暗处，橙柱表示明处。同一轮的两根柱对应的数量相加都是 10 只。','暗处平均有（8＋7＋9）÷ 3 ＝ 8 只，明处平均有 2 只。模型数据支持潮虫更喜欢待在暗处。','光照是这次比较的变量。若同时改变湿度，就不能单凭柱高判断光照的影响。'],ending:'读图时先看两轴和图例，再比较数据。'};
+})();
+
+</script>
+<script>
+/* 泡椒的生命岛 · 全部互动在设备本地进行 */
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s)),Isle=window.Isle,extras=window.CLOSEUPS||{},B={...window.BIO,...extras};
+const related=id=>Object.keys(extras).map(Number).filter(k=>B[k].parent===id);
+const {min,max,hypot,round,floor,cos,sin,PI}=Math,clamp=(n,a,b)=>max(a,min(n,b)),pad=n=>String(n).padStart(2,'0');
+const icons={
+ leaf:'<path d="M5 18C-1 5 13 6 21 2C20 14 17 22 5 18Z" fill="#8cd770"/><path d="M3 22L15 10M10 15H15"/>',
+ map:'<path d="M2 5L8 2L16 5L22 2V19L16 22L8 19L2 22ZM8 2V19M16 5V22"/>',
+ book:'<path d="M12 6Q7 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q17 3 12 6V21M5 9L9 10M5 13L9 14"/>',
+ camera:'<path d="M2 7H7L9 4H15L17 7H22V20H2Z"/><circle cx="12" cy="13" r="4"/><path d="M19 10H19.1"/>',
+ sound:'<path d="M3 9H6L12 4V20L6 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18"/>',
+ quiet:'<path d="M3 9H6L12 4V20L6 15H3ZM16 10L21 15M16 15L21 10"/>',
+ close:'<path d="M6 6L18 18M18 6L6 18"/>',
+ star:'<path d="M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z" fill="#ffd457"/>',
+ pin:'<path d="M12 22Q3 13 4 9A8 8 0 1 1 20 9Q21 14 12 22Z"/><circle cx="12" cy="9" r="2.5"/>',
+ done:'<path d="M4 13L10 19L21 5" stroke-width="3.5"/>'
+};
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[k]}</svg>`;
+all('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
+const islands=['晴光海岸','琥珀森林','青荷水湾','星潮群岛'],gems=['感知','守护','共生','平衡'];
+const stations=['眼睛与视觉','耳与听觉','神经调节','运动与关节','激素调节','传染病及预防','免疫与免疫规划','用药与急救','健康生活方式','健康生活展演','生物与环境','生态系统','生物圈','生态瓶','人类活动的影响','维护生态安全'];
+const badges=['观测台','回音贝','神经桥','机械臂','调节塔','海港卫士','抗体工坊','急救站','生活时钟','剧场','潮虫屋','食物网','云台','生态瓶','净水站','绿色廊道'];
+const hands=['光路对焦','声波接力','接通反射弧','机械臂采果','糖果河调节','布置防护盾','抗体配对','模拟求助','安排一天','排练健康展','潮虫观察','连食物网','水滴旅行','搭生态瓶','治理河流','修复廊道'];
+const critters=[
+ ['蝴蝶','昆虫','两对翅上覆盖着小鳞片。访花时，身体可能沾上花粉，把它带到另一朵花。'],
+ ['野兔','哺乳动物','长耳能帮助收集声波。它的后肢发达，靠骨、关节和肌肉配合跳跃。'],
+ ['翠鸟','鸟类','长而尖的喙便于捕鱼。潜入水面后再振翅跃出，它是水边的消费者。'],
+ ['蜜蜂','昆虫','观察三对足和两对翅。蜜蜂取食花蜜和花粉，同时也能帮助植物传粉。'],
+ ['松鼠','哺乳动物','毛茸茸的尾巴有助于在枝间保持平衡。埋藏后遗忘的种子有机会发芽。'],
+ ['啄木鸟','鸟类','凿形的喙敲开树皮，长舌伸进去找虫。捕食能影响种群的数量。'],
+ ['蜻蜓','昆虫','宽大的复眼和两对翅很显眼。幼体生活在水中，成虫能在空中捕食小昆虫。'],
+ ['青蛙','两栖动物','留意发达的后肢。成蛙主要用肺呼吸，湿润的皮肤也能辅助呼吸。'],
+ ['白鹭','鸟类','细长的腿适合涉水，长喙用来捕捉鱼虾。浅水湿地给它提供食物和栖息地。'],
+ ['蝙蝠','哺乳动物','前肢的指骨支撑翼膜。许多蝙蝠利用回声定位，能在夜间捕捉飞虫。'],
+ ['萤火虫','昆虫','观察腹部末端的闪光。许多萤火虫靠光信号交流，夜间人造光会干扰它们。'],
+ ['猫头鹰','鸟类','眼睛朝前，面盘有助于收集声音。许多猫头鹰在夜间捕食鼠类。']
+];
+const stationsXY=[[195,247],[327,126],[450,328],[586,183]];
+const stationIsland=id=>floor((id-1)/4), range=n=>Array.from({length:n},(_,i)=>i);
+const chapters=['第四单元 · 人体生命活动的调节','第四单元 · 健康地生活','第五单元 · 生态系统','第五单元 · 生态安全'];
+const chapter=id=>chapters[id<=5?0:id<=10?1:id<=14?2:3];
+const qs=(id=state.id)=>B[id],slot=i=>zone*4+i+1;
+const key='paofield-8a-v1',initial={id:1,done:[],shots:[],marks:{},solved:{},sound:false,arrival:null};
+const bounded=(l,n,lo)=>Array.isArray(l)?Array.from(new Set(l.filter(v=>Number.isInteger(v)&&v>=lo&&v<=n))):[];
+let state=initial;
+try{
+  const s=JSON.parse(localStorage.getItem(key));
+  if(s&&Number.isInteger(s.id)&&window.BIO[s.id]){
+    state={id:s.id,done:bounded(s.done,16,1),shots:bounded(s.shots,11,0),marks:{},solved:{},sound:!!s.sound,arrival:null};
+    for(const id of Object.keys(B))for(const prop of ['marks','solved'])state[prop][id]=bounded(s[prop]?.[id],B[id].points.length-1,0);
+    if(s.arrival===s.id&&state.done.includes(s.id))state.arrival=s.id;
+  }
+}catch{$('warning').hidden=false;}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{$('warning').hidden=false;}}
+let context;
+function sound(freq=[523,659,784],dur=.13){
+ if(!state.sound)return;
+ try{if(!context)context=new (window.AudioContext||window.webkitAudioContext)();if(context.state==='suspended')context.resume();
+  freq.forEach((f,i)=>{const o=context.createOscillator(),g=context.createGain(),t=context.currentTime+dur*.65*i;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.085,t+.018);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(context.destination);o.start(t);o.stop(t+dur+.02);});
+ }catch{}
+}
+const area=$('area'),sea=$('sea'),ctx=sea.getContext('2d'),panel=$('panel'),page=$('page');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let zone=stationIsland(state.id),p={x:125,y:340,dir:'down'},target=null,walked=false,W,H,camX=0,camY=0,age=0,now=0,events=[],held={},labels=[],burst=[],tipTimer,sceneTimer;
+const stageStatus=()=>range(4).map(i=>state.done.includes(slot(i)));
+function toast(msg){clearTimeout(tipTimer);$('notice').hidden=false;$('notice').textContent=msg;tipTimer=setTimeout(()=>$('notice').hidden=true,2250);}
+function tell(who,msg){$('speaker').textContent=who;$('dialogue').textContent=msg;}
+function speech(){
+ const id=state.id,first=state.done.length===0&&id===1;
+ tell(first?'泡椒 · 探险队长':state.done.includes(id)?'泡椒 · 已修复':'泡椒 · '+stations[id-1],first?'风暴吹灭了四座岛的灯！先去金色标记的观测台，用眼睛为灯塔找回光。':state.done.includes(id)?'这里的灯亮了！到地图选择下一站，或者再挑战一次。':qs().intro);
+}
+function hud(){
+ $('biome').textContent=pad(zone+1)+'  '+islands[zone];
+ $('sound').innerHTML=icon(state.sound?'sound':'quiet');
+ $('sound').setAttribute('aria-label',state.sound?'关闭音效':'开启音效');
+ $('album').textContent=state.shots.length+' / 12';
+ $('taskbar').innerHTML=icon('star')+'<span>'+state.done.length+' / 16</span><i></i>'+gems[zone]+'之光 '+stageStatus().filter(Boolean).length+'/4';
+ if(!target?.id)$('act').textContent=state.done.includes(state.id)?'再进站':near(state.id)?'进站':'出发';
+ $('tags').innerHTML=range(4).map(i=>`<button class="landmark ${slot(i)===state.id?'here':''} ${stageStatus()[i]?'lit':''}" data-go="visit-${slot(i)}"><b>${stageStatus()[i]?'✓':slot(i)===state.id?'!':pad(slot(i))}</b> ${badges[slot(i)-1]}</button>`).join('');
+ labels=all('.landmark');
+}
+function resetCam(){camX=clamp(p.x-W*.44,0,max(0,720-W));camY=clamp(p.y-H*.64,0,max(0,480-H));}
+function resize(){
+ const r=area.getBoundingClientRect(),ratio=max(.25,r.width/max(1,r.height));
+ W=round(clamp(400*ratio, min(280,480*ratio),720));H=round(W/ratio);
+ if(ratio>2.45){H=round(720/ratio);W=720;}
+ sea.width=W;sea.height=H;ctx.imageSmoothingEnabled=false;resetCam();
+}
+const animalPosition=(i,t)=>[[116+28*sin(t*.59),204+19*cos(t*.86)],[296+36*sin(t*.46),342+7*sin(t*.92)],[501+42*cos(t*.48),141+13*sin(t*.94)]][i];
+const near=id=>{const [x,y]=stationsXY[(id-1)%4];return hypot(p.x-x,p.y-y-24)<30;};
+function change(id,animate=false){
+ const was=zone;zone=stationIsland(id);state.id=id;state.arrival=null;target=null;held={};
+ if(was!==zone){p={x:125,y:340,dir:'down'};resetCam();burst=[];}
+ if(was!==zone&&animate){
+   $('curtain').textContent='第 '+(zone+1)+' 岛　'+islands[zone];$('curtain').hidden=false;
+   clearTimeout(sceneTimer);sceneTimer=setTimeout(()=>$('curtain').hidden=true,reduced?80:1360);
+ }
+ save();hud();speech();
+}
+function approach(id){
+ if(!window.BIO[id])return;
+ const moveIsland=zone!==stationIsland(id);
+ change(id,true);
+ if(near(id)){explore(id);return;}
+ const [x,y]=stationsXY[(id-1)%4];target={x,y:y+24,id,delay:moveIsland&&!reduced?1:0};
+ $('act').textContent='前往中';sound([392,523],.105);
+}
+function stop(){target=null;held={};$('act').textContent=near(state.id)?'进站':'出发';}
+function step(dt){
+ let dx=(held.right?1:0)-(held.left?1:0),dy=(held.down?1:0)-(held.up?1:0);
+ if(dx||dy){target=null;$('act').textContent='探索';}
+ if(target){
+   if(target.delay>0){target.delay-=dt;return;}
+   dx=target.x-p.x;dy=target.y-p.y;
+   if(hypot(dx,dy)<5){
+     const id=target.id;stop();dx=0;dy=0;
+     if(id){p.dir='down';explore(id);return;}
+   }
+ }
+ const l=hypot(dx,dy);walked=!!l;
+ if(l>0){
+   p.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
+   let dist=target?min(l,166*dt):128*dt;
+   p.x=clamp(p.x+dx/l*dist,60,665);p.y=clamp(p.y+dy/l*dist,92,404);
+   if(!reduced&&Math.random()<dt*7)burst.push([p.x,p.y,.34,'#ffebaf']);
+ }
+ const smooth=min(1,dt*6.6);
+ camX+=(clamp(p.x-W*.44,0,max(0,720-W))-camX)*smooth;
+ camY+=(clamp(p.y-H*.64,0,max(0,480-H))-camY)*smooth;
+ for(const a of burst){a[1]-=dt*12;a[2]-=dt;}burst=burst.filter(a=>a[2]>0);
+}
+function paint(){
+ const t=reduced?0:age,ox=round(camX),oy=round(camY);
+ ctx.save();ctx.translate(-ox,-oy);
+ Isle.land(ctx,zone,t,stageStatus());
+ for(const [i,loc] of stationsXY.entries()){
+   if(slot(i)!==state.id)continue;
+   ctx.fillStyle='#ffe99280';ctx.beginPath();ctx.ellipse(loc[0],loc[1]+11,28+sin(t*4)*2,7,0,0,2*PI);ctx.fill();
+   ctx.strokeStyle='#fffaad';ctx.lineWidth=1.5;ctx.stroke();
+ }
+ for(let i=0;i<3;i++){
+   const [x,y]=animalPosition(i,t);Isle.animal(ctx,x,y,i+zone*3,t);
+   if(!state.shots.includes(i+zone*3)){
+     ctx.fillStyle='#fff3a0';ctx.fillRect(round(x)+12,round(y)-19,1,7);ctx.fillRect(round(x)+9,round(y)-16,7,1);
+   }
+ }
+ burst.forEach(([x,y,s,c])=>{ctx.fillStyle=c;ctx.fillRect(round(x),round(y),2,2);});
+ Isle.hero(ctx,round(p.x),round(p.y),p.dir,t,walked);
+ ctx.restore();
+ labels.forEach((e,i)=>{
+   const [x,y]=stationsXY[i],cx=(x-ox)/W,cy=(y-oy-58)/H;
+   const hide=cx<.01||cx>.99||cy<-.02||cy>1;
+   if(e.hidden!==hide)e.hidden=hide;
+   if(hide)return;
+   e.style.left=clamp(cx*100,11,89)+'%';e.style.top=max(12,cy*100)+'%';
+ });
+ const c=$('portrait').getContext('2d');c.clearRect(0,0,60,60);c.save();c.scale(1.19,1.19);Isle.hero(c,25,46,'down',t,false);c.restore();
+}
+function frame(ms){
+ const dt=now?min(.05,(ms-now)/1000):0;now=ms;
+ if(panel.hidden){age+=dt;step(dt);paint();}
+ requestAnimationFrame(frame);
+}
+let drag=null;
+function mapPoint(e){
+ const box=sea.getBoundingClientRect();return [(e.clientX-box.left)*W/box.width+camX,(e.clientY-box.top)*H/box.height+camY];
+}
+function goGround(e){
+ const [x,y]=mapPoint(e);target={x:clamp(x,60,665),y:clamp(y,92,404)};$('act').textContent='出发';
+}
+sea.addEventListener('pointerdown',e=>{
+ const [x,y]=mapPoint(e);
+ const idx=stationsXY.findIndex(([a,b])=>Math.abs(a-x)<33&&y>=b-52&&y<=b+8);
+ if(idx>=0){approach(slot(idx));return;}
+ for(let i=0;i<3;i++){const [a,b]=animalPosition(i,reduced?0:age);if(hypot(a-x,b-y)<21){camera(zone*3+i);return;}}
+ drag=e.pointerId;sea.setPointerCapture(drag);goGround(e);
+});
+sea.addEventListener('pointermove',e=>{if(e.pointerId===drag)goGround(e);});
+sea.addEventListener('lostpointercapture',()=>drag=null);
+window.addEventListener('blur',()=>{held={};drag=null;});
+window.addEventListener('resize',resize);
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(area);
+
+let cleanup,hitPoint,shoot;
+const btn=(go,label,kind='')=>`<button class="key ${kind}" data-go="${go}">${label}</button>`;
+const rows=a=>'<div class="row">'+a.join('')+'</div>';
+const sums=(id)=>[(state.marks[id]||[]).length===B[id].points.length,!!state.done.includes(id),(state.solved[id]||[]).length===B[id].points.length];
+const stars=id=>sums(id).map(w=>w?'★':'☆').join('');
+function clearPage(){
+ $('paper').classList.remove('bigPlate');
+ cleanup?.();cleanup=null;hitPoint=null;shoot=null;page.innerHTML='';
+}
+function show(kicker,title,html,type=''){
+ clearPage();stop();drag=null;$('notice').hidden=true;panel.hidden=false;$('field').setAttribute('aria-hidden','true');$('field').inert=true;
+ $('eyebrow').textContent=kicker;$('headTitle').textContent=title;page.className=type;page.innerHTML=html;
+ $('paper').scrollTop=0;$('exit').focus({preventScroll:true});
+}
+function close(){
+ clearPage();panel.hidden=true;$('field').inert=false;$('field').removeAttribute('aria-hidden');hud();$('act').focus({preventScroll:true});now=0;
+}
+function board(id,drill){
+ const d=B[id];return `<div class="plate ${drill?'blind':''}"><svg viewBox="0 0 360 220" role="img" aria-label="${d.parent?d.title:stations[id-1]}教学示意图" xmlns="http://www.w3.org/2000/svg">${d.svg}</svg>${d.points.map(([x,y],i)=>`<button class="spot" style="left:${x/3.6}%;top:${y/2.2}%" data-go="point-${i}" aria-label="图中标记 ${i+1}">${i+1}</button>`).join('')}</div>`;
+}
+function explore(id,drill=false,fromBook=false){
+ const d=B[id],pts=d.points,base=d.parent||id,detail=!!d.parent;
+ const extraBtns=related(base).filter(k=>k!==id).map(k=>btn('study-'+k,'特写 · '+B[k].title));
+ if(detail)extraBtns.unshift(btn('study-'+base,'回到'+stations[base-1]));
+ const marks=state.marks[id]||(state.marks[id]=[]),solved=state.solved[id]||(state.solved[id]=[]);
+ let left=pts.map((_,i)=>i).filter(i=>!solved.includes(i)),goal,prev=-1,tries=0;
+ if(!left.length)left=pts.map((_,i)=>i);
+ const enough=()=>marks.length>=min(2,pts.length);
+ const top=drill?'辨认图上的结构，找到指定目标。':`<b>${d.npc}</b>　${d.intro}`;
+ show(`第 ${pad(base)} 站　·　${stations[base-1]}`,drill?'无字识图挑战':d.title,
+ `<p class="intro">${top}</p><div class="spotbar"><span id="scan"></span><button class="textbtn" data-go="zoom">放大观察</button></div>
+ <div class="platePan">${board(id,drill)}</div><div id="explain" role="status"></div><div id="rowbar"></div>
+ ${extraBtns.length?rows(extraBtns):''}
+ <div id="facts"><h3>泡椒的观察笔记</h3><small>${chapter(base)} · 教学示意，比例已简化</small>
+ <ul>${d.facts.map(f=>'<li>'+f+'</li>').join('')}</ul></div>
+ ${rows([btn('book','回图鉴'),btn('map','全岛地图')])}`,'explore');
+ const spots=all('.spot');
+ const refresh=()=>{
+   $('scan').textContent=drill?'还要找 '+left.length+' 处':'图形探索　'+marks.length+' / '+pts.length;
+   spots.forEach((e,i)=>{e.classList.toggle('seen',drill?!left.includes(i):marks.includes(i));e.classList.toggle('selected',i===prev);e.classList.remove('helped');});
+   const work=detail?btn('book','查看图鉴','prime'):btn('lab-'+id,'动手 · '+hands[id-1],'prime');
+   $('rowbar').innerHTML=drill?rows([btn('study-'+id,'回看图解'),left.length?btn('clue','让泡椒提示'):work]):rows([btn('drill-'+id,'无字识图'),detail?btn('clue',marks.length===pts.length?'全部看过了':'找下一处','yellow'):enough()?work:btn('clue','还差 '+(2-marks.length)+' 处','yellow')]);
+ };
+ function newGoal(){goal=left[floor(Math.random()*left.length)];tries=0;}
+ if(drill)newGoal();
+ function challenge(){return left.length?'请在图中找到 <b class="pickName">'+pts[goal][2]+'</b>':(detail?'特写图全部认对了！':'整幅图都认出来了，第三颗星已点亮！');}
+ $('explain').innerHTML=drill?challenge():detail?'点图中编号查看特写，再试试无字识图。':enough()?'随意点图上的数字继续观察，也可以去动手。':'点图上任意两处数字，收集线索，开启动手任务。';
+ refresh();
+ hitPoint=i=>{
+   if(i===-2){
+    const flag=$('paper').classList.toggle('bigPlate');qZoom(flag);
+    function qZoom(big){page.querySelector('[data-go="zoom"]').textContent=big?'还原大小':'放大观察';}
+    return;
+   }
+   if(i===-1){
+     let index=drill?goal:pts.findIndex((_,i)=>!marks.includes(i));
+     if(spots[index]){spots[index].classList.add('helped');spots[index].scrollIntoView?.({block:'nearest',inline:'center'});}
+     else if(detail)$('explain').textContent='这些标记你都看过了，试试无字识图！';return;
+   }
+   if(!pts[i]||drill&&!left.length)return;
+   prev=i;const [,,title,msg]=pts[i];
+   if(drill&&i!==goal){
+     tries++;sound([262,220]);refresh();
+     $('explain').innerHTML='这里是 <b>'+title+'</b>。'+challenge();
+     if(tries>=2)spots[goal].classList.add('helped');return;
+   }
+   if(!marks.includes(i))marks.push(i);
+   if(drill){
+     if(!solved.includes(i))solved.push(i);left=left.filter(x=>x!==i);if(left.length)newGoal();
+   }
+   save();refresh();sound(drill&&!left.length?[523,659,784,1046]:[588,784]);
+   $('explain').innerHTML=`<b>${i+1} · ${title}</b>　${msg}`+(drill?'<div class="again">'+challenge()+'</div>':'');
+ };
+ if(fromBook||detail)$('eyebrow').textContent=(detail?'图鉴特写　·　':'图鉴　·　')+stations[base-1];
+}
+function lab(id){
+ if(id!==state.id||state.arrival!==null)change(id);
+ show(`任务 ${pad(id)}　·　${stations[id-1]}`,hands[id-1],'<section id="lab"></section><div class="tools">'+btn('study-'+id,'看图解')+btn('lab-'+id,'重新玩')+'</div>','activity');
+ cleanup=(id<=8?window.bodyLab:window.natureLab)($('lab'),id,()=>complete(id));
+}
+const nextId=id=>range(16).map(i=>(i+id)%16+1).find(n=>!state.done.includes(n));
+const glow=(i)=>range(4).every(j=>state.done.includes(i*4+j+1));
+const jewel=i=>`<span class="jewel c${i} ${glow(i)?'on':''}">${icon('leaf')}<small>${gems[i]}</small></span>`;
+const jewels=()=>'<div class="jewels">'+range(4).map(jewel).join('')+'</div>';
+function complete(id){
+ if(!state.done.includes(id))state.done.push(id);
+ state.arrival=id;save();hud();speech();
+ sound([392,523,659,784,1046],.22);
+ report(id);
+}
+function report(id){
+ const n=nextId(id),is=stationIsland(id),d=B[id];
+ const closing=['第一束光越过海峡，照出一片橙红色的树冠。林子里的糖果河堵住了！','琥珀色的河水终于流向青荷湾。那里的水鸟正焦急地绕着荷叶打转。','荷塘里又响起蛙鸣。最后一座岛在夜色中闪烁，那是求救信号！','四座岛的讯号台已经连起来了。沿着漫天萤火，去看看灯塔吧。'];
+ const mosaic=glow(is);
+ show('泡椒的修复记录　·　'+state.done.length+' / 16',mosaic?gems[is]+'之光亮了！':badges[id-1]+'修复成功',
+ `<div class="prize">${jewels()}<div class="starbar">${stars(id)}</div><small>点遍图上标记　·　完成任务　·　无字识图</small></div>
+ <p class="story"><b>${d.npc}</b>　${d.ending}</p>
+ <p>${!n?'最后一盏灯亮了！四束光在海面上汇成一片发光的森林。':mosaic&&stationIsland(n)===is+1?closing[is]:('下一站，'+B[n].npc+'在等你。')}</p>
+ ${rows([btn(n?'visit-'+n:'final',n?'前往 · '+badges[n-1]:'点亮生命岛','prime'),btn('drill-'+id,'再认一遍图')])}
+ ${related(id).length?rows(related(id).map(k=>btn('study-'+k,'特写 · '+B[k].title))):''}
+ <details><summary>本节知识要点</summary><ul>${d.facts.map(f=>'<li>'+f+'</li>').join('')}</ul></details>`,'report');
+}
+function finale(){
+ state.arrival=null;save();sound([392,523,587,659,784,1046,1175,1046],.23);
+ show('四座岛 · 16 站全部修复','泡椒，欢迎回家！',`<canvas class="endScene" width="396" height="180" id="endScene"></canvas>
+ ${jewels()}<p class="story">灯塔照亮了整片海。泡椒把相机摆在岸边，按下了十秒倒计时。小兔子竖起耳朵，翠鸟也飞进画面。<br>“这一次，咱们一起拍！”</p>
+ <p>获得称号 <b>生命岛守护者</b>。已记录 ${state.shots.length} 种动物，收集 ${range(16).reduce((s,i)=>s+sums(i+1).filter(Boolean).length,0)} 颗星。还能回到岛上补拍动物、挑战无字识图。</p>
+ ${rows([btn('book','纪念图鉴','prime'),btn('map','继续探索')])}`,'report');
+ const c=$('endScene').getContext('2d');let r;
+ function scene(ms){
+  const t=reduced?0:ms/1000;
+  c.save();c.translate(-70,-200);Isle.land(c,0,t,[true,true,true,true]);Isle.hero(c,230,342,'down',t,false);
+  for(let i=0;i<6;i++)Isle.animal(c,[150,205,252,288,320,372][i],[312,336,278,299,347,271][i],i,t);
+  c.restore();r=requestAnimationFrame(scene);
+ }scene(0);cleanup=()=>cancelAnimationFrame(r);
+}
+function map(){
+ const cards=islands.map((s,j)=>`<section class="zone zone${j}">
+ <h3>${pad(j+1)}　${s}<small>${gems[j]}之光　${range(4).filter(i=>state.done.includes(4*j+i+1)).length}/4</small></h3>
+ <div class="mapgrid">${range(4).map(i=>{const n=j*4+i+1;return `<button class="stop ${n===state.id?'current':''}" data-go="visit-${n}"><b>${state.done.includes(n)?'✓':pad(n)}</b><span>${stations[n-1]}<small>${stars(n)}　${badges[n-1]}</small></span></button>`}).join('')}</div></section>`).join('');
+ show('泡椒的生命岛　·　已修复 '+state.done.length+' / 16','四岛航线图',
+ '<p>选择任意科学站，泡椒会带你过去。每座岛还有三种动物等你发现。</p>'+cards+rows([btn('book','我的图鉴'),btn('about','玩法与教材'),state.done.length===16?btn('final','重看结局','prime'):'']));
+}
+function book(){
+ const entry=range(16).flatMap(i=>[i+1,...related(i+1)]).map(id=>{
+  return `<div class="chapter"><button data-go="study-${id}"><span>${B[id].parent?'↳ 特写 · '+B[id].title:pad(id)+'　'+stations[id-1]}</span><small>${B[id].parent?(state.solved[id]?.length===B[id].points.length?'已认全':'待挑战'):stars(id)}　已看 ${state.marks[id]?.length||0}/${B[id].points.length} 处</small></button>${btn('drill-'+id,'识图')}</div>`;
+ }).join('');
+ const album=range(12).map(i=>`<button class="species ${state.shots.includes(i)?'has':'locked'}" data-go="species-${i}"><canvas width="55" height="45" id="img${i}"></canvas><strong>${state.shots.includes(i)?critters[i][0]:'去拍摄'}</strong><small>${islands[floor(i/3)]}</small></button>`).join('');
+ show('泡椒的随身图鉴　·　'+state.shots.length+' 张照片','生物观察册',`<div class="gallery">${album}</div>
+ <h3>全册 ${Object.keys(B).length} 幅图　·　${Object.values(state.marks).reduce((a,v)=>a+v.length,0)} 处已观察</h3>
+ <p class="muted">点课名看图和笔记。点「识图」挑战在无字图上找结构。</p>${entry}${rows([btn('map','四岛地图'),btn('about','玩法与教材'),state.done.length===16?btn('final','重看结局','prime'):''])}`);
+ range(12).forEach(i=>Isle.animal($('img'+i).getContext('2d'),27,23,i,.8));
+}
+function snapCard(k){
+ const [name,group,info]=critters[k],is=floor(k/3);
+ show('野外相册　·　'+islands[is],name+'　/　'+group,`<div class="photo"><canvas id="print" width="320" height="170"></canvas><p>泡椒摄于 ${islands[is]}　·　图鉴 ${pad(k+1)}</p></div>
+ <p class="story">${info}</p>${rows([btn('close','回到岛上','prime'),btn('camera','再找一只'),btn('book','图鉴')])}`);
+ const c=$('print').getContext('2d');c.save();c.translate(-176,-218);Isle.land(c,is,1,[false,false,false,false]);c.restore();c.fillStyle='#0a40374a';c.fillRect(0,0,320,170);
+ c.scale(4,4);Isle.animal(c,40,21,k,.7);
+}
+function camera(k){
+ if(!Number.isInteger(k))k=range(3).map(j=>zone*3+j).find(x=>!state.shots.includes(x))??zone*3;
+ const is=floor(k/3);
+ if(is!==zone)change(is*4+1);
+ show(islands[is]+' · 野外追踪','把动物拍进相册',`<p>看准时机！动物进入取景框时按下快门，或者直接点中它。</p>
+ <div class="lensbox"><canvas id="viewfinder" width="360" height="198" role="img" aria-label="野生动物取景框"></canvas></div>
+ <div class="shotState" id="aim">等待靠近…</div>${rows([btn('shutter','拍照','prime'),btn('slow','慢镜头'),btn('other-'+(is*3+(k+1)%3),'换目标')])}
+ <p class="muted">岛上的虚拟相机只拍游戏画面。</p>`);
+ const c=$('viewfinder').getContext('2d');let raf,slow=reduced,t=0,last=0,x,y,ready=false,shot=false;
+ function draw(ms){
+   t+=last?min(.052,(ms-last)/1000)*(slow?.38:1):0;last=ms;
+   x=180+130*sin(t*1.7-1.3);y=100+25*cos(t*3.4+.35);
+   c.save();c.translate(-105,-210);Isle.land(c,is,reduced?0:t,stageStatus());c.restore();
+   c.fillStyle='#11313d46';c.fillRect(0,0,360,198);
+   c.save();c.scale(1.85,1.85);Isle.animal(c,x/1.85,y/1.85,k,t);c.restore();
+   ready=Math.abs(x-180)<=52;
+   c.strokeStyle=ready?'#aaff97':'#fffcdb';c.lineWidth=3;
+   for(let dx of [-1,1])for(let dy of [-1,1]){c.beginPath();c.moveTo(180+dx*38,99+dy*52);c.lineTo(180+dx*54,99+dy*52);c.lineTo(180+dx*54,99+dy*35);c.stroke();}
+   $('aim').textContent=ready?'已对焦！按快门':'追踪中…';
+   raf=requestAnimationFrame(draw);
+ }
+ cleanup=()=>cancelAnimationFrame(raf);
+ shoot=(how,e)=>{
+   if(shot)return;
+   if(how==='slow'){slow=!slow;e.target.textContent=slow?'原速度':'慢镜头';return;}
+   const r=$('viewfinder').getBoundingClientRect();
+   const direct=how==='tap'&&hypot((e.clientX-r.left)*360/r.width-x,(e.clientY-r.top)*198/r.height-y)<39;
+   if(!ready&&!direct){slow=true;page.querySelector('[data-go="slow"]').textContent='原速度';$('viewfinder').classList.add('miss');return;}
+   shot=true;if(!state.shots.includes(k))state.shots.push(k);
+   save();sound([740,990,1320],.11);snapCard(k);
+ };
+ $('viewfinder').onclick=e=>shoot('tap',e);draw(0);
+}
+
+function about(){
+ show('人教版 · 八年级上册','泡椒的出发手册',`<p class="story">风暴吹灭了四座岛的灯。泡椒背起相机，出发修复 16 座科学站。每修好 4 座同岛的科学站，就能点亮一枚叶子徽章。</p>
+ <h3>怎么玩</h3><ul><li>点地面行走，按住拖动也可以。点建筑或「出发」自动靠近。电脑支持方向键或 WASD，E 进站、M 地图、J 图鉴、C 相机。</li>
+ <li>点图上两处编号，再动手玩。全部观察、完成任务、无字识图各获一颗星。集星和拍照不影响通关。</li>
+ <li>点小动物或相机进入取景器。拍齐每座岛的三种动物，解锁观察记录。</li>
+ <li>已完成的站、照片和识图进度保存在当前浏览器。未完成的动手任务退出需重新操作。清理缓存或更换浏览器可能失去存档。</li></ul>
+ <h3>课本对照</h3><p>按修订版人教八上《生物学》的第四单元后半部分和第五单元设计，覆盖 13 节及两个综合实践项目。人体对外界环境的感知拆成眼和耳两站。地图按冒险节奏分岛。图鉴还有神经元、脑与脊髓、关节和潮虫分布图四幅特写。</p>
+ <p class="story">所有图和实验均为简化示意，模型结果仅供理解课本原理。个人健康问题请咨询医生，紧急情况及时向成人和急救人员求助。考试以学校实际范围为准。</p>${rows([btn('map','查看地图','prime'),btn('book','图鉴')])}`);
+}
+function dispatch(str,e){
+ const [op,raw]=str.split('-'),i=Number(raw);
+ switch(op){
+   case 'act':if(!target?.id)approach(state.id);break;
+   case 'visit':close();approach(i);break;
+   case 'sound':state.sound=!state.sound;save();hud();sound();toast(state.sound?'已开启音效':'已关闭音效');break;
+   case 'close':if(state.arrival){state.arrival=null;save();}close();break;
+   case 'book':book();break;
+   case 'map':map();break;
+   case 'about':about();break;
+   case 'camera':camera();break;
+   case 'other':camera(i);break;
+   case 'shutter':case 'slow':shoot?.(op,e);break;
+   case 'species':state.shots.includes(i)?snapCard(i):camera(i);break;
+   case 'study':explore(i,false,true);break;
+   case 'drill':explore(i,true);break;
+   case 'point':case 'zoom':case 'clue':hitPoint?.(op==='zoom'?-2:op==='clue'?-1:i);break;
+   case 'lab':lab(i);break;
+   case 'final':finale();break;
+ }
+}
+document.addEventListener('click',e=>{
+ const hit=e.target.closest('[data-go]');if(!hit)return;
+ if(!panel.hidden&&!hit.closest('#panel'))return;
+ dispatch(hit.dataset.go,e);
+});
+const directions={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',KeyA:'left',KeyD:'right',KeyW:'up',KeyS:'down'};
+window.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(!panel.hidden){if(e.key==='Escape'){e.preventDefault();dispatch('close');}return;}
+ const dir=directions[e.code];
+ if(dir){e.preventDefault();held[dir]=true;return;}
+ if(e.repeat)return;
+ const id={KeyM:'map',KeyJ:'book',KeyC:'camera',KeyE:'act'}[e.code];
+ if(id){e.preventDefault();dispatch(id,e);}
+});
+window.addEventListener('keyup',e=>{if(directions[e.code]){held[directions[e.code]]=false;const nearId=range(4).map(slot).find(near);if(nearId&&nearId!==state.id)change(nearId);$('act').textContent=near(state.id)?'进站':'出发';}});
+resize();hud();speech();paint();
+if(state.arrival)report(state.arrival);
+requestAnimationFrame(frame);
+})();
+
+</script>
+</body></html>
