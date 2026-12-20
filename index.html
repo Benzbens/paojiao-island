@@ -171,6 +171,21 @@ button,input,select{font:inherit;color:inherit}button{border:0;background:transp
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 
+#basket{display:flex;align-items:center;justify-content:center;position:absolute;bottom:18px;left:max(16px,env(safe-area-inset-left));z-index:2;padding:9px 13px;gap:7px;font-size:19px}
+#basket small{font-size:15px;color:#fffadf}
+.portraitButton{position:relative;flex:none;line-height:1}
+.portraitButton span{position:absolute;left:50%;transform:translateX(-50%);bottom:-7px;background:#156858;border-radius:12px;color:white;padding:3px 6px;line-height:1.05;white-space:nowrap;font-size:12px;border:1px solid #f9e1a4}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.character{display:flex;flex-direction:column;align-items:center;background:#f5edcd;border-radius:15px;padding:6px 3px 12px;border:2px solid #d3bf8c}
+.character.active{background:#d9edca;border-color:#21746d}
+.character canvas{width:92%;max-width:185px;background:radial-gradient(ellipse at center,#fffbdc,transparent 72%)}
+.character strong{font-size:18px}.character span{font-size:13px;font-weight:600}
+.character b{margin-top:7px;font-size:14px;padding:5px 13px;border-radius:9px;background:#facc70}
+.character.active b{background:#195c56;color:white}
+@media(max-width:730px){#basket{left:11px;bottom:12px;font-size:16px;padding:10px 11px}#basket small{font-size:14px}}
+@media(max-height:525px) and (orientation:landscape){#basket{bottom:6px;font-size:14px;padding:6px 9px}.portraitButton span{display:none}}
+
+
 </style>
 <style>
 /* Standalone controls for the island's environmental stations. */
@@ -223,12 +238,13 @@ button,input,select{font:inherit;color:inherit}button{border:0;background:transp
       </nav>
     </header>
     <div id="taskbar" class="glass"></div>
+    <button id="basket" class="glass" data-go="court" aria-label="投篮训练场"><span data-icon="basket"></span><small id="cup">投篮</small></button>
     <button class="glass" id="camera" data-go="camera" aria-label="拍摄野生动物"><span data-icon="camera"></span><small id="album"></small></button>
     <div id="notice" role="status" hidden></div>
     <div id="curtain" hidden></div>
   </section>
   <section id="talk">
-    <canvas id="portrait" width="60" height="60" aria-label="泡椒头像"></canvas>
+    <button class="portraitButton" aria-label="更换主角形象" data-go="closet"><canvas id="portrait" width="60" height="60" aria-label="泡椒头像"></canvas><span>换装</span></button>
     <div class="speech" aria-live="polite"><strong id="speaker"></strong><p id="dialogue"></p></div>
     <button class="start" id="act" data-go="act"></button>
   </section>
@@ -2229,6 +2245,247 @@ window.bodyLab=function(root,id,win){
 
 </script>
 <script>
+/* 泡椒 · 13 号球员。以球鞋落地点为原点分层绘制。 */
+(()=>{
+ const {sin,cos,round,abs,PI,max}=Math;
+ function draw(c,x,y,dir,time,walking) {
+  const outline='#161526',skin='#9d5b41',light='#c58158',shade='#6c3932',teal='#207052',mint='#91c6b0',white='#fffdf0',shadow='#bcd1c7',sun='#e9af79';
+  c.save();c.translate(round(x),round(y));if(dir==='left')c.scale(-1,1);
+  function r(x,y,w,h,color){c.fillStyle=color;c.fillRect(round(x),round(y),w,h)}
+  function ellipse(x,y,w,h,color){
+   for(let j=-h;j<=h;j++){const dx=round(Math.sqrt(1-(j/h)**2)*w);r(x-dx,y+j,dx*2+1,1,color)}
+  }
+  function line(ax,ay,bx,by,col,width=1){
+   const n=max(1,abs(bx-ax),abs(by-ay));for(let j=0;j<=n;j++)r(ax+(bx-ax)*j/n,ay+(by-ay)*j/n,width,width,col)
+  }
+  const side=dir==='left'||dir==='right',back=dir==='up',u=side?3:0;
+  const stride=walking?sin(13*time):0;
+  const bob=walking?-round(abs(stride)*2):round(.6*cos(time*3));
+  const bounce=(time*(walking?2.1:1.36))%1;
+  const arc=4*bounce*(1-bounce);
+  const ballY=-6-round(arc*11),ballX=side?15:17;
+  ellipse(0,0,13,3,'#17283c59');ellipse(ballX,0,5-round(arc*2),1,'#17283c60');
+  // Knees, two-tone socks and individual sneakers.
+  for(const d of [-1,1]){
+   const phase=d*stride,dx=(side?2:4)*d+round(phase*(side?6:2)),dy=-round(max(0,phase)*4);
+   line(d*3-2,-11+bob,dx-2,dy-5,outline,5);line(d*3-1,-10+bob,dx-1,dy-5,skin,3);
+   r(dx-2,dy-7,5,4,outline);r(dx-1,dy-7,3,3,white);
+   const fx=dx+(side?2:d);ellipse(fx,dy-2,4,2,outline);r(fx-3,dy-3,7,2,teal);
+   r(fx-3,dy-1,7,1,white);r(dx-1,dy-4,3,2,white);
+  }
+  c.save();c.translate(0,bob);
+  function arm(d){
+   const dribble=d===1, sleeved=back?d===-1:d===1;
+   const a=dribble?ballX-2:-10+(side?round(stride*5):0);
+   const b=dribble?-23+round(6*(1-arc))+round(max(0,-sin(bounce*PI*2))*2):-16+round(2*stride);
+   const e=dribble?10:-11;
+   line(7*d-3,-25,e-3,-20,outline,6);line(e-2,-19,a-2,b-2,outline,5);
+   line(7*d-2,-24,e-2,-20,skin,4);line(7*d-1,-24,e-1,-20,light,2);
+   line(e-1,-18,a-1,b-1,sleeved?white:light,3);
+   if(sleeved){r(e-2,-20,5,3,shadow);r(e-2,-19,5,2,white)}
+   else{r(e-2,-21,3,1,shade);r(e,-20,2,2,shade);r(e-2,-18,2,1,shade)}
+   ellipse(a,b,3,2,outline);ellipse(a,b,2,1,light);
+  }
+  arm(-1);
+  r(-8,-15,17,6,outline);r(-7,-14,15,4,white);
+  for(const d of [-1,1]){r(d*6,-14,2,4,teal);r(d*4-2,-11,5,1,teal)}
+  r(0,-12,1,4,outline);
+  r(-8,-26,17,13,outline);r(-7,-25,15,11,white);r(-7,-24,2,10,shadow);r(6,-24,2,10,shadow);
+  r(-7,-25,1,8,teal);r(7,-25,1,8,teal);
+  r(-5,-24,11,2,teal);r(-3,-23,7,2,teal);r(-2,-23,5,1,skin);
+  c.save();
+  if(dir==='left')c.scale(-1,1);
+  const nx=dir==='left'?-7:side?-2:-4;
+  const green='#124836';
+  r(nx+1,-20,2,6,green);r(nx,-19,2,1,green);r(nx,-15,4,1,green);
+  for (const yi of [-20,-18,-15])r(nx+5,yi,4,1,green);
+  r(nx+8,-20,1,6,green);r(nx+7,-19,1,4,green);c.restore();
+  arm(1);
+  // Hairline, brows, narrow jaw and cropped beard.
+  const hair='#231e29',highlight='#55414a',beard='#301f27';
+  c.translate(0,-6);
+  ellipse(0,-31,11,11,outline);ellipse(0,-32,10,10,hair);
+  for(const [a,b,z] of [[-8,-37,3],[-6,-40,3],[-3,-41,3],[0,-42,3],[4,-41,3],[7,-39,3],[9,-36,3]]){
+   ellipse(a,b,z,z,outline);ellipse(a,b,z-1,z-1,hair);r(a-1,b-z+1,2,1,highlight);
+  }
+  if(!back){
+   ellipse(u,-29,9,10,outline);ellipse(u,-30,8,9,shade);ellipse(u,-30,8,8,skin);
+   r(u-6,-36,13,5,light);r(u-4,-36,8,1,sun);
+   for(const d of [-1,1]){
+    if(side&&d===1)continue;
+    ellipse(d*10+u,-29,2,3,outline);ellipse(d*10+u,-29,1,2,light);r(d*10+u,-29,1,2,shade);
+   }
+   const blink=time%3.9>3.74;
+   for(const d of [-1,1]){
+    const ex=u+d*(side?3:4)+(side?2:0);
+    r(ex-2,-32,5,1,hair);r(ex-d,-31,2,1,shade);r(ex-1,-33,3,1,hair);
+    r(ex-2,-30,4,blink?1:2,blink?hair:white);if(!blink){r(ex-1,-30,2,2,outline);r(ex,-30,1,1,'#906351')}
+    r(ex-2,-28,4,1,light);r(ex-1,-27,3,1,skin);
+    r(ex+d*3,-29,2,4,beard);r(ex+d*2,-26,2,3,hair);
+   }
+   const nose=u+(side?2:0);
+   r(nose-1,-30,2,3,light);r(nose-1,-27,3,1,shade);r(nose,-28,2,1,sun);
+   ellipse(u,-23,7,5,outline);ellipse(u,-23,6,4,beard);
+   ellipse(nose,-25,5,2,skin);r(nose-4,-26,8,1,hair);r(nose-3,-25,6,1,hair);
+   r(nose-2,-24,5,1,'#eab292');r(nose-1,-23,3,1,'#b06556');
+   r(u-3,-21,2,1,highlight);r(u,-20,3,1,highlight);
+  }else{
+   ellipse(0,-30,10,8,hair);ellipse(0,-25,8,4,'#3f2f36');r(-4,-22,9,3,skin);
+   for(const d of [-1,1])r(d*10,-31,2,5,light);
+  }
+  for(const [i,j] of [[-7,-39],[-5,-40],[0,-42],[4,-40],[1,-39],[7,-38],[-9,-36]])r(i,j,2,1,'#463441');
+  c.restore();
+  ellipse(ballX,ballY,6,6,outline);ellipse(ballX,ballY,5,5,'#cf4822');ellipse(ballX-1,ballY-1,4,4,'#fc892d');
+  const roll=round(sin(time*6)*2);
+  for(let a=-5;a<=5;a++){
+   r(ballX+a,ballY+round(a*roll/6),1,1,'#77321f');
+   r(ballX+roll+round(a*a/9)-1,ballY+a,1,1,'#77321f');
+  }
+  r(ballX-3,ballY-3,2,1,'#ffde7e');
+  c.restore();
+ }
+ window.Hoops={draw};
+})();
+
+</script><script>
+/* 泡椒的训练场 · 独立番外 */
+(()=>{
+  "use strict";
+  window.startShot=function(root,onWin){
+    const row=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join("");
+    const ball=`<circle r="25" fill="#f87c35" stroke="#532f29" stroke-width="2.2"/>
+      <path d="M-22 10Q-1 27 19 1Q24-7 18-16Q31-3 18 17Q-2 35-22 10" fill="#bd472c"/>
+      <path d="M-25 0H25M0-25V25M-15-20Q1 0-15 20M15-20Q-1 0 15 20" stroke="#532f29" stroke-width="2" fill="none"/>
+      <path d="M-16-12L-11-16" stroke="#ffcb8b" stroke-width="4" stroke-linecap="round"/>`;
+    root.innerHTML=`<div style="width:min(100%,440px);margin:auto;text-align:center;color:#173b42">
+      <div style="display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:6px"><span>半场投篮挑战</span><span data-score>命中 0 / 2</span></div>
+      <svg viewBox="0 0 360 243" role="img" aria-label="海边篮球场，面向球篮投篮" style="display:block;width:100%;border-radius:15px;background:#a6e1e6">
+        <circle cx="293" cy="36" r="21" fill="#ffeb97"/>
+        <path d="M0 53Q11 39 30 43Q43 15 72 41Q92 38 103 53ZM240 58Q252 43 268 49Q288 28 305 52Q316 49 332 58Z" fill="#fff4dc"/>
+        <path d="M0 79L52 55L109 83L212 53L268 80L327 57L360 72V128H0" fill="#54ab98"/>
+        <path d="M0 91H360V130H0Z" fill="#469fae"/>
+        ${row(11,i=>`<path d="M${i*35} ${96+i%3*6}h19" stroke="#b6e5dc" stroke-width="2"/>`)}
+        <path d="M0 110H360V134H0Z" fill="#185b58"/>
+        ${row(19,i=>`<path d="M${i*20} 94v28" stroke="#1c5051" stroke-width="3"/>`)}
+        <path d="M0 97H360" stroke="#1c5051" stroke-width="4"/>
+        <path d="M0 127H360V243H0Z" fill="#ecc07a"/>
+        ${row(17,i=>`<path d="M${i*30-60} 244L${(i-8)*10+180} 128" stroke="#ca904d" opacity=".62"/>`)}
+        <path d="M0 143H360M0 164H360M0 195H360M0 231H360" stroke="#cf985c" fill="none"/>
+        <g fill="none" stroke="#fff6d5" stroke-width="3">
+          <path d="M0 129H360M29 129Q-36 230 180 229Q396 230 331 129"/>
+          <path d="M143 130L119 182H241L217 130Z" fill="#dd7551"/>
+          <ellipse cx="180" cy="182" rx="61" ry="16"/>
+        </g>
+        <rect x="173" y="42" width="14" height="93" fill="#254a4d"/>
+        <rect x="118" y="19" width="124" height="72" rx="6" fill="#fdf2ce" stroke="#1b4448" stroke-width="4"/>
+        <rect x="125" y="26" width="110" height="58" rx="3" fill="#a3d8d1" stroke="#347775" stroke-width="2"/>
+        <path d="M155 80V48H205V80" fill="none" stroke="#fff9e0" stroke-width="4"/>
+        <ellipse cx="180" cy="85" rx="24" ry="5" fill="#713e35" stroke="#e94c29" stroke-width="4"/>
+        <ellipse data-shadow cx="180" cy="231" rx="26" ry="5" fill="#68371d" opacity=".25"/>
+        <g data-ball>${ball}</g>
+        <g data-net stroke-linejoin="round" fill="none">
+          <path d="M156 86L165 117Q180 122 195 117L204 86M157 90L191 118M169 90L197 109M183 91L200 102M203 90L169 118M191 90L163 109M177 91L160 102" stroke="#fffbe4" stroke-width="2"/>
+          <path d="M156 85Q180 96 204 85" stroke="#9f371f" stroke-width="6" stroke-linecap="round"/>
+          <path d="M156 84Q180 95 204 84" stroke="#ff7937" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g data-stars fill="#fff9b6">${row(8,i=>`<path transform="translate(180 85) rotate(${i*45})" d="M0-31L-4-42L0-54L4-42Z"/>`)}</g>
+      </svg>
+      <div style="position:relative;margin:12px 6px 5px;height:18px;background:#d8d3b6;border:2px solid #365555;border-radius:10px">
+        <div data-zone style="position:absolute;background:repeating-linear-gradient(115deg,#1f8f69 0 5px,#51ba86 5px 9px);height:100%;border-inline:2px solid #125e51"></div>
+        <div data-pointer style="position:absolute;top:-6px;width:9px;height:26px;border-radius:5px;background:#ffb236;border:2px solid #173b42;transform:translateX(-50%)"></div>
+      </div>
+      <div data-note role="status" style="min-height:3.1em;font-size:14px;font-weight:600;line-height:1.5;margin:10px 0 5px">看准篮筐，点蓄力。金色指针进入绿色条纹区，再点出手。</div>
+      <button type="button" class="key prime" data-play style="width:100%;font-size:17px;touch-action:manipulation">开始蓄力</button>
+      <div class="row" style="margin-top:7px">
+        <button type="button" class="key" data-slow aria-pressed="false">慢速模式</button>
+        <button type="button" class="little" data-tip>需要线索</button>
+      </div>
+    </div>`;
+    const get=k=>root.querySelector(`[data-${k}]`),play=get("play"),slow=get("slow"),tip=get("tip");
+    let score=0,mode="idle",speed=1,power=0,phase=0,t0=0,frame,last=0,closed=false,reported=false;
+    const aim=()=>score===1?48:70;
+    const note=s=>get("note").textContent=s;
+    function update(){
+      get("zone").style.left=(aim()-11)+"%";
+      get("zone").style.width="22%";
+      get("pointer").style.left=power+"%";
+      get("score").textContent=`命中 ${score} / 2`;
+    }
+    function finishThrow(hit){
+      if(hit)score++;
+      mode=score===2?"done":"idle";
+      play.textContent=score===2?"再来一轮":"开始蓄力";
+      play.disabled=false;
+      slow.disabled=score===2;
+      tip.disabled=score===2;
+      power=0;phase=0;update();
+      if(score===2){
+        note("两球命中！眼睛定位，大脑协调，屈肘和伸肘靠不同肌肉配合。");
+        if(!reported){reported=true;onWin();}
+      }else if(hit)note("得分！伸肘时肱三头肌收缩，肱二头肌舒张。第二球的条纹区向左移了。");
+    }
+    function animate(t){
+      if(closed)return;
+      let x=180,y=190,r=1,angle=0,opacity=0,netStretch=1;
+      if(mode==="charge"){
+        phase+=Math.max(0,Math.min(t-last,100))*speed/1170;
+        power=100*(1-Math.abs(phase%2-1));
+        get("pointer").style.left=power+"%";
+        y=205-power*.48;angle=-power*.55;
+      }else if(mode==="flight"){
+        const p=Math.max(0,(t-t0)/820),hit=Math.abs(power-aim())<=11;
+        const reach=hit?0:power<aim()?-48:48;
+        const start=205-power*.48;
+        x=180+reach*p*p;
+        y=start+(85-start)*p-370*p*(1-p);
+        r=Math.max(.4,1-.54*p);angle=p*465;
+        if(hit&&p>=1){opacity=Math.max(0,1-(p-1)*3);netStretch=1+.3*Math.sin(Math.min(1,(p-1)*3)*Math.PI);}
+        if(p>=1.4){
+          if(!hit)note(power<aim()?"力量小了。下一次在条纹区中间出手，试试慢速模式。":"力量大了。下一次在指针越过条纹区之前出手。");
+          finishThrow(hit);
+        }
+      }else{
+        y=208-43*Math.abs(Math.sin(t/300));
+        angle=8*Math.sin(t/250);
+        opacity=mode==="done"?.9:0;
+      }
+      if(closed)return;
+      get("ball").setAttribute("transform",`translate(${x} ${y}) scale(${r}) rotate(${angle})`);
+      get("shadow").setAttribute("rx",Math.max(7,26-(208-y)*.1));
+      get("shadow").setAttribute("cx",x);
+      get("stars").setAttribute("opacity",opacity);
+      get("net").setAttribute("transform",`translate(0 85) scale(1 ${netStretch}) translate(0 -85)`);
+      last=t;frame=requestAnimationFrame(animate);
+    }
+    function shoot(){
+      if(mode==="done"){
+        mode="idle";score=0;update();slow.disabled=tip.disabled=false;
+        play.textContent="开始蓄力";note("新一轮开始，看准条纹区再出手。");
+      }else if(mode==="idle"){
+        mode="charge";last=performance.now();
+        play.textContent="出手！";note("屈肘蓄力时，肱二头肌收缩。等指针进入绿色条纹区，点出手！");
+      }else if(mode==="charge"){
+        mode="flight";t0=performance.now();play.disabled=true;play.textContent="投篮中…";
+        note("伸肘投篮，肱三头肌收缩，肱二头肌舒张。");
+      }
+    }
+    function toggle(){
+      speed=speed===1?.46:1;
+      slow.textContent=speed===1?"慢速模式":"慢速已开";
+      slow.setAttribute("aria-pressed",String(speed!==1));
+    }
+    function hint(){note("视网膜感受光刺激，大脑形成视觉。跟着金色指针，等它进入条纹区再出手。可打开慢速模式。");}
+    play.addEventListener("click",shoot);slow.addEventListener("click",toggle);tip.addEventListener("click",hint);
+    update();animate(performance.now());
+    return ()=>{
+      closed=true;cancelAnimationFrame(frame);
+      play.removeEventListener("click",shoot);slow.removeEventListener("click",toggle);tip.removeEventListener("click",hint);
+    };
+  };
+})();
+
+</script>
+<script>
 /* 泡椒的生命岛 · 全部互动在设备本地进行 */
 (()=>{
 'use strict';
@@ -2236,6 +2493,7 @@ const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelecto
 const related=id=>Object.keys(extras).map(Number).filter(k=>B[k].parent===id);
 const {min,max,hypot,round,floor,cos,sin,PI}=Math,clamp=(n,a,b)=>max(a,min(n,b)),pad=n=>String(n).padStart(2,'0');
 const icons={
+ basket:'<circle cx="12" cy="12" r="10" fill="#f39141" stroke="#ffcd73"/><path d="M3 8l18 8M8 21l8-18M7 3Q13 12 2 14M22 10Q13 12 17 21" stroke="#6f3827" stroke-width="1.4"/>',
  leaf:'<path d="M5 18C-1 5 13 6 21 2C20 14 17 22 5 18Z" fill="#8cd770"/><path d="M3 22L15 10M10 15H15"/>',
  map:'<path d="M2 5L8 2L16 5L22 2V19L16 22L8 19L2 22ZM8 2V19M16 5V22"/>',
  book:'<path d="M12 6Q7 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q17 3 12 6V21M5 9L9 10M5 13L9 14"/>',
@@ -2272,13 +2530,13 @@ const stationIsland=id=>floor((id-1)/4), range=n=>Array.from({length:n},(_,i)=>i
 const chapters=['第四单元 · 人体生命活动的调节','第四单元 · 健康地生活','第五单元 · 生态系统','第五单元 · 生态安全'];
 const chapter=id=>chapters[id<=5?0:id<=10?1:id<=14?2:3];
 const qs=(id=state.id)=>B[id],slot=i=>zone*4+i+1;
-const key='paofield-8a-v1',initial={id:1,done:[],shots:[],marks:{},solved:{},sound:false,arrival:null};
+const key='paofield-8a-v1',initial={id:1,skin:1,basket:false,done:[],shots:[],marks:{},solved:{},sound:false,arrival:null};
 const bounded=(l,n,lo)=>Array.isArray(l)?Array.from(new Set(l.filter(v=>Number.isInteger(v)&&v>=lo&&v<=n))):[];
 let state=initial;
 try{
   const s=JSON.parse(localStorage.getItem(key));
   if(s&&Number.isInteger(s.id)&&window.BIO[s.id]){
-    state={id:s.id,done:bounded(s.done,16,1),shots:bounded(s.shots,11,0),marks:{},solved:{},sound:!!s.sound,arrival:null};
+    state={id:s.id,skin:s.skin===0?0:1,basket:s.basket===true,done:bounded(s.done,16,1),shots:bounded(s.shots,11,0),marks:{},solved:{},sound:!!s.sound,arrival:null};
     for(const id of Object.keys(B))for(const prop of ['marks','solved'])state[prop][id]=bounded(s[prop]?.[id],B[id].points.length-1,0);
     if(s.arrival===s.id&&state.done.includes(s.id))state.arrival=s.id;
   }
@@ -2297,15 +2555,17 @@ let zone=stationIsland(state.id),p={x:125,y:340,dir:'down'},target=null,walked=f
 const stageStatus=()=>range(4).map(i=>state.done.includes(slot(i)));
 function toast(msg){clearTimeout(tipTimer);$('notice').hidden=false;$('notice').textContent=msg;tipTimer=setTimeout(()=>$('notice').hidden=true,2250);}
 function tell(who,msg){$('speaker').textContent=who;$('dialogue').textContent=msg;}
+const avatar=(...args)=>(state.skin===1&&window.Hoops?window.Hoops.draw:Isle.hero)(...args);
 function speech(){
  const id=state.id,first=state.done.length===0&&id===1;
- tell(first?'泡椒 · 探险队长':state.done.includes(id)?'泡椒 · 已修复':'泡椒 · '+stations[id-1],first?'风暴吹灭了四座岛的灯！先去金色标记的观测台，用眼睛为灯塔找回光。':state.done.includes(id)?'这里的灯亮了！到地图选择下一站，或者再挑战一次。':qs().intro);
+ tell(first?(state.skin?'保罗·乔治 ｜ 泡椒':'泡椒 · 探险队长'):state.done.includes(id)?'泡椒 · 已修复':'泡椒 · '+stations[id-1],first?(state.skin?'风暴吹灭了四座岛的灯！跟我去观测台，像瞄准篮筐那样，先把灯塔看清楚。':'风暴吹灭了四座岛的灯！先去金色标记的观测台，用眼睛为灯塔找回光。'):state.done.includes(id)?'这里的灯亮了！到地图选择下一站，或者再挑战一次。':qs().intro);
 }
 function hud(){
  $('biome').textContent=pad(zone+1)+'  '+islands[zone];
  $('sound').innerHTML=icon(state.sound?'sound':'quiet');
  $('sound').setAttribute('aria-label',state.sound?'关闭音效':'开启音效');
  $('album').textContent=state.shots.length+' / 12';
+ $('cup').textContent=state.basket?'投篮 ✓':'投篮';
  $('taskbar').innerHTML=icon('star')+'<span>'+state.done.length+' / 16</span><i></i>'+gems[zone]+'之光 '+stageStatus().filter(Boolean).length+'/4';
  if(!target?.id)$('act').textContent=state.done.includes(state.id)?'再进站':near(state.id)?'进站':'出发';
  $('tags').innerHTML=range(4).map(i=>`<button class="landmark ${slot(i)===state.id?'here':''} ${stageStatus()[i]?'lit':''}" data-go="visit-${slot(i)}"><b>${stageStatus()[i]?'✓':slot(i)===state.id?'!':pad(slot(i))}</b> ${badges[slot(i)-1]}</button>`).join('');
@@ -2377,7 +2637,7 @@ function paint(){
    }
  }
  burst.forEach(([x,y,s,c])=>{ctx.fillStyle=c;ctx.fillRect(round(x),round(y),2,2);});
- Isle.hero(ctx,round(p.x),round(p.y),p.dir,t,walked);
+ avatar(ctx,round(p.x),round(p.y),p.dir,t,walked);
  ctx.restore();
  labels.forEach((e,i)=>{
    const [x,y]=stationsXY[i],cx=(x-ox)/W,cy=(y-oy-58)/H;
@@ -2386,7 +2646,7 @@ function paint(){
    if(hide)return;
    e.style.left=clamp(cx*100,11,89)+'%';e.style.top=max(12,cy*100)+'%';
  });
- const c=$('portrait').getContext('2d');c.clearRect(0,0,60,60);c.save();c.scale(1.19,1.19);Isle.hero(c,25,46,'down',t,false);c.restore();
+ const c=$('portrait').getContext('2d');c.clearRect(0,0,60,60);c.save();if(state.skin){c.scale(1.33,1.33);avatar(c,21,53,'down',t,false);}else{c.scale(1.19,1.19);avatar(c,25,46,'down',t,false);}c.restore();
 }
 function frame(ms){
  const dt=now?min(.05,(ms-now)/1000):0;now=ms;
@@ -2513,6 +2773,7 @@ function report(id){
  <p>${!n?'最后一盏灯亮了！四束光在海面上汇成一片发光的森林。':mosaic&&stationIsland(n)===is+1?closing[is]:('下一站，'+B[n].npc+'在等你。')}</p>
  ${rows([btn(n?'visit-'+n:'final',n?'前往 · '+badges[n-1]:'点亮生命岛','prime'),btn('drill-'+id,'再认一遍图')])}
  ${related(id).length?rows(related(id).map(k=>btn('study-'+k,'特写 · '+B[k].title))):''}
+ ${[1,3,4].includes(id)?rows([btn('court','去球场试一试','yellow')]):''}
  <details><summary>本节知识要点</summary><ul>${d.facts.map(f=>'<li>'+f+'</li>').join('')}</ul></details>`,'report');
 }
 function finale(){
@@ -2524,7 +2785,7 @@ function finale(){
  const c=$('endScene').getContext('2d');let r;
  function scene(ms){
   const t=reduced?0:ms/1000;
-  c.save();c.translate(-70,-200);Isle.land(c,0,t,[true,true,true,true]);Isle.hero(c,230,342,'down',t,false);
+  c.save();c.translate(-70,-200);Isle.land(c,0,t,[true,true,true,true]);avatar(c,230,342,'down',t,false);
   for(let i=0;i<6;i++)Isle.animal(c,[150,205,252,288,320,372][i],[312,336,278,299,347,271][i],i,t);
   c.restore();r=requestAnimationFrame(scene);
  }scene(0);cleanup=()=>cancelAnimationFrame(r);
@@ -2587,9 +2848,25 @@ function camera(k){
  $('viewfinder').onclick=e=>shoot('tap',e);draw(0);
 }
 
+function closet(){
+ show('生命岛　·　主角形象','泡椒的更衣室',`<p class="locker-intro">选个形象上岛。换装会保留你的照片、星星和通关记录。</p><div class="players">${[1,0].map(i=>`<button class="character ${i===state.skin?'active':''}" data-go="wear-${i}"><canvas id="person${i}" width="67" height="64"></canvas><strong>${i?'保罗·乔治':'小辣椒'}</strong><span>${i?'13 号 · 泡椒':'探险队长 · 泡椒'}</span><b>${i===state.skin?'正在使用':'换上出发'}</b></button>`).join('')}</div>
+ <p class="muted">角色和剧情是为了学习生物设计的。球场上的屈肘、伸肘和视觉定位，也能在岛上找到对应的科学站。</p>${rows([btn('court','去投篮','prime'),btn('close','回到岛上')])}`);
+ let raf;
+ const drawPeople=t=>{
+  for(const i of [1,0]){
+   const c=$('person'+i).getContext('2d');c.clearRect(0,0,67,64);
+   (i&&window.Hoops?window.Hoops.draw:Isle.hero)(c,i?30:33,56,'down',reduced?0:t/1000,false);
+  }
+  if(!reduced)raf=requestAnimationFrame(drawPeople);
+ };drawPeople(0);cleanup=()=>cancelAnimationFrame(raf);
+}
+function court(){
+ show('海边篮球场　·　运动与视觉','泡椒的投篮训练',`<section id="shot"></section>${rows([btn('study-4','看手臂如何运动'),btn('close','回岛')])}`);
+ cleanup=window.startShot($('shot'),()=>{state.basket=true;save();sound([523,659,784,1046],.18);});
+}
 function about(){
  show('人教版 · 八年级上册','泡椒的出发手册',`<p class="story">风暴吹灭了四座岛的灯。泡椒背起相机，出发修复 16 座科学站。每修好 4 座同岛的科学站，就能点亮一枚叶子徽章。</p>
- <h3>怎么玩</h3><ul><li>点地面行走，按住拖动也可以。点建筑或「出发」自动靠近。电脑支持方向键或 WASD，E 进站、M 地图、J 图鉴、C 相机。</li>
+ <h3>怎么玩</h3><ul><li>点左下角头像切换 13 号球员和小辣椒。点「投篮」进入球场，连同运动与视觉一起练。投篮是可选挑战。</li><li>点地面行走，按住拖动也可以。点建筑或「出发」自动靠近。电脑支持方向键或 WASD，E 进站、M 地图、J 图鉴、C 相机。</li>
  <li>点图上两处编号，再动手玩。全部观察、完成任务、无字识图各获一颗星。集星和拍照不影响通关。</li>
  <li>点小动物或相机进入取景器。拍齐每座岛的三种动物，解锁观察记录。</li>
  <li>已完成的站、照片和识图进度保存在当前浏览器。未完成的动手任务退出需重新操作。清理缓存或更换浏览器可能失去存档。</li></ul>
@@ -2599,6 +2876,9 @@ function about(){
 function dispatch(str,e){
  const [op,raw]=str.split('-'),i=Number(raw);
  switch(op){
+   case 'closet':closet();break;
+   case 'wear':if(i===0||i===1){state.skin=i;state.arrival=null;save();close();speech();paint();toast(i?'13 号上场！':'小辣椒出发！');}break;
+   case 'court':court();break;
    case 'act':if(!target?.id)approach(state.id);break;
    case 'visit':close();approach(i);break;
    case 'sound':state.sound=!state.sound;save();hud();sound();toast(state.sound?'已开启音效':'已关闭音效');break;
